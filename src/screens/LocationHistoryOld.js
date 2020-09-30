@@ -1,0 +1,791 @@
+
+import React, { Component } from 'react';
+import { AsyncStorage, Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView } from 'react-native';
+import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Spinner } from 'native-base';
+import Placeholder, { Line, Media } from "rn-placeholder";
+const width = Dimensions.get('window').width
+import MapView, { Marker, Polyline } from 'react-native-maps';
+import DateTimePicker from "react-native-modal-datetime-picker";
+import moment from 'moment'
+import { Dialog } from 'react-native-simple-dialogs';
+
+import AutoHeightImage from 'react-native-auto-height-image';
+
+
+mapStyle = [
+  {
+    "featureType": "all",
+    "elementType": "labels.text.fill",
+    "stylers": [
+      {
+        "saturation": 36
+      },
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 40
+      }
+    ]
+  },
+  {
+    "featureType": "all",
+    "elementType": "labels.text.stroke",
+    "stylers": [
+      {
+        "visibility": "on"
+      },
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 16
+      }
+    ]
+  },
+  {
+    "featureType": "all",
+    "elementType": "labels.icon",
+    "stylers": [
+      {
+        "visibility": "off"
+      }
+    ]
+  },
+  {
+    "featureType": "administrative",
+    "elementType": "geometry.fill",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 20
+      }
+    ]
+  },
+  {
+    "featureType": "administrative",
+    "elementType": "geometry.stroke",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 17
+      },
+      {
+        "weight": 1.2
+      }
+    ]
+  },
+  {
+    "featureType": "landscape",
+    "elementType": "geometry",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 20
+      }
+    ]
+  },
+  {
+    "featureType": "poi",
+    "elementType": "geometry",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 21
+      }
+    ]
+  },
+  {
+    "featureType": "road.highway",
+    "elementType": "geometry.fill",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 17
+      }
+    ]
+  },
+  {
+    "featureType": "road.highway",
+    "elementType": "geometry.stroke",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 29
+      },
+      {
+        "weight": 0.2
+      }
+    ]
+  },
+  {
+    "featureType": "road.arterial",
+    "elementType": "geometry",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 18
+      }
+    ]
+  },
+  {
+    "featureType": "road.local",
+    "elementType": "geometry",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 16
+      }
+    ]
+  },
+  {
+    "featureType": "transit",
+    "elementType": "geometry",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 19
+      }
+    ]
+  },
+  {
+    "featureType": "water",
+    "elementType": "geometry",
+    "stylers": [
+      {
+        "color": "#000000"
+      },
+      {
+        "lightness": 17
+      }
+    ]
+  }
+]
+
+
+export default class ShowAllDevices extends Component {
+  // #1055A9
+  static navigationOptions = {
+
+    header: null,
+
+  };
+
+  onSwipe(gestureName, gestureState) {
+    const { SWIPE_UP, SWIPE_DOWN, SWIPE_LEFT, SWIPE_RIGHT } = swipeDirections;
+    this.setState({ gestureName: gestureName });
+    switch (gestureName) {
+      case SWIPE_UP:
+        this.setState({ backgroundColor: 'red' });
+        break;
+      case SWIPE_DOWN:
+        this.setState({ backgroundColor: 'green' });
+        break;
+      case SWIPE_LEFT:
+        this.setState({ backgroundColor: 'blue' });
+        break;
+      case SWIPE_RIGHT:
+        this.setState({ backgroundColor: 'yellow' });
+        break;
+    }
+  }
+  constructor() {
+    super();
+    var t = moment()
+    var oneday = 1000 * 60 * 60 * 24;
+
+    second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
+    third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
+
+    this.state = {
+      isNormal: true,
+      marker_arr: [],
+      marker_arr2: [],
+      start_date_dial: false,
+      tru_date_dial: false,
+      startDate: '',
+      endDate: '',
+      deviceId: '0',
+      customTimeDialog: false,
+      isFirstLoaded:false,
+      isSecondLoaded:false,
+      isThirdLoaded:false,
+      isCustomLoaded:true,
+      historyArray: [
+        { date: 'Today', milage: '0.0', avspeed: "0" },
+        { date: second, milage: '0.0', avspeed: "0" },
+        { date: third, milage: '0.0', avspeed: "0" },
+        { date: 'Custom', milage: '0.0', avspeed: "0" },
+
+      ],
+      firstHistory: [],
+      secondHistory: [],
+      thirdHistory: [],
+
+
+
+    }
+  }
+
+  componentWillMount() {
+
+
+    AsyncStorage.getItem("selected_device").then((val) => {
+
+      json = JSON.parse(val)
+
+      this.setState({ deviceId: json.device_id })
+
+
+    })
+    //  this. getDevices(this)
+    var t = moment()
+    var oneday = 1000 * 60 * 60 * 24;
+    // yyyy-MM-dd'T'HH:mm:ss
+    ds1 = moment(t).format('YYYY-MM-DD 00:00:00');
+    de1 = moment(t).format('YYYY-MM-DD hh:mm:ss');
+    alert(ds1 + ' - ' + de1)
+    ds2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 00:00:00');
+    de2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 23:59:00');
+
+    ds3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 00:00:00');
+    de3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 23:59:00');
+
+
+
+    this.getTodayaData(this, 0, ds1, de1, json.device_id)
+    this.getTodayaData(this, 1, ds2, de2, json.device_id)
+    this.getTodayaData(this, 2, ds3, de3, json.device_id)
+
+
+  }
+  render() {
+    var t = moment()
+    ds1 = moment(t).format("YYYY-MM-DD'T'HH:mm:ss");
+    console.log(ds1);
+
+
+    return (
+
+      <Container  >
+        <Dialog
+          visible={this.state.customTimeDialog}
+
+          onTouchOutside={() => this.setState({ customTimeDialog: false })} >
+          <View style={{ backgroundColor: '#fff', borderRadius: 10 }}>
+            <View
+
+            >
+              <Text style={{ color: '#333', fontSize: 18, fontFamily: 'f_regular', textAlign: 'left' }}>
+                Select Custom Range
+               </Text>
+
+              <View style={{ width: "100%", alignItems: 'center', justifyContent: 'center', paddingLeft: 20, paddingRight: 20, paddingTop: 20 }} flexDirection='row'>
+                <Button block transparent style={{ width: '45%' }} onPress={() => {
+                  this.setState({ start_date_dial: true })
+                }}>
+                  <Text style={{ color: '#000', fontSize: 16, fontFamily: 'f_regular', lineHeight: 20, textAlign: 'center' }}>
+                    {this.state.startDate == '' ? 'Start Date' : moment(moment(this.state.startDate, 'YYYY-MM-DD hh:mm:ss').toDate()).format('DD-MMM hh:mma')}</Text>
+
+
+                </Button>
+                <Text style={{ width: "10%", textAlign: 'center', fontFamily: 'f_light' }}>To</Text>
+                <Button transparent block style={{ width: '45%' }}
+                  onPress={() => {
+                    this.setState({ end_date_dial: true })
+                  }}>
+
+
+                  <Text style={{ color: '#000', fontSize: 16, fontFamily: 'f_regular', lineHeight: 20, textAlign: 'center' }}>{this.state.endDate == '' ? 'End Data' : moment(moment(this.state.endDate, 'YYYY-MM-DD hh:mm:ss').toDate()).format('DD-MMM hh:mma')}</Text>
+                </Button>
+
+              </View>
+
+              <View>
+                <View flexDirection='row' style={{ alignSelf: 'flex-end', paddingRight: 20 }}>
+                  <Button transparent onPress={() => this.setState({ customTimeDialog: false })}
+
+                  ><Text style={{ fontSize: 18, color: '#e74c3c', fontFamily: 'f_regular' }} >Cancel</Text></Button>
+                  <Button transparent danger style={{ marginLeft: 10 }} onPress={() => {
+                    this.setState({ customTimeDialog: false })
+                    this.getTodayaData(this, 3, this.state.startDate, this.state.endDate, this.state.deviceId)
+                  }}><Text style={{ fontSize: 18, color: '#2ecc71', fontFamily: 'f_regular' }}>Apply</Text></Button>
+                </View>
+              </View>
+
+            </View>
+          </View>
+        </Dialog>
+        <DateTimePicker
+          isVisible={this.state.start_date_dial}
+          onConfirm={(date) => {
+            this.setState({ startDate: moment(date).format('YYYY-MM-DD hh:mm:ss') })
+            this.setState({ start_date_dial: false })
+          }}
+          mode='datetime'
+          onCancel={() => {
+            this.setState({ start_date_dial: false })
+          }}
+        />
+
+        <DateTimePicker
+          isVisible={this.state.end_date_dial}
+          mode='datetime'
+          onConfirm={(date) => {
+            this.setState({ endDate: moment(date).format('YYYY-MM-DD hh:mm:ss') })
+            this.setState({ end_date_dial: false })
+          }}
+          onCancel={() => {
+            this.setState({ end_date_dial: false })
+          }}
+        />
+
+
+
+        <MapView
+          ref='map'
+          style={{ flex: 1 }}
+          customMapStyle={mapStyle}
+          mapPadding={{
+            top: 70,
+            right: 10,
+            bottom: 170,
+            left: 10
+          }}
+          mapType={this.state.isNormal ? 'standard' : 'hybrid'}
+        // region={{
+        //   latitude: 37.8025259,
+        //   longitude: -122.4351431,
+        //   latitudeDelta: 0.0922,
+        //   longitudeDelta: 0.0421,
+        // }}
+
+        >
+          <Polyline
+            coordinates={this.state.marker_arr}
+            strokeColor="#f1c40f" // fallback for when `strokeColors` is not supported by the map-provider
+            strokeColors={[
+              '#7F0000',
+              '#00000000', // no color, creates a "long" gradient between the previous and next coordinate
+              '#B24112',
+              '#E5845C',
+              '#238C23',
+              '#7F0000'
+            ]}
+            strokeWidth={2}
+          />
+          {/* <Marker coordinate={{
+      latitude: parseFloat(this.state.cardata.latitude),
+      longitude:parseFloat( this.state.cardata.longitude)}} >
+         <View>
+         <Image style={{width:50,height:50,resizeMode:'contain'}} source={require('../imgs/marker_icon.png')}></Image>
+         </View>
+        </Marker> */}
+
+          {this.print_markers(this, this.state.marker_arr2)}
+        </MapView>
+
+        <View style={{ position: 'absolute', bottom: 0, width: '100%' }} >
+
+          <Image source={require('../imgs/gray_grad2.png')} style={{ resizeMode: 'contain', marginBottom: -4 }}></Image>
+          <View style={{ backgroundColor: '#201f1d' }}>
+
+            <ScrollView style={{ paddingTop: 50, paddingBottom: 20 }} horizontal={true}>
+              {this.displayPackages(this, this.state.historyArray)}
+            </ScrollView>
+          </View>
+        </View>
+
+
+
+        <Button style={{ alignSelf: 'flex-end', width: 60, height: 60, borderRadius: 50, marginBottom: 10, marginRight: 10 }} transparent
+          onPress={() => {
+            this.setState({
+              isNormal: !this.state.isNormal
+            })
+          }}
+        >
+
+          <Image style={{
+            width: 60, height: 60, resizeMode: 'contain',
+          }} source={require('../../src/imgs/ico_satliteView.png')} />
+
+
+        </Button>
+
+
+        <Button style={{ position: 'absolute', width: 60, height: 60, borderRadius: 50, top: 20, left: 0 }} transparent
+          onPress={() => {
+            this.props.navigation.goBack()
+          }}
+        >
+
+          <Icon name='arrow-back' style={{ color: '#fff' }}></Icon>
+
+        </Button>
+      </Container>
+    );
+  }
+
+  getDevices(ref) {
+
+    this.setState({ progressVisible: true })
+
+    var myParams = 'tab=get_device_positions&from_date=2019-04-23 16:02&to_date=2019-04-24 24:02&deviceid=' + ref.state.deviceId;
+    console.log(myParams);
+    var http = new XMLHttpRequest();
+    var url = 'http://ournotify.com/administration/service.php';
+    http.open('POST', url, true);
+    http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    http.onreadystatechange = function () {//Call a function when the state changes.
+
+      if (http.readyState == 4 && http.status == 200) {
+
+
+
+        ojson = JSON.parse(http.response)
+
+        list = ojson.result;
+
+        //  ref.setState({list})
+        ref.convertResultsToRequestv2(list)
+        ref.convertResultsToMarker(ref, list)
+        ref.fit(ref)
+      }
+
+    }
+    http.send(myParams);
+
+  }
+
+  getTodayaData(ref, index, startdate, enddate, deviceId) {
+    if(index==3){
+      
+      this.setState({ isCustomLoaded: false })
+    }
+  
+
+    var myParams = 'tab=get_device_positions&from_date=' + startdate + '&to_date=' + enddate + '&deviceid=' + deviceId;
+    console.log(myParams);
+    var http = new XMLHttpRequest();
+    var url = 'http://ournotify.com/administration/service.php';
+    http.open('POST', url, true);
+    http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    http.onreadystatechange = function () {//Call a function when the state changes.
+
+      if (http.readyState == 4 && http.status == 200) {
+
+        //   console.log(http.response);
+
+        ojson = JSON.parse(http.response)
+
+        list = ojson.result;
+        if (index == 0) {
+          speed = ref.getAvSpeed(list)
+          hisArray = ref.state.historyArray;
+          hisArray[0].avspeed = speed != 'NaN' ? speed : "0"
+          hisArray[0].milage = ref.getTotalMilage(list)
+          ref.setState({ firstHistory: list, historyArray: hisArray,isFirstLoaded:true })
+          ref.convertResultsToRequestv2(list)
+          ref.convertResultsToMarker(ref, list)
+          ref.fit(ref)
+
+        }
+        if (index == 1) {
+          speed = ref.getAvSpeed(list)
+          hisArray = ref.state.historyArray;
+          hisArray[1].avspeed = speed != 'NaN' ? speed : "0"
+          hisArray[1].milage = ref.getTotalMilage(list)
+          ref.setState({ secondHistory: list, historyArray: hisArray,isSecondLoaded:true })
+
+        }
+        if (index == 2) {
+          speed = ref.getAvSpeed(list)
+          hisArray = ref.state.historyArray;
+          hisArray[2].avspeed = speed != 'NaN' ? speed : "0"
+          hisArray[2].milage = ref.getTotalMilage(list)
+
+          ref.setState({ thirdHistory: list, historyArray: hisArray,isThirdLoaded:true })
+
+        }
+        if (index == 3) {
+          speed = ref.getAvSpeed(list)
+          hisArray = ref.state.historyArray;
+          hisArray[3].avspeed = speed != 'NaN' ? speed : "0"
+          hisArray[3].milage = ref.getTotalMilage(list)
+          customDataLoaded = true
+          ref.setState({ customHistoryHistory: list, historyArray: hisArray,isCustomLoaded: true })
+          ref.convertResultsToRequestv2(list)
+          // this.setState({  })
+          ref.convertResultsToMarker(ref, list)
+          ref.fit(ref)
+        }
+
+
+
+      }
+
+    }
+    http.send(myParams);
+
+  }
+
+
+
+
+
+  getAvSpeed(list) {
+    count = 0;
+    speedTotal = 0
+    list.map(function (item) {
+      count++;
+      speedTotal += parseFloat(item.speed == '' ? 0 : item.speed)
+    })
+    console.log(parseFloat(speedTotal / count));
+
+    return parseFloat(speedTotal / count).toFixed(2)
+  }
+  getTotalMilage(list) {
+    count = 0;
+    total = 0
+    list.map(function (item) {
+      count++;
+      total += parseFloat(item.attributes.distance)
+    })
+    console.log("Milage: " + parseFloat(total));
+
+    return parseFloat(total / 1000).toFixed(2)
+  }
+
+  convertResultsToMarker(ref, results) {
+    latlngs = []
+    if (results.length > 0) {
+      first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
+      last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
+      latlngs.push({
+        title: 'Fisrt',
+        cords: first
+      })
+      latlngs.push({
+        title: 'Last',
+        cords: last
+      })
+    }
+    results.map((result) => {
+      // latlngs.push(result.geometry.location);
+      oth = { latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
+      latlngs.push({
+        title: '',
+        cords: oth
+      })
+
+
+    });
+    this.setState({
+      marker_arr2: latlngs
+    })
+    ref.fit(ref);
+    console.log(JSON.stringify(latlngs));
+    // this.createMarkerArray(latlngs) 
+
+  }
+  print_markers(ref, list) {
+
+    return list.map((m, i) => {
+      if (i == 0) {
+
+        return <MapView.Marker
+          coordinate={m.cords}
+          title={m.title}
+          key={`marker-${i}`}
+
+
+
+        >
+          <View>
+
+            <Image style={{ width: 50, height: 50, resizeMode: 'contain' }} source={require('../imgs/marker_start.png')}></Image>
+
+          </View>
+          {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
+          {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
+
+        </MapView.Marker>
+      } else if (i == (list.length - 1)) {
+        return <MapView.Marker
+          coordinate={m.cords}
+          title={m.title}
+          key={`marker-${i}`}
+
+
+
+        >
+          <View>
+            <Image style={{ width: 50, height: 50, resizeMode: 'contain' }} source={require('../imgs/marker_end.png')}></Image>
+          </View>
+          {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
+          {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
+
+        </MapView.Marker>
+      }
+      // else{
+      //   return <MapView.Marker
+      //   coordinate={m.cords}
+      //   title={m.title}
+      //   key={`marker-${i}`}
+
+
+
+      // >
+      // <View>
+      //    <Image style={{width:7,height:7,resizeMode:'contain'}} source={require('../imgs/ico_circle.png')}></Image>
+      //    </View>
+      //   {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
+      //   {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
+
+      // </MapView.Marker>
+      // }
+
+
+    })
+  }
+  convertResultsToRequestv2(results) {
+    latlngs = []
+    results.map((result) => {
+      // latlngs.push(result.geometry.location);
+      latlngs.push({ latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
+      )
+
+    });
+    this.setState({
+      marker_arr: latlngs
+    })
+    // console.log(JSON.stringify(latlngs));
+    // this.createMarkerArray(latlngs) 
+
+  }
+  fit(ref) {
+    setTimeout(function () {
+      //Put All Your Code Here, Which You Want To Execute After Some Delay Time.
+      if (ref.refs.map != null) {
+        ref.refs.map.fitToElements(true);
+      }
+    }, 200);
+
+
+  }
+  displayPackages(ref, list) {
+    return list.map((item, index) => {
+      return <View key={index} style={{ justifyContent: 'center', alignItems: 'center', borderRadius: 7,height:130 }}>
+        <TouchableOpacity onPress={() => {
+
+          if (index == 0) {
+            ref.convertResultsToRequestv2(ref.state.firstHistory)
+            ref.convertResultsToMarker(ref, ref.state.firstHistory)
+            ref.fit(ref)
+          }
+          if (index == 1) {
+            ref.convertResultsToRequestv2(ref.state.secondHistory)
+            ref.convertResultsToMarker(ref, ref.state.secondHistory)
+            ref.fit(ref)
+          }
+          if (index == 2) {
+            ref.convertResultsToRequestv2(ref.state.thirdHistory)
+            ref.convertResultsToMarker(ref, ref.state.thirdHistory)
+            ref.fit(ref)
+          }
+          if (index == 3) {
+            if (ref.state.customHistoryHistory != null) {
+              ref.convertResultsToRequestv2(ref.state.customHistoryHistory)
+              ref.convertResultsToMarker(ref, ref.state.customHistoryHistory)
+              ref.fit(ref)
+            } else {
+              ref.setState({ customTimeDialog: true })
+            }
+
+
+          }
+        }}>
+
+
+
+          <View style={{ paddingLeft: 40, paddingRight: 40, paddingTop: 15, paddingBottom: 15, backgroundColor: '#2e2b28', margin: 10, borderRadius: 10 }}>
+            <Text style={{ color: '#fff', fontSize: 20, fontFamily: 'f_bold' }}>{item.date}</Text>
+            <View style={{ backgroundColor: '#fff', height: 3, width: 35, borderRadius: 30, marginTop: 0, marginBottom: 5 }}>
+              <View/>
+            </View>
+            
+            {(index==0 && ref.state.isFirstLoaded)&& <View>
+              <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Milage: {item.milage} KM </Text>
+            <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Speed: {item.avspeed} KM/H</Text>
+            </View>}
+            {(index==0 && !ref.state.isFirstLoaded)&& <View>
+             <ActivityIndicator/>
+            </View>}
+            {(index==1 && !ref.state.isSecondLoaded)&& <View>
+             <ActivityIndicator/>
+            </View>}
+            {(index==2 && !ref.state.isThirdLoaded)&& <View>
+             <ActivityIndicator/>
+            </View>} 
+           
+            
+            {(index==1 && ref.state.isSecondLoaded)&& <View>
+              <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Milage: {item.milage} KM </Text>
+            <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Speed: {item.avspeed} KM/H</Text>
+            </View>}
+            {(index==2 && ref.state.isThirdLoaded)&& <View>
+              <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Milage: {item.milage} KM </Text>
+            <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Speed: {item.avspeed} KM/H</Text>
+            </View>}
+            {(index==3 && !ref.state.isCustomLoaded)&& <View>
+             <ActivityIndicator/>
+            </View>}
+
+            {(index==3 && ref.state.isCustomLoaded)&& <View>
+              <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Milage: {item.milage} KM </Text>
+            <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Speed: {item.avspeed} KM/H</Text>
+            </View>}
+              {(index == 3 && this.state.customHistoryHistory != null) && 
+              <TouchableOpacity
+                onPress={() => {
+                  hisArray = ref.state.historyArray;
+                  hisArray[3].avspeed = "0"
+                  hisArray[3].milage = "0"
+
+                  ref.setState({
+                    customHistoryHistory: null,
+                    historyArray: hisArray
+                  })
+                }}
+                style={{ position: 'absolute', right: 0, top: 0, paddingRight: 20, paddingTop: 25, }}>
+                <Icon name='close-circle' style={{ color: '#fff', fontSize: 20 }} ></Icon>
+              </TouchableOpacity>
+              }
+
+          </View>
+        </TouchableOpacity>
+      </View>
+
+    })
+  }
+}
+

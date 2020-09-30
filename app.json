@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Ournotify",
+    "slug": "ournotify-exp",
+    "privacy": "public",
+    "sdkVersion": "35.0.0",
+    "notification": { 
+      "icon": "./assets/bell.png"
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "version": "1.3.3",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#052a7a"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "buildNumber": "23",
+      "bundleIdentifier": "com.app.ournotify",
+      "config":{
+        "googleMapsApiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
+      }
+    },
+    "android":{
+      "package": "com.ournotify.app",
+      "versionCode": 22,
+      "config":{
+        "googleMaps":{
+          "apiKey":"AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
+        }
+      }
+    }
+  }
+}

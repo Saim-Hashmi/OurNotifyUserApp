@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity, ScrollView, RefreshControl } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Textarea, Form, H3, Fab, Spinner } from 'native-base';
+import {  Text, View, Dimensions, ScrollView, RefreshControl } from 'react-native';
+import { Icon, ScrollView as NBScrollView, Button, Box, Fab, Spinner, VStack, HStack, Center, Divider } from 'native-base';
 import api from '../utils/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
 import moment from 'moment'
-export default class VehicleSelect extends Component {
+export default class ShowTicket extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -62,13 +63,13 @@ export default class VehicleSelect extends Component {
     let Value = this.state.lang
     return (
 
-      <Container style={{ backgroundColor: '#052a7a' }} >
-        <View style={{ alignItems: 'center', marginBottom: 20, backgroundColor: '#063085', paddingBottom: 10 }}>
+      <Box safeArea flex={1} bg="#052a7a">
+        <Box alignItems="center" mb={5} bg="#063085" pb={3}>
           <AutoHeightImage
             width={width - 200}
             style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-        </View>
+        </Box>
 
         {this.state.index == 0 ?
           <View>
@@ -101,52 +102,52 @@ Gulshan-e-Iqbal, Karachi.</Text>
           :
 
 
-          <ScrollView
+          <NBScrollView
+            flex={1}
             refreshControl={
               <RefreshControl
                 refreshing={this.state.refreshing}
                 onRefresh={this._onRefresh}
               />
             }
-
           >
             <Text style={{ textAlign: 'center', color: '#fff', fontFamily: 'f_nxbold', fontSize: 18 }}> {api.print('MyTickets', Value)}</Text>
-            {this.state.progressVisible && <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-              <Spinner />
-            </View>}
+            {this.state.progressVisible && (
+              <Center flex={1} mt={4}>
+                <Spinner color="white" />
+              </Center>
+            )}
             {this.displayPackages(this, this.state.tickets, Value)}
-          </ScrollView>
+          </NBScrollView>
 
         }
         <Fab
-          direction="up"
-          containerStyle={{}}
-          style={{ backgroundColor: '#5067FF' }}
-          position="bottomRight"
+          renderInPortal={false}
+          shadow={2}
+          size="sm"
           onPress={() => {
             if (this.state.index == 0) {
               this.setState({ index: 1 })
             } else {
               this.props.navigation.navigate('Addticket')
             }
-          }}>
-          {this.state.index == 0 ?
-            <Text style={{ fontSize: 10 }}>{api.print('ViewTicket', Value)}</Text>
+          }}
+          icon={this.state.index == 0 ?
+            <Text style={{ fontSize: 10, color: 'white' }}>{api.print('ViewTicket', Value)}</Text>
             :
-            <Icon name="add" />
+            <Icon as={Icon} name="add" color="white" />
           }
-
-
-        </Fab>
-        <Button transparent onPress={() => {
-
-          this.props.navigation.goBack();
-
-        }} style={{ position: 'absolute', top: 35, left: 5 }}>
-          <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
-
+        />
+        <Button
+          variant="unstyled"
+          onPress={() => {
+            this.props.navigation.goBack();
+          }}
+          style={{ position: 'absolute', top: 35, left: 5 }}
+        >
+          <Icon as={Icon} name='arrow-back' color="white" />
         </Button>
-      </Container>
+      </Box>
     );
   }
 
@@ -216,7 +217,7 @@ Gulshan-e-Iqbal, Karachi.</Text>
 
         </View>
 
-        <Item style={{ borderBottomColor: '#ccc', marginLeft: 10, marginRight: 10 }} />
+        <Divider bg="#ccc" mx={2} my={2} />
       </View>
 
     })

@@ -7,16 +7,16 @@
  */
 
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Spinner } from 'native-base';
+import {  Text, View, Image, Dimensions, TouchableOpacity } from 'react-native';
+import { Icon, ScrollView, Button, Box, Spinner, Center, VStack, HStack } from 'native-base';
 import * as Font from 'expo-font';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
 import Axios from 'axios';
 import api from '../utils/api';
 
-export default class VehicleSelect extends Component {
+export default class Movementalert extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -79,63 +79,44 @@ export default class VehicleSelect extends Component {
 
     return (
 
-      <Container  >
+      <Box flex={1}>
         <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
-        <View style={{ alignItems: 'center', marginBottom: 20 }}>
+        <Box alignItems="center" mb={5}>
           <AutoHeightImage
             width={width - 200}
             style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-        </View>
-        <Button transparent onPress={() => {
+        </Box>
+        <Button variant="unstyled" onPress={() => {
 
           this.props.navigation.goBack();
 
-        }} style={{ position: 'absolute', marginTop: 35 }}>
-          <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
+        }} style={{ position: 'absolute', top: 35, left: 10 }}>
+          <Icon as={Icon} name='arrow-back' color="white" />
 
         </Button>
         {this.state.fontLoaded &&
-          <Content style={{ backgroundColor: '#181818' }}>
+          <ScrollView flex={1} bg="#181818">
 
             <TouchableOpacity onPress={() => {
-
-
-              // alert(JSON.stringify())
               this.updateMoveFlag(this, '')
-
-
-
-
-
-
-
-
-
             }}>
-              <View style={{ width: '100%', justifyContent: 'center', alignItem: 'center', marginTop: 30 }}>
+              <Box w="100%" justifyContent="center" alignItems="center" mt={30}>
                 <Text style={{ textAlign: 'center', color: '#fff', fontSize: 12, fontFamily: 'f_light', marginBottom: 10 }}>{api.print('MovementAlertDeclaration', Value)}</Text>
 
-                <View style={{
-                  width: 220, height: 220, borderColor: '#000', borderWidth: 20, borderRadius: 1000,
-                  justifyContent: 'center', alignItem: 'center', alignSelf: 'center'
-                }}>
-
-                  {this.state.isLoading ? <Spinner /> : (<View>
-
-                    <Text style={{ textAlign: 'center', color: '#fff', fontSize: 25, fontFamily: 'f_regular' }}>{this.state.movement_on ? api.print('TurnOn', Value) : api.print('TurnOff', Value)}</Text>
-                    {/* <Text style={{textAlign:'center',color:'#fff',fontSize:12,fontFamily:'f_light'}}> MOVEMENT{this.state.movement_on} ALERT. </Text> */}
-                    <Text style={{ textAlign: 'center', color: '#fff', fontSize: 12, fontFamily: 'f_light' }}>{api.print('MovementAlert', Value)}</Text>
-
-                  </View>)}
-
-                </View>
-
-              </View>
+                <Box w={220} h={220} borderColor="#000" borderWidth={20} rounded="full" justifyContent="center" alignItems="center">
+                  {this.state.isLoading ? <Spinner color="white" /> : (
+                    <VStack>
+                      <Text style={{ textAlign: 'center', color: '#fff', fontSize: 25, fontFamily: 'f_regular' }}>{this.state.movement_on ? api.print('TurnOn', Value) : api.print('TurnOff', Value)}</Text>
+                      <Text style={{ textAlign: 'center', color: '#fff', fontSize: 12, fontFamily: 'f_light' }}>{api.print('MovementAlert', Value)}</Text>
+                    </VStack>
+                  )}
+                </Box>
+              </Box>
             </TouchableOpacity>
 
-          </Content>
+          </ScrollView>
 
         }
         <View style={{ justifyContent: 'center', alignItems: 'center', bottom: 0, position: "absolute", width: '100%' }}>
@@ -155,7 +136,7 @@ export default class VehicleSelect extends Component {
 
 
 
-      </Container>
+      </Box>
     );
   }
 

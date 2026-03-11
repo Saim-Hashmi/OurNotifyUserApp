@@ -1,23 +1,10 @@
 import React from 'react';
-import { AsyncStorage, StyleSheet, Text, View, Image, Dimensions, TouchableOpacity, Keyboard } from 'react-native';
+import { StyleSheet, Text, View, Image, Dimensions, Keyboard, Alert } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Item, Input, Content, Container, Form, Button, Icon, Spinner, Root, Toast } from 'native-base';
-import { ProgressDialog } from 'react-native-simple-dialogs';
+import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Font from 'expo-font';
-import {
-  BallIndicator,
-  BarIndicator,
-  DotIndicator,
-  MaterialIndicator,
-  PacmanIndicator,
-  PulseIndicator,
-  SkypeIndicator,
-  UIActivityIndicator,
-  WaveIndicator,
-} from 'react-native-indicators';
-
-import api from '../utils/api'
-import { lang } from 'moment';
+import { Icon, Input, Button, Box, VStack, HStack, Pressable } from 'native-base';
 
 const width = Dimensions.get('window').width
 
@@ -57,30 +44,14 @@ export default class Login extends React.Component {
 
   }
   login(ref, username, password) {
-    
+
 
     if (username == '') {
-
-
-      Toast.show({
-        text: "User name is empty",
-        textStyle: { fontFamily: "f_nxlight", marginTop: 30 },
-        position: "top",
-        type: "danger",
-        duration: 2000
-      })
+      Alert.alert('Error', 'User name is empty');
       return
     }
     if (password == '') {
-
-
-      Toast.show({
-        text: "Password is empty",
-        textStyle: { fontFamily: "f_nxlight", marginTop: 30 },
-        position: "top",
-        type: "danger",
-        duration: 2000
-      })
+      Alert.alert('Error', 'Password is empty');
       return
     }
     this.setState({ progressVisible: true })
@@ -114,13 +85,7 @@ export default class Login extends React.Component {
           }
         } else {
           // alert("")
-          Toast.show({
-            text: "Username or password is invalid",
-            textStyle: { fontFamily: "f_nxlight", marginTop: 30 },
-            position: "top",
-            type: "danger",
-            duration: 2000
-          })
+          Alert.alert('Error', 'Username or password is invalid');
         }
       }
 
@@ -133,110 +98,90 @@ export default class Login extends React.Component {
 
     if (!this.state.fontLoaded) return <View />
     return (
-      <Root style={{ paddingTop: 20 }}>
-        <Container style={styles.container}>
+      <Box flex={1}>
 
-          <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
-
-            
-
-          <Content style={{ width: '100%' }}>
-          
-          <TouchableOpacity style={{alignSelf:'flex-end',}}
-                onPress={() => {
-
-                  this.setState({ lang: !this.state.lang })
-                  AsyncStorage.setItem('language', '' + JSON.stringify(!this.state.lang))
-                  // this.props.navigation.replace('HomeScreenRouter')
-                }}
+        <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
 
-              >
-              
-          <Image style={{ width:30,height:30,resizeMode:'contain',marginTop:40,marginRight:15,tintColor:'#fff' }} source={require('../imgs/translate.png')}></Image>
-          </TouchableOpacity>
-            <AutoHeightImage
-              width={width - 150}
-              style={{  marginTop: 0, alignSelf: 'center',resizeMode:'contain' }} source={require('../imgs/full_app_icon.png')}></AutoHeightImage>
-            
-            <View style={{ marginLeft: 20, marginRight: 20, marginTop: 40 }}>
 
+        <VStack flex={1}>
+          <HStack justifyContent="flex-end" px={4} pt={10}>
+            <Pressable
+              onPress={() => {
+                this.setState({ lang: !this.state.lang })
+                AsyncStorage.setItem('language', '' + JSON.stringify(!this.state.lang))
+              }}
+            >
+              <Image style={{ width: 30, height: 30, resizeMode: 'contain', tintColor: '#fff' }} source={require('../imgs/translate.png')} />
+            </Pressable>
+          </HStack>
 
-              <View style={{ borderColor: 'transparent', marginTop: 20 }}>
-                <Item style={{ borderColor: 'transparent', borderRadius: 8, marginLeft: 7, marginRight: 7, backgroundColor: '#ffeecc' }}>
-                  <Icon name='person' style={{ marginLeft: 10 }}></Icon>
-                  <View style={{ borderColor: '#000', borderRadius: 8, borderWidth: 2, top: -3, left: -5, height: '100%', width: '103%', position: 'absolute' }}></View>
+          <AutoHeightImage
+            width={width - 150}
+            style={{ alignSelf: 'center', resizeMode: 'contain' }} source={require('../imgs/full_app_icon.png')}></AutoHeightImage>
 
-                  <Input onChangeText={username => {
+          <VStack space={5} px={5} mt={10}>
+            <Box bg="#ffeecc" p={1} rounded="md" borderBottomWidth={2} borderColor="black">
+              <HStack space={2} alignItems="center">
+                <Icon as={Ionicons} name='person' size="md" color="black" ml={2} />
+                <Input
+                  onChangeText={username => this.setState({ username })}
+                  keyboardType='phone-pad'
+                  style={{ fontFamily: 'f_nxlight' }}
+                  variant="unstyled"
+                  placeholder={api.print('ContactNo', Value)}
+                  placeholderTextColor="#888"
+                  flex={1}
+                />
+              </HStack>
+            </Box>
 
-                    this.setState({ username })
+            <Box bg="#ffeecc" p={1} rounded="md" borderBottomWidth={2} borderColor="black">
+              <HStack space={2} alignItems="center">
+                <Icon as={Ionicons} name='lock-closed' size="md" color="black" ml={2} />
+                <Input
+                  onChangeText={password => this.setState({ password })}
+                  style={{ fontFamily: 'f_nxlight' }}
+                  variant="unstyled"
+                  placeholder={api.print('Password', Value)}
+                  placeholderTextColor="#888"
+                  secureTextEntry={true}
+                  flex={1}
+                />
+              </HStack>
+            </Box>
+          </VStack>
 
-                  }}
-                    keyboardType='phone-pad'
-                    style={{ fontFamily: 'f_nxlight' }}
-                    placeholder={api.print('ContactNo', Value)} />
+          {this.state.progressVisible && <BarIndicator color='#fff' style={{ marginTop: 20, }} />}
 
-                </Item>
-
-              </View>
-
-              <View style={{ borderColor: 'transparent', marginTop: 20 }}>
-                <Item style={{ borderColor: 'transparent', borderRadius: 8, marginLeft: 7, marginRight: 7, backgroundColor: '#ffeecc' }}>
-                  <Icon name='lock' style={{ marginLeft: 10 }}></Icon>
-                  <View style={{ borderColor: '#000', borderRadius: 8, borderWidth: 2, top: -3, left: -5, height: '100%', width: '103%', position: 'absolute' }}></View>
-
-                  <Input onChangeText={password => {
-
-                    this.setState({ password })
-
-                  }}
-                    style={{ fontFamily: 'f_nxlight' }}
-                    placeholder={api.print('Password', Value)}
-                    secureTextEntry={true}
-                  />
-
-                </Item>
-
-              </View>
-            </View>
-
-            {this.state.progressVisible && <BarIndicator color='#fff' style={{ marginTop: 20, }} />}
-
-            {!this.state.progressVisible &&
-              <Button transparent onPress={() => {
-                Keyboard.dismiss()
+          {!this.state.progressVisible && (
+            <Button
+              onPress={() => {
+                Keyboard.dismiss();
                 this.login(this, this.state.username, this.state.password);
+              }}
+              mt={5}
+              mx={5}
+              bg="transparent"
+              borderColor="#7a8eba"
+              borderWidth={1}
+              rounded="md"
+              h={12}
+            >
+              <Text style={{ color: '#fff', fontFamily: 'f_nxbold' }}>{api.print('LOGIN', Value)}</Text>
+            </Button>
+          )}
 
-              }} style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: 20, borderColor: '#7a8eba', borderRadius: 7, borderWidth: 1, width: 100, justifyContent: 'center', alignItems: 'center' }}>
-
-
-
-                <Text style={{ color: '#fff', fontFamily: 'f_nxbold' }}>{api.print('LOGIN', Value)}</Text>
-              </Button>
-            }
-            <View flexDirection='row' transparent style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: 20, paddingLeft: 40, paddingRight: 40 }}>
-              <TouchableOpacity onPress={() => {
-                this.props.navigation.navigate('ForgetPassword')
-              }}>
-                <Text style={{ color: '#fff', fontFamily: 'f_nxlight' }}>{api.print('ForgetPassword', Value)}</Text>
-
-              </TouchableOpacity>
-              <Text style={{ color: '#fff', fontFamily: 'f_nxlight' }}>  |  </Text>
-              <TouchableOpacity
-                onPress={() => {
-                  this.props.navigation.navigate('ContactUs')
-                }}
-
-
-              >
-                <Text style={{ color: '#f5d10a', fontFamily: 'f_nxlight' }}>{api.print('Support', Value)}</Text>
-              </TouchableOpacity>
-              
-
-
-              {/* f5d10a */}
-            </View>
-{/*             
+          <HStack justifyContent="center" mt={5} space={4}>
+            <Pressable onPress={() => this.props.navigation.navigate('ForgetPassword')}>
+              <Text style={{ color: '#fff', fontFamily: 'f_nxlight' }}>{api.print('ForgetPassword', Value)}</Text>
+            </Pressable>
+            <Text style={{ color: '#fff' }}>|</Text>
+            <Pressable onPress={() => this.props.navigation.navigate('ContactUs')}>
+              <Text style={{ color: '#f5d10a', fontFamily: 'f_nxlight' }}>{api.print('Support', Value)}</Text>
+            </Pressable>
+          </HStack>
+          {/*             
             <TouchableOpacity style={{alignItems:'center', marginTop:10}}
                 onPress={() => {
 
@@ -249,14 +194,12 @@ export default class Login extends React.Component {
               >
                 <Text style={{ color: '#f5d10a', fontFamily: 'f_nxlight',borderBottomWidth:0.5, borderBottomColor:'#fff' }}>{api.print('LANGUAGE', Value)}</Text>
               </TouchableOpacity> */}
-            <AutoHeightImage width={width} source={require('../imgs/bottom_vector.png')}></AutoHeightImage>
+          <AutoHeightImage width={width} source={require('../imgs/bottom_vector.png')}></AutoHeightImage>
+        </VStack>
+        <Text style={{ color: '#fff', textAlign: 'center', fontSize: 12, marginBottom: 10 }}>Powered By:<Text style={{ color: '#fff', textAlign: 'center', fontFamily: 'f_nxbold', fontSize: 12 }}> MediaDoctorz Pvt. Ltd.</Text> </Text>
+      </Box>
 
-          </Content>
-          <Text style={{color:'#fff',textAlign:'center',fontSize:12,marginBottom:10}}>Powered By:<Text style={{color:'#fff',textAlign:'center',fontFamily:'f_nxbold',fontSize:12}}> MediaDoctorz Pvt. Ltd.</Text> </Text>
 
-        </Container>
-
-      </Root>
     );
   }
 }
@@ -264,7 +207,7 @@ export default class Login extends React.Component {
 const styles = StyleSheet.create({
   container: {
 
-
+    flex: 1,
     alignItems: 'center',
 
   },

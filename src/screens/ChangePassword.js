@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import {
   AppRegistry,
-  AsyncStorage,
+
   StatusBar,
   ActivityIndicator,
 Image,
@@ -9,13 +9,9 @@ Image,
   KeyboardAvoidingView,Dimensions, Keyboard,
   View // Container component
 } from "react-native";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Container,Text, Header, Left, Body, Right ,
-  Icon,Title,Button, Content,TouchableOpacity,Toast,
-  Card,CardItem,Form,Label,
-  Item, Input,List,ListItem, Fab ,Root,Drawer,
-                                  Thumbnail,
-                                  Spinner} from 'native-base';
+import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading } from 'native-base';
 import Axios from 'axios';
 import api from '../utils/api'
 
@@ -60,12 +56,12 @@ export default class ChangePassword extends Component {
   
   render() {
 
-    if(!this.state.fontLoaded) return <View/>
+    if (!this.state.fontLoaded) return <Box flex={1} bg="white" />
     return (
-        <Root>
+        <View style={{ flex: 1 }}>
 
-      <KeyboardAvoidingView style={{flex: 1}} behavior="padding">
-      <Container style={{backgroundColor:'#f6f6f6'}}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <Box flex={1} bg="#f6f6f6">
         <StatusBar
                backgroundColor="#F27368"
                barStyle="light-content"
@@ -73,54 +69,90 @@ export default class ChangePassword extends Component {
 
             <Image style={{position:'absolute',top:0,bottom:0,left:0,right:0}} source={require('../imgs/blue_grad.png')}></Image>
 
-            <View style={{ alignItems: 'center', marginBottom: 20 }}>
+            <Box alignItems="center" mb={5}>
+            <AutoHeightImage
+              width={width - 200}
+              style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
+
+          </Box>
+
+          <Button variant="unstyled" onPress={() => {
+
+            this.props.navigation.replace('HomeScreenRouter')
+
+          }} style={{ position: 'absolute', marginTop: 35 }}>
+            <Icon as={Icon} name='arrow-back' color="white" />
+          </Button>
 
 
-<AutoHeightImage
-    width={width - 200}
-    style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
+          <ScrollView showsVerticalScrollIndicator={false} flex={1} mx={5}>
 
-</View>
+            <Image source={require('../imgs/1.png')}
+              style={{ resizeMode: 'contain', width: 150, height: 150, alignSelf: 'center', marginTop: 30, marginBottom: 50 }}
+            />
 
-<Button transparent onPress={() => {
+            <VStack space={4}>
+              <Box bg="white" rounded="md" px={3}>
+                <HStack alignItems="center">
+                  <Icon as={Icon} name='key' size={5} />
+                  <Input
+                    value={this.state.oldpass}
+                    variant="unstyled"
+                    flex={1}
+                    style={{ fontFamily: 'f_nxlight' }}
+                    placeholder='Old Password'
+                    secureTextEntry={true}
+                    onChangeText={oldpass => this.setState({ oldpass })}
+                  />
+                </HStack>
+              </Box>
 
-this.props.navigation.replace('HomeScreenRouter')
+              <Box bg="white" rounded="md" px={3}>
+                <HStack alignItems="center">
+                  <Icon as={Icon} name='key' size={5} />
+                  <Input
+                    value={this.state.password}
+                    variant="unstyled"
+                    flex={1}
+                    style={{ fontFamily: 'f_nxlight' }}
+                    placeholder='New Password'
+                    secureTextEntry={true}
+                    onChangeText={password => this.setState({ password })}
+                  />
+                </HStack>
+              </Box>
 
-}} style={{ position: 'absolute', marginTop: 35 }}>
-<Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
-</Button>
+              <Box bg="white" rounded="md" px={3}>
+                <HStack alignItems="center">
+                  <Icon as={Icon} name='key' size={5} />
+                  <Input
+                    value={this.state.confirmpass}
+                    variant="unstyled"
+                    flex={1}
+                    style={{ fontFamily: 'f_nxlight' }}
+                    placeholder='Confirm Password'
+                    secureTextEntry={true}
+                    onChangeText={confirmpass => this.setState({ confirmpass })}
+                  />
+                </HStack>
+              </Box>
+
+              <Button
+                onPress={() => { this.updatePassword(this) }}
+                bg="#ffbe2f"
+                rounded="md"
+                mt={4}
+                mb={10}
+              >
+                <Text style={{ color: '#000', fontFamily: 'f_nxlight' }}>Change Password</Text>
+              </Button>
+            </VStack>
+          </ScrollView>
 
 
-            <Content showsVerticalScrollIndicator={false} style={{marginLeft:30,marginRight:30,height:'60%',}}>
-
-                <Image source={require('../imgs/1.png')} 
-                    style={{resizeMode: 'contain', width: 150, height: 150, alignSelf: 'center', marginTop: 30, marginBottom: 50 }}
-                />
-
-<Item regular style={{borderRadius:7,backgroundColor:'#ffffff',marginTop:10}}>
-   <Icon name='key'></Icon>
-  <Input value={this.state.oldpass} style={{fontFamily: 'f_nxlight'}} placeholder='Old Password'  secureTextEntry={true} onChangeText={oldpass => this.setState({ oldpass })} />
-</Item>
-
-<Item regular style={{borderRadius:7,backgroundColor:'#ffffff',marginTop:10}}>
-    <Icon name='key'></Icon>
-  <Input value={this.state.password} style={{fontFamily: 'f_nxlight'}} placeholder='New Password'  secureTextEntry={true} onChangeText={password => this.setState({ password })} />
-</Item>
-
- <Item regular style={{borderRadius:7,backgroundColor:'#ffffff',marginTop:10}}>
-   <Icon name='key'></Icon>
-  <Input value={this.state.confirmpass} style={{fontFamily: 'f_nxlight'}} placeholder='Confirm Password'  secureTextEntry={true} onChangeText={confirmpass => this.setState({ confirmpass })} />
-</Item>
-<Button block onPress={() => {  this.updatePassword(this) }} style={{borderRadius:7,backgroundColor:'#ffbe2f',marginTop:30}}>
-            <Text style={{color: '#000', fontFamily: 'f_nxlight'}}>Change Password</Text>
-</Button>
-</Content>
-
-
-     </Container>
-
+        </Box>
       </KeyboardAvoidingView>
-      </Root>
+      </View>
     );
 }
 

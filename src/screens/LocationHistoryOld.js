@@ -1,15 +1,15 @@
 
-import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Spinner } from 'native-base';
-import Placeholder, { Line, Media } from "rn-placeholder";
+import { Component } from 'react';
+import {  Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView } from 'react-native';
+import { Icon, Button, Box, HStack } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import MapView, { Polyline } from 'react-native-maps';
 import DateTimePicker from "react-native-modal-datetime-picker";
 import moment from 'moment'
 import { Dialog } from 'react-native-simple-dialogs';
 
-import AutoHeightImage from 'react-native-auto-height-image';
 
 
 mapStyle = [
@@ -181,7 +181,7 @@ mapStyle = [
 ]
 
 
-export default class ShowAllDevices extends Component {
+export default class LocationHistoryOld extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -285,7 +285,7 @@ export default class ShowAllDevices extends Component {
 
     return (
 
-      <Container  >
+      <Box safeArea flex={1} bg="#052a7a">
         <Dialog
           visible={this.state.customTimeDialog}
 
@@ -298,26 +298,19 @@ export default class ShowAllDevices extends Component {
                 Select Custom Range
                </Text>
 
-              <View style={{ width: "100%", alignItems: 'center', justifyContent: 'center', paddingLeft: 20, paddingRight: 20, paddingTop: 20 }} flexDirection='row'>
-                <Button block transparent style={{ width: '45%' }} onPress={() => {
-                  this.setState({ start_date_dial: true })
-                }}>
-                  <Text style={{ color: '#000', fontSize: 16, fontFamily: 'f_regular', lineHeight: 20, textAlign: 'center' }}>
-                    {this.state.startDate == '' ? 'Start Date' : moment(moment(this.state.startDate, 'YYYY-MM-DD hh:mm:ss').toDate()).format('DD-MMM hh:mma')}</Text>
-
-
+              <HStack space={4} alignItems="center" justifyContent="center" px={4} pt={4}>
+                <Button variant="unstyled" flex={1} onPress={() => this.setState({ start_date_dial: true })}>
+                  <Text style={{ color: '#000', fontSize: 16, fontFamily: 'f_regular', textAlign: 'center' }}>
+                    {this.state.startDate == '' ? 'Start Date' : moment(this.state.startDate, 'YYYY-MM-DD hh:mm:ss').format('DD-MMM hh:mma')}
+                  </Text>
                 </Button>
-                <Text style={{ width: "10%", textAlign: 'center', fontFamily: 'f_light' }}>To</Text>
-                <Button transparent block style={{ width: '45%' }}
-                  onPress={() => {
-                    this.setState({ end_date_dial: true })
-                  }}>
-
-
-                  <Text style={{ color: '#000', fontSize: 16, fontFamily: 'f_regular', lineHeight: 20, textAlign: 'center' }}>{this.state.endDate == '' ? 'End Data' : moment(moment(this.state.endDate, 'YYYY-MM-DD hh:mm:ss').toDate()).format('DD-MMM hh:mma')}</Text>
+                <Text style={{ fontFamily: 'f_light' }}>To</Text>
+                <Button variant="unstyled" flex={1} onPress={() => this.setState({ end_date_dial: true })}>
+                  <Text style={{ color: '#000', fontSize: 16, fontFamily: 'f_regular', textAlign: 'center' }}>
+                    {this.state.endDate == '' ? 'End Data' : moment(this.state.endDate, 'YYYY-MM-DD hh:mm:ss').format('DD-MMM hh:mma')}
+                  </Text>
                 </Button>
-
-              </View>
+              </HStack>
 
               <View>
                 <View flexDirection='row' style={{ alignSelf: 'flex-end', paddingRight: 20 }}>
@@ -416,32 +409,35 @@ export default class ShowAllDevices extends Component {
 
 
 
-        <Button style={{ alignSelf: 'flex-end', width: 60, height: 60, borderRadius: 50, marginBottom: 10, marginRight: 10 }} transparent
+        <Button
+          variant="unstyled"
+          position="absolute"
+          right={2}
+          bottom={160}
           onPress={() => {
             this.setState({
               isNormal: !this.state.isNormal
             })
           }}
         >
-
           <Image style={{
             width: 60, height: 60, resizeMode: 'contain',
           }} source={require('../../src/imgs/ico_satliteView.png')} />
-
-
         </Button>
 
 
-        <Button style={{ position: 'absolute', width: 60, height: 60, borderRadius: 50, top: 20, left: 0 }} transparent
+        <Button
+          variant="unstyled"
+          position="absolute"
+          top={5}
+          left={2}
           onPress={() => {
             this.props.navigation.goBack()
           }}
         >
-
-          <Icon name='arrow-back' style={{ color: '#fff' }}></Icon>
-
+          <Icon as={Ionicons} name='arrow-back' color="white" />
         </Button>
-      </Container>
+      </Box>
     );
   }
 
@@ -777,7 +773,7 @@ export default class ShowAllDevices extends Component {
                   })
                 }}
                 style={{ position: 'absolute', right: 0, top: 0, paddingRight: 20, paddingTop: 25, }}>
-                <Icon name='close-circle' style={{ color: '#fff', fontSize: 20 }} ></Icon>
+                <Icon as={Ionicons} name='close-circle' style={{ color: '#fff', fontSize: 20 }} />
               </TouchableOpacity>
               }
 

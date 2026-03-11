@@ -1,21 +1,9 @@
 import React from 'react';
-import { AsyncStorage, StyleSheet, Text, View, Image, Dimensions, StatusBar, TouchableOpacity, KeyboardAvoidingView, Keyboard } from 'react-native';
+import {  StyleSheet, Text, View, Image, Dimensions, StatusBar, KeyboardAvoidingView, Keyboard } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Item, Input, Content, Container, Form, Button, Icon, Spinner, Root, Toast, Picker, Textarea } from 'native-base';
-import { ProgressDialog } from 'react-native-simple-dialogs';
-import Constants from 'expo-constants';
+import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Select, TextArea, Spacer } from 'native-base';
 import * as Font from 'expo-font';
-import {
-    BallIndicator,
-    BarIndicator,
-    DotIndicator,
-    MaterialIndicator,
-    PacmanIndicator,
-    PulseIndicator,
-    SkypeIndicator,
-    UIActivityIndicator,
-    WaveIndicator,
-} from 'react-native-indicators';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import api from '../utils/api'
 
@@ -117,11 +105,11 @@ export default class TransactionScreen extends React.Component {
 
     render() {
         let Value = this.state.lang
-        if (!this.state.fontLoaded) return <View />
+        if (!this.state.fontLoaded) return <Box flex={1} bg="white" />
         return (
-            <Root style={{ paddingTop: 20 }}>
-                <KeyboardAvoidingView style={{ flex: 1 }} behavior='padding'>
-                    <Container style={styles.container}>
+            <Box flex={1} pt={5}>
+                <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+                    <Box flex={1} bg="#052a7a">
                         <StatusBar
                             backgroundColor="#F27368"
                             barStyle="light-content"
@@ -129,19 +117,17 @@ export default class TransactionScreen extends React.Component {
 
                         <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
-                        <View style={{ alignItems: 'center', marginBottom: 20 }}>
-
-
+                        <Box alignItems="center" mb={5}>
                             <AutoHeightImage
                                 width={width - 200}
                                 style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-                        </View>
+                        </Box>
 
 
 
 
-                        <Content showsVerticalScrollIndicator={false}>
+                        <ScrollView showsVerticalScrollIndicator={false} flex={1}>
 
                             <Image source={{ uri: 'http://ournotify.com/' + this.state.item.image }}
                                 style={{ resizeMode: 'contain', width: '100%', height: 120, alignSelf: 'center', marginTop: 20, marginBottom: 3 }}
@@ -152,58 +138,67 @@ export default class TransactionScreen extends React.Component {
                             {/* <Text style={{ textAlign: 'center', fontFamily: 'f_light', color: '#fff', fontSize: 20 }}>{this.state.item.accno}</Text> */}
                             <Text style={{ textAlign: 'center', color: '#fff', fontSize: 18 }}>{api.print('Package', Value)} : {600 * parseInt(this.state.account_id)}</Text>
 
-                            <View style={{ width: '85%', alignSelf: 'center', marginTop: 5, }}>
-                                <Item picker style={{ backgroundColor: '#fff', borderRadius: 10 }}>
-                                    <Picker
-                                        mode="dropdown"
-                                        iosIcon={<Icon name="ios-arrow-down-outline" />}
-                                        style={{ width: '80%' }}
-                                        placeholder="Select Package"
-                                        placeholderStyle={{ color: "#ffffff" }}
-                                        placeholderIconColor="#ffffff"
+                            <VStack space={4} px={5} mt={5}>
+                                <Box bg="white" rounded="md" px={3}>
+                                    <Select
                                         selectedValue={this.state.account_id}
-                                        onValueChange={(value, i) => (this.setState({ account_id: value, }))}
+                                        minWidth="200"
+                                        accessibilityLabel="Select Package"
+                                        placeholder="Select Package"
+                                        _selectedItem={{
+                                            bg: "teal.600",
+                                            endIcon: <Icon as={Icon} name="ios-arrow-down-outline" size="5" />
+                                        }}
+                                        onValueChange={value => this.setState({ account_id: value })}
                                     >
-                                        <Picker.Item key='3' label={api.print('Month3', Value)} value='3' />
-                                        <Picker.Item key='6' label={api.print('Month6', Value)} value='6' />
-                                        <Picker.Item key='12' label={api.print('Month12', Value)} value='12' />
+                                        <Select.Item label={api.print('Month3', Value)} value="3" />
+                                        <Select.Item label={api.print('Month6', Value)} value="6" />
+                                        <Select.Item label={api.print('Month12', Value)} value="12" />
+                                    </Select>
+                                </Box>
 
-                                    </Picker>
-                                </Item>
-                            </View>
+                                <Box bg="white" rounded="md" px={3}>
+                                    <Input
+                                        value={this.state.trans_no}
+                                        variant="unstyled"
+                                        style={{ fontFamily: 'f_nxlight', fontSize: 15 }}
+                                        placeholder={api.print('EnterTxId', Value)}
+                                        onChangeText={trans_no => this.setState({ trans_no })}
+                                    />
+                                </Box>
 
-                            <Item regular style={{ borderRadius: 10, backgroundColor: '#ffffff', marginTop: 10, width: '85%', alignSelf: 'center' }}>
-                                <Input value={this.state.trans_no} style={{ fontFamily: 'f_nxlight', fontSize: 15, paddingRight: 40 }} placeholder={api.print('EnterTxId', Value)} onChangeText={trans_no => this.setState({ trans_no })} />
-                            </Item>
+                                <Box bg="white" rounded="md" px={3}>
+                                    <TextArea
+                                        placeholder={api.print('EnterVehicleno', Value)}
+                                        multiline
+                                        value={this.state.vehicle_desc}
+                                        variant="unstyled"
+                                        style={{ fontFamily: 'f_nxlight', height: 80, paddingTop: 10 }}
+                                        onChangeText={vehicle_desc => this.setState({ vehicle_desc })}
+                                    />
+                                </Box>
 
-                            <Item regular style={{ borderRadius: 10, backgroundColor: '#ffffff', marginTop: 10, width: '85%', alignSelf: 'center' }}>
-                                <Textarea placeholder={api.print('EnterVehicleno', Value)}
-                                    multiline
-                                    value={this.state.vehicle_desc}
-                                    style={{ fontFamily: 'f_nxlight', height: 80, width: '85%', paddingTop: 10, }}
-                                    onChangeText={
-                                        vehicle_desc => this.setState({ vehicle_desc })
-                                    }
-                                />
-                            </Item>
-
-
-                            <Button block onPress={() => { this.submitTx(this) }} style={{ borderRadius: 7, backgroundColor: '#ffbe2f', marginTop: 30, width: '85%', alignSelf: 'center', marginBottom: 10 }}>
-                                <Text style={{ color: '#000', fontFamily: 'f_nxlight', }}>{api.print('Submit', Value)}</Text>
-                            </Button>
-
-
-                        </Content>
-                        <Button transparent onPress={() => {
+                                <Button
+                                    onPress={() => { this.submitTx(this) }}
+                                    bg="#ffbe2f"
+                                    rounded="md"
+                                    mt={4}
+                                    mb={10}
+                                >
+                                    <Text style={{ color: '#000', fontFamily: 'f_nxlight' }}>{api.print('Submit', Value)}</Text>
+                                </Button>
+                            </VStack>
+                        </ScrollView>
+                        <Button variant="unstyled" onPress={() => {
 
                             this.props.navigation.goBack()
 
-                        }} style={{ position: 'absolute', top: 35,left:0 }}>
-                            <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
+                        }} style={{ position: 'absolute', top: 35, left: 0 }}>
+                            <Icon as={Icon} name='arrow-back' color="white" />
                         </Button>
-                    </Container>
+                    </Box>
                 </KeyboardAvoidingView>
-            </Root>
+            </Box>
         );
     }
 }

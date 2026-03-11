@@ -7,13 +7,13 @@
  */
 
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Fab, Spinner } from 'native-base';
+import {  Text, View, Image, Dimensions } from 'react-native';
+import { Icon, ScrollView, Button, Box, Fab, Spinner, VStack, HStack, Center } from 'native-base';
 import DateTimePicker from "react-native-modal-datetime-picker";
 const width = Dimensions.get('window').width
 import moment from 'moment'
 import api from '../utils/api'
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import AutoHeightImage from 'react-native-auto-height-image';
 
 export default class Notifications extends Component {
@@ -61,7 +61,7 @@ export default class Notifications extends Component {
     let Value = this.state.lang
     return (
 
-      <Container  >
+      <Box safeArea flex={1} bg="#052a7a">
 
         <DateTimePicker
           isVisible={this.state.date_dial}
@@ -76,38 +76,37 @@ export default class Notifications extends Component {
             this.setState({ date_dial: false })
           }}
         />
-        <View style={{ alignItems: 'center', marginBottom: 0, backgroundColor: '#063085', paddingBottom: 10 }}>
+        <Box alignItems="center" mb={0} bg="#063085" pb={3}>
           <AutoHeightImage
             width={width - 200}
             style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-        </View>
+        </Box>
 
 
-        <Content style={{ backgroundColor: '#052a7a' }}>
-          {this.state.progressVisible && <Spinner />}
+        <ScrollView flex={1} bg="#052a7a">
+          {this.state.progressVisible && <Spinner color="white" />}
           {this.state.no_data && <Text style={{ marginTop: 50, fontFamily: 'f_nxbold', textAlign: 'center', color: '#fff' }}> {api.print('Nodatatodisplay', Value)}</Text>}
           {!this.state.no_data && this.printItems(this.state.notif)}
 
-        </Content>
+        </ScrollView>
 
         <Fab
-          containerStyle={{}}
-          style={{ backgroundColor: '#5067FF' }}
-          position="bottomRight"
-          onPress={() => { this.setState({ date_dial: true }) }}>
-          <Icon name="calendar" />
-
-        </Fab>
-        <Button transparent onPress={() => {
+          renderInPortal={false}
+          shadow={2}
+          size="sm"
+          icon={<Icon as={Icon} name="calendar" color="white" />}
+          onPress={() => { this.setState({ date_dial: true }) }}
+        />
+        <Button variant="unstyled" onPress={() => {
 
           this.props.navigation.goBack();
 
         }} style={{ position: 'absolute', top: 35 }}>
-          <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
+          <Icon as={Icon} name='arrow-back' color="white" />
 
         </Button>
-      </Container>
+      </Box>
     );
   }
   getNotifictions(ref, user_id, date) {
@@ -151,26 +150,22 @@ export default class Notifications extends Component {
   printItems(list, ref) {
     return list.map((item, i) => {
       return (
-        <View key={i} >
-          <View flexDirection='row' style={{ alignItems: 'center', padding: 4, flex: 1 }}>
-            <Image source={require('../imgs/1.png')} style={{ marginLeft: 10, width: 35, height: 35 }} ></Image>
-            <View style={{ marginLeft: 10, flex: 1 }}>
-
+        <Box key={i}>
+          <HStack alignItems="center" p={2} space={3}>
+            <Image source={require('../imgs/1.png')} style={{ width: 35, height: 35 }} />
+            <VStack flex={1}>
               <Text style={{ fontSize: 15, color: '#fff', fontFamily: 'f_nxlight' }}>{item.title}</Text>
-              <View flexDirection='row'>
+              <HStack space={1}>
                 <Text style={{ color: '#ccc', fontFamily: 'f_nxbold' }}>Date: </Text>
                 <Text style={{ color: '#ccc', fontFamily: 'f_nxlight' }}> {moment(moment(item.tracking_time, 'YYYY-MM-DD HH:mm:ss').toDate()).format('DD-MMM-YYYY ')} </Text>
                 <Text style={{ color: '#ccc', fontFamily: 'f_nxbold' }}> Time: </Text>
                 <Text style={{ color: '#ccc', fontFamily: 'f_nxlight' }}>{moment(moment(item.tracking_time, 'YYYY-MM-DD HH:mm:ss').toDate()).format('hh:mm a')}</Text>
-
-              </View>
-            </View>
-          </View>
-
-          <View style={{ backgroundColor: '#fff', height: 1, marginLeft: 10, marginRight: 10 }}>
-            <View />
-          </View>
-        </View>)
+              </HStack>
+            </VStack>
+          </HStack>
+          <Box bg="white" h={0.5} mx={3} mt={1} />
+        </Box>
+)
 
 
     })

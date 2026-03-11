@@ -1,23 +1,15 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- * @flow
- */
-
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, Linking, View, Image, StatusBar, Dimensions, TouchableOpacity, Alert, NetInfo } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Text, Body, Left, Right, Spinner, Toast, Root } from 'native-base';
-
+import {  Platform, Linking, View, Image, StatusBar, Dimensions, TouchableOpacity, Alert } from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
+import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Text } from 'native-base';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
 import { ProgressDialog } from 'react-native-simple-dialogs';
 import { Dialog } from 'react-native-simple-dialogs';
 import api from '../utils/api'
-
 import * as Font from 'expo-font';
-export default class VehicleSelect extends Component {
+export default class EngineOnOff extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -87,9 +79,9 @@ export default class VehicleSelect extends Component {
   render() {
     let Value = this.state.lang
     return (
-      <Root>
+      <Box flex={1}>
 
-      <Container  >
+      <Box flex={1} bg="#052a7a">
         <Dialog
           visible={this.state.engineDialog}
 
@@ -101,16 +93,15 @@ export default class VehicleSelect extends Component {
             </Text>
             <Text style={{ fontFamily: 'f_regular', fontSize: 20, }}>{api.print('EnterPinCode',Value)}</Text>
            
-            <Item>
-              <Input onChangeText={pin => {
-
-                this.setState({ pin })
-
-              }}
+            <Box borderBottomWidth={1} borderBottomColor="gray.300" mt={3}>
+              <Input
+                onChangeText={pin => this.setState({ pin })}
                 style={{ fontFamily: 'f_light', fontSize: 28, textAlign: 'center' }}
                 keyboardType='number-pad'
-                placeholder='PIN' />
-            </Item>
+                variant="unstyled"
+                placeholder='PIN'
+              />
+            </Box>
             <View flexDirection='row' style={{ alignSelf: 'flex-end', padding: 3 }}>
               <Button bordered info
                   onPress={()=>{
@@ -146,16 +137,16 @@ export default class VehicleSelect extends Component {
             style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
         </View>
-        <Button transparent onPress={() => {
+        <Button variant="unstyled" onPress={() => {
 
           this.props.navigation.goBack();
 
         }} style={{ position: 'absolute', marginTop: 35 }}>
-          <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
+          <Icon as={Icon} name='arrow-back' color="white" />
 
         </Button>
         {this.state.fontLoaded &&
-          <Content style={{ backgroundColor: '#181818' }}>
+          <ScrollView flex={1} bg="#181818" pb={20}>
 
             {/* <TouchableOpacity onPress={()=>{
             if(this.state.isstoped){
@@ -191,40 +182,40 @@ export default class VehicleSelect extends Component {
 
 
               }}>
-                <View style={{
-                  width: 220, height: 220, borderColor: '#000', borderWidth: 20, borderRadius: 1000,
-                  justifyContent: 'center', alignItem: 'center', alignSelf: 'center'
-                }}>
-                  {this.state.progressVisible ? <Spinner /> : (<View>
-                    <Text style={{ textAlign: 'center', color: '#fff', fontSize: 25, fontFamily: 'f_nxlight' }}>{this.state.isstoped ? api.print('Start',Value) : api.print('Stop',Value)}</Text>
-                    <Text style={{ textAlign: 'center', color: '#fff', fontSize: 12, fontFamily: 'f_nxlight' }}>{api.print('ENGINE',Value)}</Text>
-
-                  </View>)}
-
-                </View>
+                <Box
+                  w={220}
+                  h={220}
+                  borderColor="#000"
+                  borderWidth={20}
+                  rounded="full"
+                  justifyContent="center"
+                  alignSelf="center"
+                >
+                  {this.state.progressVisible ? <Spinner /> : (
+                    <Box>
+                      <Text style={{ textAlign: 'center', color: '#fff', fontSize: 25, fontFamily: 'f_nxlight' }}>{this.state.isstoped ? api.print('Start', Value) : api.print('Stop', Value)}</Text>
+                      <Text style={{ textAlign: 'center', color: '#fff', fontSize: 12, fontFamily: 'f_nxlight' }}>{api.print('ENGINE', Value)}</Text>
+                    </Box>
+                  )}
+                </Box>
               </TouchableOpacity>
-            </View>
-            {/* </TouchableOpacity> */}
+              </View>
 
-          </Content>
-         
-        }<View style={{ justifyContent: 'center', alignItems: 'center', bottom: 0, position: "absolute",width:'100%' }}>
-        <Image
-                   source={this.state.isstoped?require('../imgs/lock_off.png'):require('../imgs/lock_on.png')}
-              style={{width:40,height:40,resizeMode:'contain',position: "absolute",top:30}}
+          </ScrollView>
 
-           />
-          <AutoHeightImage style={{ }}
+        }
+        <Box justifyContent="center" alignItems="center" bottom={0} position="absolute" width='100%'>
+          <Image
+            source={this.state.isstoped ? require('../imgs/lock_off.png') : require('../imgs/lock_on.png')}
+            style={{ width: 40, height: 40, resizeMode: 'contain', position: "absolute", top: 30 }}
+          />
+          <AutoHeightImage
             source={require('../imgs/32.png')}
             width={200}
-
-          ></AutoHeightImage>
-          
-        </View>
-
-
-      </Container>
-      </Root>
+          />
+        </Box>
+      </Box>
+    </Box>
 
     );
   }
@@ -247,7 +238,7 @@ export default class VehicleSelect extends Component {
     }
       
 
-    NetInfo.getConnectionInfo().then((connectionInfo) => {
+    NetInfo.fetch().then((connectionInfo) => {
       if (connectionInfo.type == 'none') {
         this.openSmsUrl(this.state.device.sim_no, action == "0" ? '222#' : '333#')
 

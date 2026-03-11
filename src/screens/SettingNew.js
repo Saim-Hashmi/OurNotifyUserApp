@@ -1,11 +1,10 @@
 
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity, KeyboardAvoidingView, Keyboard } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Switch, Spinner, Root, Toast, CheckBox } from 'native-base';
-
+import {  Text, View, Image, Dimensions, TouchableOpacity, KeyboardAvoidingView, Keyboard } from 'react-native';
+import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Spacer } from 'native-base';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
-import { TextInput } from 'react-native-gesture-handler';
 import Axios from 'axios'
 import { Dialog, } from 'react-native-simple-dialogs';
 import api from '../utils/api'
@@ -21,7 +20,7 @@ const array_notification1 = [
   },
 ]
 
-export default class VehicleSelect extends Component {
+export default class SettingNew extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -121,7 +120,7 @@ export default class VehicleSelect extends Component {
     console.log("maintenanceInterval: " + maintenanceInterval);
 
     return (
-      <Root>
+      <View style={{ flex: 1 }}>
         <KeyboardAvoidingView style={{ flex: 1 }} behavior='padding'>
 
           <Dialog
@@ -316,33 +315,33 @@ export default class VehicleSelect extends Component {
 
           </Dialog>
 
-          <Container>
+          <Box flex={1}>
             <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
-            <View style={{ alignItems: 'center', marginBottom: 20 }}>
+            <Box alignItems="center" mb={5}>
               <AutoHeightImage
                 width={width - 200}
                 style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-            </View>
-            <Button transparent onPress={() => {
+            </Box>
+            <Button variant="unstyled" onPress={() => {
 
               this.props.navigation.goBack();
 
             }} style={{ position: 'absolute', marginTop: 35 }}>
-              <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
+              <Icon as={Icon} name='arrow-back' color="white" />
 
             </Button>
-            {this.state.isLoading && <View style={{ position: 'absolute', right: 10, top: 20 }}>
+            {this.state.isLoading && <Box position="absolute" right={10} top={20}>
               <Spinner color='white' />
 
-            </View>}
-            <Content style={{ backgroundColor: '#052a7a' }}>
-              <View >
-                <View style={{ backgroundColor: '#fff', height: 2, flex: 1 }}></View>
+            </Box>}
+            <ScrollView flex={1} bg="#052a7a">
+              <Box>
+                <Box bg="#fff" h={0.5} flex={1} />
                 <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 16, marginLeft: 10, paddingRight: Value ? 10 : 0 }}> {api.print('ManageNotifications', this.state.lang)}</Text>
-                <View style={{ backgroundColor: '#fff', height: 2, flex: 1 }}></View>
-              </View>
+                <Box bg="#fff" h={0.5} flex={1} />
+              </Box>
               <View flexDirection='row'>
 
                 <TouchableOpacity onPress={() => {
@@ -548,68 +547,109 @@ export default class VehicleSelect extends Component {
                     }}
                   />
                   <Text style={{ color: '#fff', marginTop: 15, fontFamily: 'f_nxlight' }}>KM</Text> */}
-                  <Item regular style={{ borderRadius: 7, backgroundColor: '#ffffff', width: '100%', marginLeft: 5 }}>
-                    <Input
-                      style={{ fontFamily: 'f_nxlight', }} placeholder='kilometer'
-                      value={parseFloat(maintenanceInterval).toFixed(0)}
-                      keyboardType='numeric'
-                      onChangeText={value => {
-                        value = value == '' ? "0" : value
+                  <Box bg="white" rounded="md" px={3} flex={1} ml={1}>
+                    <HStack alignItems="center">
+                      <Input
+                        variant="unstyled"
+                        flex={1}
+                        style={{ fontFamily: 'f_nxlight' }}
+                        placeholder='kilometer'
+                        value={parseFloat(maintenanceInterval).toFixed(0)}
+                        keyboardType='numeric'
+                        onChangeText={value => {
+                          value = value == '' ? "0" : value
 
-                        if (this.state.fields.attributes != null) {
-                          this.state.fields.attributes['maintenance.interval'] = (parseInt(value) * 1000)
-                          this.state.fields.attributes['maintenance.start'] = (1000)
-                          t = this.state.fields
-                          this.setState({ fields: t })
-                        }
-                      }} />
-                    <Text style={{ color: '#000', fontFamily: 'f_nxlight', marginRight: 10 }}>KM</Text>
-
-                  </Item>
-
-
+                          if (this.state.fields.attributes != null) {
+                            this.state.fields.attributes['maintenance.interval'] = (parseInt(value) * 1000)
+                            this.state.fields.attributes['maintenance.start'] = (1000)
+                            t = this.state.fields
+                            this.setState({ fields: t })
+                          }
+                        }}
+                      />
+                      <Text style={{ color: '#000', fontFamily: 'f_nxlight', marginRight: 10 }}>KM</Text>
+                    </HStack>
+                  </Box>
                 </View>
 
-                <View style={{ width: '28%', justifyContent: 'center', alignItems: 'center' }}>
-                  <Button block style={{ height: 50, borderRadius: 5, backgroundColor: '#f1c40f', width: 80, marginRight: 10, alignSelf: 'flex-end' }}
+                <Box w="28%" justifyContent="center" alignItems="center">
+                  <Button
                     onPress={() => {
                       Keyboard.dismiss()
                       this.updateDeviceData(this, this.state.deviceId)
-                    }}>
+                    }}
+                    h={10}
+                    bg="#f1c40f"
+                    rounded="md"
+                    mr={2}
+                    alignSelf="flex-end"
+                  >
                     <Text style={{ color: '#000', fontFamily: 'f_nxbold' }}>{api.print('SET', Value)}</Text>
                   </Button>
-
-                </View>
-
+                </Box>
               </View>
 
 
-              <View style={{ marginTop: 20, backgroundColor: '#fff', height: 2, flex: 1 }}></View>
+              <Box mt={5} h={0.5} bg="white" w="100%" />
               <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 16, marginLeft: 10, paddingRight: Value ? 10 : 0 }}>{api.print('ChangePassword', Value)}</Text>
-              <View style={{ backgroundColor: '#fff', height: 2, flex: 1 }}></View>
+              <Box h={0.5} bg="white" w="100%" />
 
-              <List style={{ marginTop: 10, width: '95%', alignSelf: 'center' }}>
-                <Item regular style={{ borderRadius: 7, backgroundColor: '#ffffff', }}>
-                  <Icon name='key'></Icon>
-                  <Input value={this.state.oldpass} style={{ fontFamily: 'f_nxlight' }} placeholder={api.print('OldPassword', Value)} secureTextEntry={true} onChangeText={oldpass => this.setState({ oldpass })} />
-                </Item>
+              <VStack space={4} mt={3} width="95%" alignSelf="center">
+                <Box bg="white" rounded="md" px={3}>
+                  <HStack alignItems="center">
+                    <Icon as={Icon} name='key' size={5} />
+                    <Input
+                      value={this.state.oldpass}
+                      variant="unstyled"
+                      flex={1}
+                      style={{ fontFamily: 'f_nxlight' }}
+                      placeholder={api.print('OldPassword', Value)}
+                      secureTextEntry={true}
+                      onChangeText={oldpass => this.setState({ oldpass })}
+                    />
+                  </HStack>
+                </Box>
 
-                <Item regular style={{ borderRadius: 7, backgroundColor: '#ffffff', marginTop: 10 }}>
-                  <Icon name='key'></Icon>
-                  <Input value={this.state.password} style={{ fontFamily: 'f_nxlight' }} placeholder={api.print('NewPassword', Value)} secureTextEntry={true} onChangeText={password => this.setState({ password })} />
-                </Item>
+                <Box bg="white" rounded="md" px={3}>
+                  <HStack alignItems="center">
+                    <Icon as={Icon} name='key' size={5} />
+                    <Input
+                      value={this.state.password}
+                      variant="unstyled"
+                      flex={1}
+                      style={{ fontFamily: 'f_nxlight' }}
+                      placeholder={api.print('NewPassword', Value)}
+                      secureTextEntry={true}
+                      onChangeText={password => this.setState({ password })}
+                    />
+                  </HStack>
+                </Box>
 
-                <Item regular style={{ borderRadius: 7, backgroundColor: '#ffffff', marginTop: 10 }}>
-                  <Icon name='key'></Icon>
-                  <Input value={this.state.confirmpass} style={{ fontFamily: 'f_nxlight' }} placeholder={api.print('ConfirmPassword', Value)} secureTextEntry={true} onChangeText={confirmpass => this.setState({ confirmpass })} />
-                </Item>
-                <Button block onPress={() => { this.updatePassword(this, Value) }} style={{ borderRadius: 7, backgroundColor: '#ffbe2f', marginTop: 30 }}>
+                <Box bg="white" rounded="md" px={3}>
+                  <HStack alignItems="center">
+                    <Icon as={Icon} name='key' size={5} />
+                    <Input
+                      value={this.state.confirmpass}
+                      variant="unstyled"
+                      flex={1}
+                      style={{ fontFamily: 'f_nxlight' }}
+                      placeholder={api.print('ConfirmPassword', Value)}
+                      secureTextEntry={true}
+                      onChangeText={confirmpass => this.setState({ confirmpass })}
+                    />
+                  </HStack>
+                </Box>
+
+                <Button
+                  onPress={() => { this.updatePassword(this, Value) }}
+                  bg="#ffbe2f"
+                  rounded="md"
+                  mt={4}
+                  mb={10}
+                >
                   <Text style={{ color: '#000', fontFamily: 'f_nxlight' }}>{api.print('ChangePassword', Value)}</Text>
                 </Button>
-
-
-              </List>
-
+              </VStack>
 
 
 
@@ -623,13 +663,11 @@ export default class VehicleSelect extends Component {
 
 
 
-            </Content>
-
-
-          </Container>
+            </ScrollView>
+          </Box>
 
         </KeyboardAvoidingView>
-      </Root>
+      </View>
     );
   }
 

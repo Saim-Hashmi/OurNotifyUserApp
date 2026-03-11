@@ -1,17 +1,17 @@
 import React from 'react';
-import { AsyncStorage, StyleSheet, Text, View, Image, Dimensions, TextInput } from 'react-native';
+import {  StyleSheet, Text, View, Image, Dimensions, TextInput } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Item, Input, Content, Container, Form, Button, Icon } from 'native-base';
+import { Icon, Input, ScrollView, Button, Box, Center, VStack, HStack, Container, Progress } from 'native-base';
 import { ProgressDialog } from 'react-native-simple-dialogs';
 import * as Font from 'expo-font';
 import Axios from 'axios';
 import api from '../utils/api';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const width = Dimensions.get('window').width
 
 
-export default class Login extends React.Component {
+export default class ForgetPassword extends React.Component {
   constructor() {
     super()
     this.state = {
@@ -99,7 +99,7 @@ export default class Login extends React.Component {
   render() {
     let Value = this.state.lang
     return (
-      <Container style={styles.container}>
+      <Box safeArea flex={1} bg="#052a7a">
         <ProgressDialog
           visible={this.state.progressVisible}
           title="Processing"
@@ -109,10 +109,10 @@ export default class Login extends React.Component {
 
         <AutoHeightImage
           width={width - 150}
-          style={{ resizeMode: 'contain', marginTop: 50 }} source={require('../imgs/full_app_icon.png')}></AutoHeightImage>
+          style={{ resizeMode: 'contain', marginTop: 50, alignSelf: 'center' }} source={require('../imgs/full_app_icon.png')}></AutoHeightImage>
 
 
-        <Content style={{ width: '100%' }}>
+        <ScrollView flex={1} px={5}>
 
           <View style={{ marginLeft: 20, marginRight: 20, marginTop: 40 }}>
 
@@ -120,44 +120,44 @@ export default class Login extends React.Component {
              
               {api.print('Enteryourregistered',Value)}
 </Text>
-            <View style={{ borderColor: 'transparent', marginTop: 20 }}>
-              <Item style={{ borderColor: 'transparent', borderRadius: 8, marginLeft: 7, marginRight: 7, backgroundColor: '#ffeecc' }}>
-                <Icon name='person' style={{ marginLeft: 10 }}></Icon>
-                <View style={{ borderColor: '#000', borderRadius: 8, borderWidth: 2, top: -3, left: -5, height: '100%', width: '103%', position: 'absolute' }}></View>
-
-                <Input onChangeText={username => {
-
-                  this.setState({ username })
-
-                }}
+            <Box mt={5} p={3} bg="#ffeecc" rounded="md" borderTopWidth={2} borderColor="black">
+              <HStack space={2} alignItems="center">
+                <Icon as={Icon} name='person' color="black" />
+                <Input
+                  onChangeText={username => this.setState({ username })}
                   style={{ fontFamily: 'f_nxlight' }}
                   keyboardType='phone-pad'
-                  placeholder={api.print('PhoneNumber',Value)} />
-
-              </Item>
-
-            </View>
+                  variant="unstyled"
+                  placeholder={api.print('PhoneNumber',Value)}
+                  flex={1}
+                />
+              </HStack>
+            </Box>
 
           </View>
 
-          <Button transparent onPress={() => {
-            this.forgetPass(this, this.state.username,Value);
-
-          }} style={{ marginLeft: 'auto', marginRight: 'auto', marginTop: 20, borderColor: '#7a8eba', borderRadius: 7, borderWidth: 1, paddingLeft: 40, paddingRight: 40 }}>
+          <Button
+            bg="transparent"
+            borderColor="#7a8eba"
+            borderWidth={1}
+            rounded="md"
+            mt={8}
+            onPress={() => this.forgetPass(this, this.state.username,Value)}
+          >
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold' }}> {api.print('SUBMITREQUEST',Value)}</Text>
           </Button>
 
-        </Content>
+        </ScrollView>
         <AutoHeightImage width={width} source={require('../imgs/bottom_vector.png')}></AutoHeightImage>
 
-        <Button transparent style={{ position: 'absolute', marginTop: 20 }}
-          onPress={() => {
-            this.props.navigation.goBack()
-          }}
+        <Button
+          variant="unstyled"
+          style={{ position: 'absolute', top: 20, left: 10 }}
+          onPress={() => this.props.navigation.goBack()}
         >
-          <Icon name='arrow-back' style={{ color: '#fff' }}></Icon>
+          <Icon as={Icon} name='arrow-back' color="white" />
         </Button>
-      </Container>
+      </Box>
     );
   }
 }

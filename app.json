@@ -3,8 +3,7 @@
     "name": "Ournotify",
     "slug": "ournotify-exp",
     "privacy": "public",
-    "sdkVersion": "35.0.0",
-    "notification": { 
+    "notification": {
       "icon": "./assets/bell.png"
     },
     "platforms": [
@@ -29,16 +28,16 @@
       "supportsTablet": false,
       "buildNumber": "23",
       "bundleIdentifier": "com.app.ournotify",
-      "config":{
+      "config": {
         "googleMapsApiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
       }
     },
-    "android":{
+    "android": {
       "package": "com.ournotify.app",
       "versionCode": 22,
-      "config":{
-        "googleMaps":{
-          "apiKey":"AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
         }
       }
     }

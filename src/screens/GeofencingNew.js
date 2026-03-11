@@ -1,8 +1,9 @@
 
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView, Alert } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Spinner, Toast, Root } from 'native-base';
+import {  Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Icon, Input, ScrollView as NBScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Container } from 'native-base';
 import Placeholder, { Line, Media } from "rn-placeholder";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import MapView, { Marker, Polyline, Polygon } from 'react-native-maps';
 import DateTimePicker from "react-native-modal-datetime-picker";
@@ -293,49 +294,38 @@ export default class GeofencingNew extends Component {
     // alert(JSON.stringify(this.state.arr))
 
     return (
-      <Root>
+      <View style={{ flex: 1 }}>
 
         <Container>
-          <View style={{
-            // backgroundColor: "#062c7d",
-            backgroundColor: "transparent",
-
-            height: Constants.statusBarHeight,
-          }} />
+          <Box height={Constants.statusBarHeight} bg="transparent" />
 
           <Dialog
             onTouchOutside={() => { this.setState({ deletedialog: false }) }}
             dialogStyle={{ borderRadius: 15 }}
             visible={this.state.deletedialog}>
-            <View>
-              <View style={{ alignContent: 'center', backgroundColor: 'transparent', justifyContent: 'center', alignItems: 'center', flexDirection: 'row' }}>
+            <Box>
+              <Center>
                 <Text style={{ margin: 5, color: '#1D6A89', fontSize: 20, fontFamily: 'f_nxbold' }}>Confirmation</Text>
-              </View>
-              <View style={{ width: '100%', backgroundColor: '#eee', height: 1, marginTop: 5, marginBottom: 10 }}><View></View></View>
+              </Center>
+              <Box w="100%" bg="#eee" h={0.5} mt={1} mb={3} />
               <Text style={{ fontFamily: 'f_nxlight', fontSize: 18 }}>Are you sure want to delete geofence</Text>
-              <View style={{ flexDirection: 'row', alignSelf: 'flex-end' }}>
-                <TouchableOpacity style={{ marginTop: 20, }}
+              <HStack space={4} justifyContent="flex-end" mt={5}>
+                <TouchableOpacity
                   onPress={() => {
-                    // alert('clcked')
                     this.setState({ deletedialog: false })
                     this.checkGeofence(this, this.state.userId, this.state.gefenceId)
-
-
                   }}>
                   <Text style={{ textAlign: 'center', fontFamily: 'f_regular', color: 'green' }}>Yes</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity style={{ marginTop: 20, marginLeft: 30, marginRight: 20 }}
+                <TouchableOpacity
                   onPress={() => {
                     this.setState({ deletedialog: false })
-
                   }}>
                   <Text style={{ textAlign: 'center', fontFamily: 'f_regular', color: 'red' }}>No</Text>
                 </TouchableOpacity>
-              </View>
-
-            </View>
-
+              </HStack>
+            </Box>
           </Dialog>
 
           {Platform.OS == 'android' &&
@@ -347,21 +337,23 @@ export default class GeofencingNew extends Component {
           }
           <Dialog
             visible={this.state.dialogVisible}
-
             onTouchOutside={() => this.setState({ dialogVisible: false })} >
-            <View>
+            <Box>
               <Text style={{ fontSize: 15, fontFamily: 'f_regular' }}>Enter name for geofencing</Text>
 
               <TextInput
-                style={{ borderColor: '#ccc', borderWidth: 1, borderRadius: 5, marginTop: 5, fontFamily: 'f_regular' }}
+                style={{ borderColor: '#ccc', borderWidth: 1, borderRadius: 5, marginTop: 5, fontFamily: 'f_regular', padding: 10 }}
                 multiline={true}
                 numberOfLines={4}
                 onChangeText={(geofencename) => this.setState({ geofencename })}
                 value={this.state.geofencename} />
-              <Button block style={{ alignSelf: 'center', fontFamily: 'f_regular', backgroundColor: '#ffc239', width: '80%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1, marginTop: 15, padding: 5 }}
+              <Button
+                bg="#ffc239"
+                rounded="md"
+                mt={4}
                 onPress={() => {
                   var arr = this.state.geofenceArray;
-                  if (arr.length > 0) {                    
+                  if (arr.length > 0) {
                     if (this.isExist()) {
                       alert('Name already taken')
                     } else {
@@ -374,18 +366,15 @@ export default class GeofencingNew extends Component {
                     this.setState({ dialogVisible: false })
                     this.addGeofence(this, json, this.state.userId)
                   }
-
                 }}
-
               >
                 <Text style={{ color: '#000', alignSelf: 'center', fontFamily: 'f_regular' }}>Add Geofence</Text>
-
               </Button>
-            </View>
+            </Box>
           </Dialog>
 
           {/* <View style={{marginTop: 10}}> */}
-          <Item style={{ marginLeft: 30, justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+          <Box ml={8} alignItems="center" w="100%">
             <GooglePlacesAutocomplete
               placeholder={'Search Location'}
               minLength={2} // minimum length of text to search
@@ -473,7 +462,7 @@ export default class GeofencingNew extends Component {
             // </Button>    
             // }
             />
-          </Item>
+          </Box>
           {/* </View>        */}
 
 
@@ -605,14 +594,14 @@ export default class GeofencingNew extends Component {
           </Button>
 
 
-          <Button style={{ position: 'absolute', width: 60, height: 60, borderRadius: 50, top: 20, left: 0, }} transparent
+          <Button
+            variant="unstyled"
+            style={{ position: 'absolute', width: 60, height: 60, borderRadius: 30, top: 20, left: 0 }}
             onPress={() => {
               this.props.navigation.goBack()
             }}
           >
-
-            <Icon name='arrow-back' style={{ color: '#000' }}></Icon>
-
+            <Icon as={Icon} name='arrow-back' color="black" />
           </Button>
           {this.state.selectedGeofence != null &&
             <View style={{ position: 'absolute', top: 40, right: 10, justifyContent: 'center', alignItems: 'center' }} >
@@ -678,8 +667,8 @@ export default class GeofencingNew extends Component {
           }
 
 
-        </Container>
-      </Root>
+      </Container>
+      </View>
 
     );
   }

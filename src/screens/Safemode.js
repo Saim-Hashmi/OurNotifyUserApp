@@ -1,15 +1,14 @@
 
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, Linking, Text, View, Image, ScrollView, Dimensions, TouchableOpacity,NetInfo } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Switch, Spinner } from 'native-base';
-
+import {  Platform, Linking, Text, View, Image, ScrollView, Dimensions, TouchableOpacity } from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
+import { ScrollView as NBScrollView, Box, Spinner, Center, VStack, HStack, Icon, Button, Container } from 'native-base';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
-import { TextInput } from 'react-native-gesture-handler';
-import Axios from 'axios'
 import * as Font from 'expo-font';
 import api from '../utils/api'
-export default class VehicleSelect extends Component {
+export default class Safemode extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -27,9 +26,9 @@ export default class VehicleSelect extends Component {
     })
 
 
-    NetInfo.addEventListener('connectionChange', this.handleFirstConnectivityChange);
+    NetInfo.addEventListener(this.handleFirstConnectivityChange);
 
-    NetInfo.getConnectionInfo().then((connectionInfo) => {
+    NetInfo.fetch().then((connectionInfo) => {
       // if(connectionInfo.type=='none'){
       //   this.setState({noconnection:true})
       //  }else{
@@ -127,21 +126,22 @@ export default class VehicleSelect extends Component {
     let Value = this.state.lang
     return (
 
-      <Container  >
+      <Box flex={1}>
+        <Box flex={1} bg="#181818">
         <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
-        <View style={{ alignItems: 'center', marginBottom: 20 }}>
+        <Box alignItems="center" mb={5}>
           <AutoHeightImage
             width={width - 200}
             style={{ resizeMode: 'center', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-        </View>
+        </Box>
      
-        {this.state.isLoading && <View style={{ position: 'absolute', right: 10, top: 20 }}>
+        {this.state.isLoading && <Box position="absolute" right={2} top={5}>
           <Spinner color='white' />
 
-        </View>}
-        <Content style={{ backgroundColor: '#181818' }}>
+        </Box>}
+        <NBScrollView flex={1} bg="#181818">
 
           <View style={{ justifyContent: 'center', alignItems: 'center', padding: 30 }}>
             <Image source={require('../imgs/no_connection.png')}
@@ -209,10 +209,9 @@ export default class VehicleSelect extends Component {
           </View>
 
 
-        </Content>
-
-
-      </Container>
+          </NBScrollView>
+        </Box>
+      </Box>
     );
   }
 

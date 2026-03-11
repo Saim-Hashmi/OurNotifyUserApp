@@ -6,17 +6,16 @@
  * @flow
  */
 
-import React, { Component } from 'react';
-import { Platform, StyleSheet, Text, View, Image, AsyncStorage, Dimensions, TextInput } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right } from 'native-base';
-import MapView, { Marker, Polygon } from 'react-native-maps';
-import AutoHeightImage from 'react-native-auto-height-image';
-import { Dialog } from 'react-native-simple-dialogs';
+import { Component } from 'react';
+import { View, Dimensions } from 'react-native';
+import { Box, Text } from 'native-base';
+import MapView, { Polygon } from 'react-native-maps';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 
 
 
-export default class VehicleSelect extends Component {
+export default class ShowGeofenceOnMap extends Component {
   // #1055A9
   static navigationOptions = {
     header: null,
@@ -58,7 +57,7 @@ export default class VehicleSelect extends Component {
     this.fit(this)
     return (
 
-      <Container>
+      <Box safeArea flex={1} bg="#052a7a">
 
 
 
@@ -89,7 +88,7 @@ export default class VehicleSelect extends Component {
         </View>
 
 
-      </Container>
+      </Box>
     );
   }
 

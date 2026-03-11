@@ -1,14 +1,13 @@
 
 import React, {Component} from 'react';
-import {AsyncStorage,Platform, StyleSheet, View,Image,StatusBar,Dimensions,TouchableOpacity,TouchableWithoutFeedback,Animated,Easing} from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right,Badge,Text } from 'native-base';
+import {Platform, View,Image,Dimensions,Animated,Easing} from 'react-native';
+import { Button, Box, Badge, Text, HStack, VStack, Center, Icon } from 'native-base';
 import * as Font from 'expo-font';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../utils/api'
 const width = Dimensions.get('window').width
-import MapView, { Marker } from 'react-native-maps';
-import * as theme from '../theme';
+import MapView from 'react-native-maps';
 import moment from 'moment'
-import AutoHeightImage from 'react-native-auto-height-image';
 const { height, } = Dimensions.get('screen');
 mapStyle = [
   {
@@ -303,7 +302,7 @@ getStatus(data){
       data = this.state.selected_data;
     return (
        
-      <Container  >
+      <Box flex={1}>
 
 
 
@@ -340,13 +339,12 @@ getStatus(data){
                 bottom:0,left:0,right:0,borderRadius:5,padding:10
               }}>
             {/* okoko */}
-            <View style={{flexDirection: 'row', alignSelf: Value ? 'flex-end' : 'flex-start'}}>
-            <Text style={{color:"#000",fontSize:17,fontFamily:'f_bold'}}>{data.name}</Text>
-            <Badge style={{backgroundColor:'#1055A9',borderRadius:5, marginLeft: 5}}>
-            <Text style={{color:"#fff",fontSize:12,fontFamily:'f_light'}}>{this.getStatus(data.attributes)}</Text>
-            </Badge>
-
-            </View>
+            <HStack space={2} alignItems="center" alignSelf={Value ? 'flex-end' : 'flex-start'}>
+              <Text style={{color:"#000",fontSize:17,fontFamily:'f_bold'}}>{data.name}</Text>
+              <Badge bg="#1055A9" rounded="sm">
+                <Text style={{color:"#fff",fontSize:12,fontFamily:'f_light'}}>{this.getStatus(data.attributes)}</Text>
+              </Badge>
+            </HStack>
             {/* <Text style={{color:"#000",fontSize:14,fontFamily:'f_regular'}}>Milage: {parseFloat(data.attributes.totalDistance/1000).toFixed(2)} KM</Text> */}
             <Text style={{color:"#000",fontSize:14,fontFamily:'f_regular'}}>{api.print('Ignition', Value)} {this.state.cardata != null ? this.state.cardata.attributes.ignition? 'ON': 'OFF' : 'No Data Found!'}</Text>
             <Text style={{color:"#000",fontSize:14,fontFamily:'f_regular', textAlign: Value? 'right' : 'left'}}>{api.print('Speed', Value)} {this.state.cardata != null ? this.state.cardata.speed : '0'} KM/h</Text>
@@ -358,20 +356,18 @@ getStatus(data){
    
             </Animated.View>}
 
-            <Button style={{alignSelf:'flex-end',width:60,height:60,borderRadius:50,marginBottom: data != null ? 150 : 10,marginRight:10,position:'absolute',bottom:0}} transparent 
-                onPress={()=>{
-                  this.setState({
-                    isNormal:!this.state.isNormal
-                  })
-                }}
+            <Button
+              variant="unstyled"
+              style={{alignSelf:'flex-end',width:60,height:60,borderRadius:30,marginBottom: data != null ? 150 : 10,marginRight:10,position:'absolute',bottom:0}}
+              onPress={()=>{
+                this.setState({
+                  isNormal:!this.state.isNormal
+                })
+              }}
             >
-                 
-                <Image style={{width:60,height:60,resizeMode:'contain',
-                        }} source={require('../../src/imgs/ico_satliteView.png')} />
-                  
-                
-                </Button>
-      </Container>
+              <Image style={{width:60,height:60,resizeMode:'contain'}} source={require('../../src/imgs/ico_satliteView.png')} />
+            </Button>
+      </Box>
     );
   }
   getDevices(ref,id){

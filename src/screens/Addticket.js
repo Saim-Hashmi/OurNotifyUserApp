@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Toast, Title, Body, Left, Right, Textarea, Form, H3 } from 'native-base';
+import {  Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity } from 'react-native';
+import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, TextArea } from 'native-base';
 import api from '../utils/api'
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Root } from "native-base";
-export default class VehicleSelect extends Component {
+import AsyncStorage from '@react-native-async-storage/async-storage';
+export default class AddTicket extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -18,9 +18,6 @@ export default class VehicleSelect extends Component {
     super();
     this.state = {
 
-      dialogVisible: false,
-      subject: '',
-      problemDetail: '',
       userId: '',
       lang:null
     }
@@ -46,62 +43,61 @@ export default class VehicleSelect extends Component {
   render() {
     let Value = this.state.lang
     return (
-      <Root>
-        <Container  style={{backgroundColor:'#052a7a'}}>
-          <View style={{ alignItems: 'center', marginBottom: 20, backgroundColor: '#063085', paddingBottom: 10 }}>
+      <Box flex={1}>
+        <Box flex={1} bg="#052a7a">
+          <Box alignItems="center" mb={5} bg="#063085" pb={3}>
             <AutoHeightImage
               width={width - 200}
               style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
            
-          </View>
-          <View >
+          </Box>
+          <Box>
             <Text style={{ textAlign: 'center', color: '#fff', fontFamily: 'f_nxbold', fontSize: 18 }}>{api.print('SubmitTicket', Value)}</Text>
-          </View>
-          <View>
-            <Text style={{ color: '#fff', marginLeft: 20, marginRight: 20, textAlign: 'center', fontFamily: 'f_nxlight' }}>{api.print('IfyouanyProblem', Value)}  </Text>
-            <Form style={{marginTop:20}}>
-              <Item>
-                <Input style={{ color: '#fff', fontFamily: 'f_nxlight', paddingRight : Value ? 10 : 0 }} placeholderTextColor='#fff' placeholder={api.print('Subject', Value)}
+          </Box>
+          <VStack space={4} px={5} mt={4}>
+            <Text style={{ color: '#fff', textAlign: 'center', fontFamily: 'f_nxlight' }}>{api.print('IfyouanyProblem', Value)}</Text>
+            
+            <Box borderBottomWidth={1} borderColor="white" pb={1}>
+              <Input
+                placeholder={api.print('Subject', Value)}
+                placeholderTextColor="white"
+                color="white"
+                variant="unstyled"
+                style={{ fontFamily: 'f_nxlight', paddingRight: Value ? 10 : 0 }}
+                onChangeText={subject => this.setState({ subject })}
+              />
+            </Box>
 
-                  onChangeText={subject => {
+            <Box borderBottomWidth={1} borderColor="white" pb={1}>
+              <TextArea
+                placeholder={api.print('ProblemDetails', Value)}
+                placeholderTextColor="white"
+                color="white"
+                variant="unstyled"
+                h={20}
+                style={{ fontFamily: 'f_nxlight', paddingRight: Value ? 10 : 0 }}
+                onChangeText={problemDetail => this.setState({ problemDetail })}
+              />
+            </Box>
 
-                    this.setState({ subject })
-
-                  }}
-                />
-              </Item>
-
-              <Item >
-                <Textarea rowSpan={5} placeholderTextColor='#fff' style={{ color: '#fff', fontFamily: 'f_nxlight', marginTop: 10,flex:1,  paddingRight : Value ? 10 : 0}} placeholder={api.print('ProblemDetails', Value)}
-                  onChangeText={problemDetail => {
-
-                    this.setState({ problemDetail })
-
-                  }}
-                />
-              </Item>
-
-              <Button
-                onPress={() => {
-
-
-                  this.submitTicket(this, this.state.subject, this.state.problemDetail)
-                }}
-                success block style={{ marginLeft: 20, marginRight: 20, borderRadius: 5, marginTop: 20 }}><Text style={{ fontFamily: 'f_nxbold', color: '#fff' }}> {api.print('Submit', Value)} </Text></Button>
-
-
-            </Form>
-          </View>
-          <Button transparent onPress={() => {
-
-this.props.navigation.goBack();
-
-}} style={{ position: 'absolute', top: 35 }}>
-<Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
-
-</Button>
-        </Container>
-      </Root>
+            <Button
+              bg="#ffc239"
+              rounded="md"
+              mt={4}
+              onPress={() => this.submitTicket(this, this.state.subject, this.state.problemDetail)}
+            >
+              <Text style={{ fontFamily: 'f_nxbold', color: '#000' }}> {api.print('Submit', Value)} </Text>
+            </Button>
+          </VStack>
+          <Button
+            variant="unstyled"
+            onPress={() => this.props.navigation.goBack()}
+            style={{ position: 'absolute', top: 35, left: 10 }}
+          >
+            <Icon as={Icon} name='arrow-back' color="white" />
+          </Button>
+        </Box>
+      </Box>
     );
   }
 

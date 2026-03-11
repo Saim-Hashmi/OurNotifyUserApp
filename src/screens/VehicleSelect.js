@@ -7,14 +7,16 @@
  */
 
 import React, { Component } from 'react';
-import ImageLoad from 'react-native-image-placeholder';
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Platform, StyleSheet, Text, View, Image, StatusBar, TouchableHighlight, Dimensions, AsyncStorage } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Toast, Root } from 'native-base';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { StyleSheet, Text, View, Image, TouchableHighlight, Dimensions, ScrollView, TouchableOpacity } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
 const width = Dimensions.get('window').width;
 import moment from 'moment';
 import * as Font from 'expo-font';
 import Axios from 'axios';
+
+
 
 
 export default class VehicleSelect extends Component {
@@ -85,11 +87,10 @@ export default class VehicleSelect extends Component {
         }
         http.send(myParams);
     }
+    
     render() {
         return (
-            <Root>
-
-            <Container>
+            <View style={{ flex: 1, backgroundColor: '#f6f6f6' }}>
 
 
                 <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
@@ -103,7 +104,7 @@ export default class VehicleSelect extends Component {
 
                 </View>
 
-                <Button transparent onPress={() => {
+                <TouchableOpacity onPress={() => {
                    
                 //    AsyncStorage.getItem("selected_device").then((val) => {
                 //         if (val != null && val != "" && val != undefined) {
@@ -134,13 +135,13 @@ export default class VehicleSelect extends Component {
 
 
                 }} style={{ position: 'absolute', marginTop: 35, right: 0 }}>
-                    <Icon style={{ color: '#fff' }} name='log-out'> </Icon>
-                </Button>
+                    <Ionicons style={{ color: '#fff' }} name='log-out-outline' size={24} />
+                </TouchableOpacity>
 
                 {this.state.fontLoaded &&
-                    <Content>
+                    <ScrollView>
 
-                        <List>
+                        <View>
 
                             <View>
                                 {this.printCarList(this.state.carList, this)}
@@ -148,16 +149,16 @@ export default class VehicleSelect extends Component {
                             </View>
 
 
-                        </List>
-                    </Content>}
+                        </View>
+                    </ScrollView>}
 
 
-            </Container>
-            </Root>
+            </View>
 
         );
 
     }
+    
     printCarList(list, ref) {
         return list.map((item, i) => {
             // console.log(item.model_image);

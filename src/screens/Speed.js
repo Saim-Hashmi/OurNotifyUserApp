@@ -1,9 +1,9 @@
 
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Keyboard, Text, View, Image, StatusBar, Dimensions, TouchableOpacity } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Label, Root, Toast } from 'native-base';
+import {  Keyboard, Text, View, Image, Dimensions, TouchableOpacity } from 'react-native';
+import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading } from 'native-base';
 import api from '../utils/api'
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
 import { ProgressDialog } from 'react-native-simple-dialogs';
@@ -11,7 +11,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { KeyboardAvoidingView } from 'react-native';
 
 
-export default class VehicleSelect extends Component {
+export default class Speed extends Component {
   // #1055A9
   static navigationOptions = {
 
@@ -80,10 +80,9 @@ export default class VehicleSelect extends Component {
     // console.log(JSON.stringify(this.state.fields));
 
     return (
-      <Root>
-
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" enabled>
-          <Container style={{ backgroundColor: '#181818' }}>
+      <Box flex={1}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} enabled>
+          <Box flex={1} bg="#181818">
             <ProgressDialog
               visible={this.state.progressVisible}
               title="Checking..."
@@ -91,88 +90,69 @@ export default class VehicleSelect extends Component {
             />
             <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
-            <View style={{ alignItems: 'center', marginBottom: 20 }}>
+            <Box alignItems="center" mb={5}>
               <AutoHeightImage
                 width={width - 200}
                 style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
 
-            </View>
-            <Button transparent onPress={() => {
+            </Box>
+            <Button variant="unstyled" onPress={() => {
 
               this.props.navigation.goBack();
 
             }} style={{ position: 'absolute', marginTop: 35 }}>
-              <Icon style={{ color: '#fff' }} name='arrow-back'> </Icon>
+              <Icon as={Icon} name='arrow-back' color="white" />
 
             </Button>
 
 
-            <Content style={{ backgroundColor: '#181818' }}>
-              <View style={{ flex: 1 }}>
-                <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+            <ScrollView flex={1} bg="#181818">
+              <Box flex={1}>
+                <Center>
                   <AutoHeightImage source={require('../imgs/speedometer.png')} width={width - 40} />
-                  <Item flexDirection='row' style={{ position: 'absolute', bottom: 140, borderBottomColor: 'transparent', }}>
-                    <Text style={{ marginLeft: 10, color: '#fff', fontFamily: 'f_bold', fontSize: 50, }}>{parseFloat(this.state.speed).toFixed(1)}</Text>
-                    <Text style={{ color: '#fff', fontFamily: 'f_regular', fontSize: 12, color: '#fea618', marginTop: 20 }}>KM/H</Text>
+                  <HStack space={2} position="absolute" bottom={40} alignItems="flex-end">
+                    <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 50 }}>{parseFloat(this.state.speed).toFixed(1)}</Text>
+                    <Text style={{ fontFamily: 'f_regular', fontSize: 12, color: '#fea618', marginBottom: 12 }}>KM/H</Text>
 
-                  </Item>
-                  <View />
-                </View>
+                  </HStack>
+                </Center>
 
-                <View flexDirection='row' >
-                  <View style={{ flex: .33, marginLeft: 20 }}>
-                    <View>
-                      <View style={{ borderTopColor: '#fea618', borderTopWidth: 5, marginRight: 10 }}>
-                        <View />
-                      </View>
-                      <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 17 }}>
-                        {parseFloat(this.state.speed).toFixed(2)} KM/H
-</Text>
-                      <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold', fontSize: 13, lineHeight: 16}}>
-                        {api.print('CurrentSpeedOfVehicle', Value)}
-                      </Text>
-                    </View>
-
-
-                  </View>
-
-                  <View style={{ flex: .34, marginLeft: 20 }}>
-                    <View>
-                      <View style={{ borderTopColor: '#fea618', borderTopWidth: 5, marginRight: 10 }}>
-                        <View />
-                      </View>
-                      <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 17 }}>
-                        {parseFloat(speedLimit).toFixed(2)} KM/H
+                <HStack space={3} px={5} mt={5}>
+                  <Box flex={1}>
+                    <Box borderTopColor="#fea618" borderTopWidth={5} mr={2} mb={1} />
+                    <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 17 }}>
+                      {parseFloat(this.state.speed).toFixed(2)} KM/H
                     </Text>
-                      <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold', fontSize: 13, lineHeight: 16 }}>
-                        {api.print('CurrentSpeedAlert', Value)}
-                      </Text>
-                    </View>
+                    <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold', fontSize: 13, lineHeight: 16 }}>
+                      {api.print('CurrentSpeedOfVehicle', Value)}
+                    </Text>
+                  </Box>
 
+                  <Box flex={1}>
+                    <Box borderTopColor="#fea618" borderTopWidth={5} mr={2} mb={1} />
+                    <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 17 }}>
+                      {parseFloat(speedLimit).toFixed(2)} KM/H
+                    </Text>
+                    <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold', fontSize: 13, lineHeight: 16 }}>
+                      {api.print('CurrentSpeedAlert', Value)}
+                    </Text>
+                  </Box>
 
-                  </View>
+                  <Box flex={1}>
+                    <Box borderTopColor="#fea618" borderTopWidth={5} mr={2} mb={1} />
+                    <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 17 }}>
+                      {this.state.pastSpeed} KM/H
+                    </Text>
+                    <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold', fontSize: 13, lineHeight: 16 }}>
+                      {api.print('PastSpeedAlert', Value)}
+                    </Text>
+                  </Box>
+                </HStack>
 
-                  <View style={{ flex: .33, marginLeft: 20, marginRight: 20 }}>
-                    <View>
-                      <View style={{ borderTopColor: '#fea618', borderTopWidth: 5, marginRight: 10 }}>
-                        <View />
-                      </View>
-                      <Text style={{ color: '#fff', fontFamily: 'f_bold', fontSize: 17 }}>
-                        {this.state.pastSpeed} KM/H
-                      </Text>
-                      <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold', fontSize: 13, lineHeight: 16 }}>
-                        {api.print('PastSpeedAlert', Value)}
-                      </Text>
-                    </View>
-
-
-                  </View>
-                </View>
-
-                <View flexDirection='row' style={{ backgroundColor: '#fea618', borderRadius: 7, marginLeft: 20, marginRight: 20, marginTop: 30, padding: 5 }}>
-                  <View style={{ width: '80%' }}>
+                <HStack bg="#fea618" rounded="md" mx={5} mt={8} p={2} alignItems="center">
+                  <Box flex={1}>
                     <Text style={{ color: '#5a5a5a', fontFamily: 'f_bold' }}>{api.print('SetSpeedAlert', Value)}</Text>
-                    <View flexDirection='row'>
+                    <HStack alignItems="center">
                       <TextInput value={parseFloat(speedLimit).toFixed(0)}
                         onChangeText={value => {
                           value = value == '' ? "0" : value
@@ -185,47 +165,33 @@ export default class VehicleSelect extends Component {
                           }
                         }}
                         keyboardType='numeric' style={{ fontFamily: "f_bold", fontSize: 30, width: 60 }} placeholder='00' />
-                      <Text style={{ fontFamily: "f_bold", fontSize: 30 }} >KMH</Text>
-                    </View>
+                      <Text style={{ fontFamily: "f_bold", fontSize: 25 }} >KMH</Text>
+                    </HStack>
+                  </Box>
 
-                  </View>
-
-                  <View flexDirection='row' style={{ width: '20%', height: '100%', borderLeftColor: '#333', borderLeftWidth: 2, alignItems: 'center', justifyContent: 'center' }}>
-                    <TouchableOpacity onPress={() => {        
-                      Keyboard.dismiss()                
+                  <Box px={3} borderLeftColor="#333" borderLeftWidth={1}>
+                    <TouchableOpacity onPress={() => {
+                      Keyboard.dismiss()
                       this.updateDeviceData(this, this.state.deviceId, speedLimit)
                     }}>
-                      <Icon name='checkmark' style={{ fontSize: 80 }}></Icon>
+                      <Icon as={Icon} name='checkmark' size={10} color="#333" />
                     </TouchableOpacity>
-                  </View>
+                  </Box>
+                </HStack>
 
-                </View>
+              </Box>
 
-              </View>
-
-              <View style={{ borderColor: 'transparent', marginTop: 40, marginLeft: 10, marginRight: 10 }}>
-                <Item style={{ borderColor: 'transparent', borderRadius: 8, marginLeft: 7, marginRight: 7, backgroundColor: '#ffeecc' }}>
-                  <View flexDirection='row' style={{ marginLeft: 20, marginBottom: 3, alignItems: 'center', justifyContent: 'center' }}>
-
-
-                    <Text numberOfLines={2} style={{ fontSize: 13, marginLeft: 5, fontFamily: 'f_regular', lineHeight: 20 }}>
-                      {api.print('TheSpeedScope', Value)}
-                    </Text>
-                  </View>
-                  <View style={{ borderColor: '#000', borderRadius: 8, borderWidth: 2, top: -3, left: -5, height: '100%', width: '103%', position: 'absolute' }}></View>
-
-
-
-                </Item>
-
-              </View>
-            </Content>
-
-
-          </Container>
+              <Box borderTopWidth={2} borderColor="black" bg="#ffeecc" rounded="md" mx={5} mt={10} p={3}>
+                <HStack alignItems="center">
+                  <Text numberOfLines={2} style={{ fontSize: 13, fontFamily: 'f_regular', lineHeight: 20 }}>
+                    {api.print('TheSpeedScope', Value)}
+                  </Text>
+                </HStack>
+              </Box>
+            </ScrollView>
+          </Box>
         </KeyboardAvoidingView>
-
-      </Root>
+      </Box>
     );
   }
 

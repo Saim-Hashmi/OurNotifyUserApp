@@ -6,30 +6,26 @@
  * @flow
  */
 
-import React, { Component } from 'react';
-import { AsyncStorage, TouchableOpacity, Dimensions, Text, View, Image, StatusBar, Share, Animated, Easing, Linking, NetInfo, Platform, BackHandler } from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Spinner } from 'native-base';
+import { Component } from 'react';
+import {  TouchableOpacity, Dimensions, View, Image, StatusBar, Share, Animated, Easing, Linking, Platform, BackHandler } from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
+import { Icon, Button, Box, Text,Center, HStack } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
+
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import Axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import GestureRecognizer, { swipeDirections } from 'react-native-swipe-gestures';
 import moment from 'moment'
-import { Notifications } from 'expo'
+import * as Notifications from 'expo-notifications';
+import * as Device from 'expo-device';
 import { Dialog, ProgressDialog } from 'react-native-simple-dialogs';
 import * as Font from 'expo-font';
 import * as Permissions from 'expo-permissions';
-import Constants from 'expo-constants';
 const width = Dimensions.get('window').width
 
 import {
-  BallIndicator,
-  BarIndicator,
   DotIndicator,
-  MaterialIndicator,
-  PacmanIndicator,
-  PulseIndicator,
-  SkypeIndicator,
-  UIActivityIndicator,
-  WaveIndicator,
 } from 'react-native-indicators';
 import AutoHeightImage from 'react-native-auto-height-image';
 import api from '../utils/api'
@@ -210,7 +206,7 @@ export default class HomeScreen extends Component {
   };
 
   springValue = new Animated.Value(1)
-  scaleValue = new Animated.Value()
+  scaleValue = new Animated.Value(0.5)
 
   constructor() {
     super();
@@ -315,9 +311,9 @@ export default class HomeScreen extends Component {
       }
     })
 
-    NetInfo.addEventListener('connectionChange', this.handleFirstConnectivityChange);
+    NetInfo.addEventListener(this.handleFirstConnectivityChange);
 
-    NetInfo.getConnectionInfo().then((connectionInfo) => {
+    NetInfo.fetch().then((connectionInfo) => {
       if (connectionInfo.type == 'none') {
         this.setState({ noconnection: true })
       } else {
@@ -355,13 +351,8 @@ export default class HomeScreen extends Component {
         }
       })
 
-    Notifications.addListener(notification => {
-      // alert(JSON.stringify(notification))
-      if (notification.origin == "selected") {
-        this.props.navigation.navigate('Notifications')
-
-      }
-
+    Notifications.addNotificationResponseReceivedListener(response => {
+      this.props.navigation.navigate('Notifications')
     });
 
 
@@ -593,15 +584,17 @@ export default class HomeScreen extends Component {
     let Value = this.state.lang
     if (this.state.cardata == null || !this.state.fontLoaded) {
 
-      return <View style={{ flex: 1 }}>
-        <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
-
-        <AutoHeightImage
-          width={width - 150}
-          style={{ resizeMode: 'contain', marginTop: 100, alignSelf: 'center' }} source={require('../imgs/full_app_icon.png')}></AutoHeightImage>
-
-        <DotIndicator color='#fff' style={{ marginTop: -50 }} />
-      </View>
+      return (
+        <Box flex={1}>
+          <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')} />
+          <Center mt={100}>
+            <AutoHeightImage width={width - 150} style={{ resizeMode: 'contain' }} source={require('../imgs/full_app_icon.png')} />
+          </Center>
+          <Center mt={10}>
+            <DotIndicator color='#fff' />
+          </Center>
+        </Box>
+      );
 
     }
 
@@ -625,7 +618,7 @@ export default class HomeScreen extends Component {
           backgroundColor: this.state.backgroundColor
         }}
       >
-        <Container>
+        <Box flex={1}>
           <ProgressDialog
             visible={this.state.sharing_prog}
             title="Sharing..."
@@ -743,35 +736,38 @@ export default class HomeScreen extends Component {
                 {api.print('SELECTTIMEFORLOCATIONSHARE', Value)}
               </Text>
 
-              <Button block style={{ alignSelf: 'center', backgroundColor: '#ffc239', width: '90%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1, marginTop: 5 }}
+              <Button
+                bg="#ffc239"
+                rounded="md"
                 onPress={() => {
                   this.getShareLink(this, this.state.device, "1", "15 MINUTES")
                   this.setState({ shareTimeDialog: false })
                 }}
-
+                mt={2}
               >
-                <Text style={{ color: '#000', alignSelf: 'center' }}>{api.print('MINUTESfif', Value)}</Text>
-
+                <Text style={{ color: '#000' }}>{api.print('MINUTESfif', Value)}</Text>
               </Button>
-              <Button block style={{ alignSelf: 'center', backgroundColor: '#ffc239', width: '90%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1, marginTop: 5 }}
+              <Button
+                bg="#ffc239"
+                rounded="md"
                 onPress={() => {
                   this.getShareLink(this, this.state.device, "2", "30 MINUTES")
                   this.setState({ shareTimeDialog: false })
                 }}
-
+                mt={2}
               >
-                <Text style={{ color: '#000', alignSelf: 'center' }}>{api.print('MINUTESthi', Value)}</Text>
-
+                <Text style={{ color: '#000' }}>{api.print('MINUTESthi', Value)}</Text>
               </Button>
-              <Button block style={{ alignSelf: 'center', backgroundColor: '#ffc239', width: '90%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1, marginTop: 5 }}
+              <Button
+                bg="#ffc239"
+                rounded="md"
                 onPress={() => {
                   this.getShareLink(this, this.state.device, "3", "1 Hour")
                   this.setState({ shareTimeDialog: false })
                 }}
-
+                mt={2}
               >
-                <Text style={{ color: '#000', alignSelf: 'center' }}>{api.print('Hour', Value)}</Text>
-
+                <Text style={{ color: '#000' }}>{api.print('Hour', Value)}</Text>
               </Button>
             </View>
           </Dialog>
@@ -784,39 +780,32 @@ export default class HomeScreen extends Component {
               <Text style={{ color: '#000', fontFamily: 'f_nxbold', textAlign: 'center', fontSize: 16 }}>
                 {api.print('SHAREYOURVEHICLELOCATION', Value)}
               </Text>
-              <Button block style={{ alignSelf: 'center', backgroundColor: '#ffc239', width: '90%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1, marginTop: 15 }}
+              <Button
+                bg="#ffc239"
+                rounded="md"
                 onPress={() => {
                   link = 'Click here to see current location of *' + this.state.device.name + "*\n"
                   Share.share({
-
                     message: link + "http://maps.google.com/maps?daddr=" + this.state.cardata.latitude + "," + this.state.cardata.longitude + " (Device Location)",
-
                     title: 'Device CurrentLocation'
                   }, {
-                    // Android only:
                     dialogTitle: 'Device CurrentLocation',
-                    // iOS only:
-                    excludedActivityTypes: [
-                      'com.apple.UIKit.activity.PostToTwitter'
-                    ]
                   })
                   this.setState({ shareDialog: false })
                 }}
-
+                mt={4}
               >
-                <Text style={{ color: '#000', alignSelf: 'center' }}>{api.print('SHARECURRENTLOCATION', Value)}</Text>
-
+                <Text style={{ color: '#000' }}>{api.print('SHARECURRENTLOCATION', Value)}</Text>
               </Button>
-              <Button block style={{ alignSelf: 'center', backgroundColor: '#ffc239', width: '90%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1, marginTop: 5 }}
+              <Button
+                bg="#ffc239"
+                rounded="md"
                 onPress={() => {
-
                   this.setState({ shareDialog: false, shareTimeDialog: true })
-
                 }}
-
+                mt={2}
               >
-                <Text style={{ color: '#000', alignSelf: 'center' }}>{api.print('SHARELIVELOCATION', Value)}</Text>
-
+                <Text style={{ color: '#000' }}>{api.print('SHARELIVELOCATION', Value)}</Text>
               </Button>
             </View>
           </Dialog>
@@ -905,13 +894,10 @@ export default class HomeScreen extends Component {
                   <View style={{ paddingLeft: 10 }}>
 
                     <Text style={{ color: '#777777', fontFamily: 'f_nxbold', fontSize: Value ? 15 : 10, marginBottom: Platform.OS == 'ios' ? 5 : 0, paddingRight: Value ? 30 : 0 }}>{api.print('SPEED', Value)}</Text>
-                    <Item style={{ borderBottomColor: 'transparent' }}>
+                    <HStack space={1} alignItems="center">
                       <Text style={{ color: '#000', fontSize: 18, marginTop: -4, fontFamily: 'f_nxbold' }}>{parseFloat(this.state.cardata.speed).toFixed(2)}</Text>
-
-                      {/* <Text style={{ color: '#000', fontSize: 8, fontFamily: 'f_nxbold' }}> {api.print('KMH',Value)}</Text> */}
                       <Text style={{ color: '#000', fontSize: 8, fontFamily: 'f_nxbold' }}> KM/h</Text>
-
-                    </Item>
+                    </HStack>
 
 
 
@@ -991,7 +977,7 @@ export default class HomeScreen extends Component {
                 {/* <Image style={{
                   height: 30, resizeMode: 'contain', alignSelf: 'center',tintColor:'#333'
                 }} source={require('../../src/imgs/swipe_up.png')} /> */}
-                <Icon type={'FontAwesome'} name='angle-double-up' style={{ color: 'blue' }} />
+                <Icon as={Ionicons} name='chevron-up-outline' color="blue.500" />
                 <Text style={{ marginLeft: 10, color: 'blue', fontFamily: 'f_nxbold', fontSize: 12 }}>{api.print('SHOWOPTIONS', Value)}</Text>
               </TouchableOpacity>
             }
@@ -1027,7 +1013,7 @@ export default class HomeScreen extends Component {
                 {/* <Image style={{ width: 18, height: 18, resizeMode: 'contain', tintColor: '#fff' }} source={require('../imgs/ico_cal.png')}></Image> */}
 
                 <Text style={{ marginLeft: 10, color: 'blue', fontFamily: 'f_nxbold', fontSize: 12 }}>  {api.print('HIDEOPTIONS', Value)} </Text>
-                <Icon type={'FontAwesome'} name='angle-double-down' style={{ color: 'blue' }} />
+                <Icon as={Ionicons} name='chevron-down-outline' color="blue.500" />
               </TouchableOpacity>
 
 
@@ -1046,31 +1032,30 @@ export default class HomeScreen extends Component {
                 <Image style={{ width: 60, height: 60, resizeMode: 'contain' }} source={require('../../src/imgs/ico_normal_view.png')} />
 
               </Button>
-              <Button style={{ alignSelf: 'flex-end', width: 60, height: 60, borderRadius: 50, marginBottom: 10, marginRight: 10 }} transparent
+              <Button
+                variant="unstyled"
                 onPress={() => {
                   this.setState({
                     isNormal: !this.state.isNormal
                   })
                 }}
               >
-
                 <Image style={{
                   width: 60, height: 60, resizeMode: 'contain',
                 }} source={require('../../src/imgs/ico_satliteView.png')} />
-
-
               </Button>
-                {Platform.OS != 'ios' &&  <Button block style={{ alignSelf: 'center', backgroundColor: '#ffc239', width: '80%', height: 35, borderRadius: 5, borderColor: '#000', borderWidth: 1 }}
-                onPress={() => {
-                  this.setState({ shareDialog: true })
-                }}
-
-              >
-                <Text style={{ color: '#000', alignSelf: 'center' }}>{api.print('SHARE', Value)}</Text>
-
-              </Button>
-
-                }
+                {Platform.OS != 'ios' && (
+                  <Button
+                    bg="#ffc239"
+                    rounded="md"
+                    mx={10}
+                    onPress={() => {
+                      this.setState({ shareDialog: true })
+                    }}
+                  >
+                    <Text style={{ color: '#000' }}>{api.print('SHARE', Value)}</Text>
+                  </Button>
+                )}
             </Animated.View>}
           <TouchableOpacity
             style={{ position: 'absolute', right: 10, top: 35 }}
@@ -1084,7 +1069,7 @@ export default class HomeScreen extends Component {
 
           </TouchableOpacity>
 
-        </Container>
+        </Box>
         <View style={{ padding: 10, marginTop: 15, position: 'absolute', top: 0 }}>
           <TouchableOpacity onPress={() => {
 
@@ -1093,7 +1078,7 @@ export default class HomeScreen extends Component {
           }}>
 
 
-            <Icon name='menu' style={{ color: this.state.hidePanel ? '#000' : '#333' }} />
+            <Icon as={Ionicons} name='menu' color={this.state.hidePanel ? "black" : "gray.700"} size="lg" />
           </TouchableOpacity>
 
 
@@ -1241,34 +1226,31 @@ export default class HomeScreen extends Component {
   }
 
 
-  async  registerForPushNotificationsAsync() {
-    const { status: existingStatus } = await Permissions.getAsync(
-      Permissions.NOTIFICATIONS
-    );
-    let finalStatus = existingStatus;
-    if (existingStatus !== 'granted') {
-      const { status } = await Permissions.askAsync(Permissions.NOTIFICATIONS);
-      finalStatus = status;
+  async registerForPushNotificationsAsync() {
+    let token;
+    if (Device.isDevice) {
+      const { status: existingStatus } = await Notifications.getPermissionsAsync();
+      let finalStatus = existingStatus;
+      if (existingStatus !== 'granted') {
+        const { status } = await Notifications.requestPermissionsAsync();
+        finalStatus = status;
+      }
+      if (finalStatus !== 'granted') {
+        return;
+      }
+      token = (await Notifications.getExpoPushTokenAsync()).data;
+      console.log('Newtoken : ' + token);
+      AsyncStorage.setItem("usrToken", token)
     }
 
-    // Stop here if the user did not grant permissions
-    if (finalStatus !== 'granted') {
-      return;
+    if (Platform.OS === 'android') {
+      Notifications.setNotificationChannelAsync('general_noti', {
+        name: 'notice',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+      });
     }
-
-    // Get the token that uniquely identifies this device
-    let token = await Notifications.getExpoPushTokenAsync();
-
-    console.log('Newtoken : ' + token);
-    AsyncStorage.setItem("usrToken", token)
-    Notifications.createChannelAndroidAsync('general_noti', {
-      name: 'notice',
-      sound: true,
-      priority: 'max',
-      vibrate: [0, 250, 250, 250],
-    });
-
-
   }
 
   checkLogin = (ref,id, username, password) => {

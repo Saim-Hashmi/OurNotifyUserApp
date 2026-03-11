@@ -6,18 +6,18 @@
  * @flow
  */
 
-import React, {Component} from 'react';
-import {Platform, StyleSheet, Text, View,Image,AsyncStorage,Dimensions,TextInput} from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right } from 'native-base';
-import MapView, { Marker,Polygon  } from 'react-native-maps';
-import AutoHeightImage from 'react-native-auto-height-image';
+import {Component} from 'react';
+import {View,Image,Dimensions} from 'react-native';
+import { Input, Button, Box, Text } from 'native-base';
+import MapView, {   } from 'react-native-maps';
 import { Dialog } from 'react-native-simple-dialogs';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../utils/api'
 const width = Dimensions.get('window').width
 
  
 
-export default class VehicleSelect extends Component {
+export default class AddGeofencing extends Component {
 // #1055A9
     static navigationOptions = {
        header:null,
@@ -55,34 +55,34 @@ componentDidMount(){
     let Value = this.state.lang
     return (
        
-      <Container>
+      <Box safeArea flex={1} bg="#052a7a">
       
       <Dialog
     visible={this.state.dialogVisible}
 
     onTouchOutside={() => this.setState({dialogVisible: false})} >
-    <View>
-    <Text style={{fontSize:15,fontFamily:'f_regular'}}>{api.print('Enternameforgeofencing', Value)}
-</Text>
+    <Box p={2}>
+    <Text style={{fontSize:15,fontFamily:'f_regular'}}>{api.print('Enternameforgeofencing', Value)}</Text>
 
-    <TextInput
+    <Input
     style={{borderColor:'#ccc',borderWidth:1,borderRadius:5,marginTop:5,fontFamily:'f_regular'}}
     multiline={true}
-    numberOfLines={4}
+    h={20}
     onChangeText={(geofencename) => this.setState({geofencename})}
     value={this.state.geofencename}/>
-         <Button  block  style={{alignSelf:'center',fontFamily:'f_regular',backgroundColor:'#ffc239',width:'80%',height:35,borderRadius:5,borderColor:'#000',borderWidth:1,marginTop:15,padding:5}} 
+         <Button
+                  mt={4}
+                  bg="#ffc239"
+                  rounded="md"
                   onPress={()=>{
                       json = this.latlngToParams(this.state.pointOfInt)
                       this.addGeofence(this,json)
                   }}  
-                
                 >
-                <Text style={{color:'#000',alignSelf:'center',fontFamily:'f_regular'}}>{api.print('AddGeofence', Value)}
-</Text>
+                <Text style={{color:'#000',fontFamily:'f_regular'}}>{api.print('AddGeofence', Value)}</Text>
                  
                 </Button>
-    </View>
+    </Box>
 </Dialog>
   
        
@@ -119,18 +119,19 @@ componentDidMount(){
 
        </View>
       
-       <Button  block  style={{alignSelf:'center',backgroundColor:'#ffc239',width:'80%',height:35,borderRadius:5,borderColor:'#000',borderWidth:1,bottom:10}} 
+       <Button
+                  bg="#ffc239"
+                  rounded="md"
+                  mx={10}
+                  mb={4}
                   onPress={()=>{
                       this.setState({dialogVisible:true})
                   }}  
-                
                 >
-                <Text style={{color:'#000',alignSelf:'center',fontFamily:'f_regular'}}>{api.print('AddGeofence', Value)}
-</Text>
-                 
-                </Button>
+                <Text style={{color:'#000',fontFamily:'f_regular'}}>{api.print('AddGeofence', Value)}</Text>
+        </Button>
        
-      </Container>
+      </Box>
     );
   }
 

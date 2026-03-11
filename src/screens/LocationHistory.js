@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
-import { AsyncStorage, Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView, Alert } from 'react-native';
-import { Root, Item, Icon, Input, Content, Button, Container, List, ListItem, Header, Title, Body, Left, Right, Spinner, Picker, Toast, Card } from 'native-base';
+import {  Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { Icon, Input, ScrollView as NBScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Select, TextArea, Spacer, Container } from 'native-base';
 import Placeholder, { Line, Media } from "rn-placeholder";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import MapView, { ProviderPropType, Marker, Polyline, AnimatedRegion, PROVIDER_GOOGLE } from 'react-native-maps';
 
@@ -371,8 +372,8 @@ export default class ShowAllDevices extends Component {
 
 
     return (
-      <Root>
-        <Container  >
+      <Box flex={1}>
+        <Box flex={1}>
           {Platform.OS == 'android' &&
             <ProgressDialog
               visible={this.state.progressVisible}
@@ -724,13 +725,14 @@ export default class ShowAllDevices extends Component {
 
 
 
-          <Button style={{ position: 'absolute', width: 60, height: 60, borderRadius: 50, top: 20, left: 0 }} transparent
+          <Button
+            variant="unstyled"
+            style={{ position: 'absolute', width: 60, height: 60, borderRadius: 30, top: 20, left: 0 }}
             onPress={() => {
               this.props.navigation.goBack()
             }}
           >
-
-            <Icon name='arrow-back' style={{ color: '#fff' }}></Icon>
+            <Icon as={Icon} name='arrow-back' color="white" />
 
           </Button>
 
@@ -781,7 +783,7 @@ export default class ShowAllDevices extends Component {
           }
 
 
-        </Container>
+        </Box>
         {this.state.customTimeDialog &&
 
           <View style={{ flex: 1, position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, justifyContent: 'center', alignItems: 'center', borderRadius: 20 }}>
@@ -960,7 +962,7 @@ export default class ShowAllDevices extends Component {
           </View>
         }
 
-      </Root>
+      </Box>
 
     );
   }

@@ -7,13 +7,13 @@
  */
 
 import React, {Component} from 'react';
-import {AsyncStorage,Platform, StyleSheet, View,Image,StatusBar,Dimensions,TouchableOpacity} from 'react-native';
-import { Item, Icon, Input, Content, Button, Container, Text, ListItem, Header, Title, Body, Left, Right, Fab } from 'native-base';
-import DateTimePicker from "react-native-modal-datetime-picker";
+import {View,Dimensions} from 'react-native';
+import { Icon, ScrollView, Button, Box, Fab, Text, HStack, VStack, Center, Pressable, Spacer } from 'native-base';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
 import { ProgressDialog } from 'react-native-simple-dialogs';
-export default class Notifications extends Component {
+export default class ShowGeofencing extends Component {
 // #1055A9
     static navigationOptions = {
 
@@ -50,47 +50,41 @@ componentWillMount(){
     // alert('ss')
     return (
        
-      <Container  >
+      <Box safeArea flex={1} bg="#052a7a">
         <ProgressDialog
     visible={this.state.progressVisible}
     title="Progress Dialog"
     message="Please, wait..."
 />
       
-    <View style={{alignItems:'center',marginBottom:20,backgroundColor:'#063085',paddingBottom:10}}>
-    <AutoHeightImage
-          width={width-200}
-          style={{resizeMode:'contain',marginTop:35,}} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
-           <Button transparent onPress={()=>{
-          
-          this.props.navigation.goBack();
+        <Box alignItems="center" mb={5} bg="#063085" pb={3}>
+          <AutoHeightImage
+            width={width - 200}
+            style={{ resizeMode: 'contain', marginTop: 35, }} source={require('../imgs/ournotify_ovl.png')}></AutoHeightImage>
+          <Button
+            variant="unstyled"
+            style={{ position: 'absolute', top: 35, left: 10 }}
+            onPress={() => this.props.navigation.goBack()}
+          >
+            <Icon as={Icon} name='arrow-back' color="white" />
+          </Button>
+        </Box>
 
-        }} style={{position:'absolute',top:"45%"}}>
-<Icon style={{color:'#fff'}} name='arrow-back'> </Icon>
-      
-</Button> 
-    </View>  
 
-
-      <Content style={{backgroundColor:'#fff'}}>
-      
-     {this.state.notif!=null && this.printItems(this.state.notif)}
-        
-       </Content>
+        <ScrollView flex={1} bg="#fff">
+          {this.state.notif != null && this.printItems(this.state.notif)}
+        </ScrollView>
    
-       <Fab
-           
-            direction="up"
-            containerStyle={{ }}
-            style={{ backgroundColor: '#5067FF' }}
-            position="bottomRight"
-            onPress={() => {
-                this.props.navigation.navigate('AddGeofnecing')
-            }}>
-            <Icon name="add" />
-           
-          </Fab>     
-      </Container>
+        <Fab
+          renderInPortal={false}
+          shadow={2}
+          size="sm"
+          icon={<Icon as={Icon} name="add" color="white" />}
+          onPress={() => {
+            this.props.navigation.navigate('AddGeofnecing')
+          }}
+        />
+      </Box>
     ); 
   }
   getGeofencing(ref,user_id){
@@ -148,49 +142,42 @@ componentWillMount(){
   printItems(list,ref){
 
     if(  list.length < 1 ){
-       return  <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-       <Text>No geofencing added yet</Text>
-   </View>
+      return (
+        <Center flex={1} mt={10}>
+          <Text>No geofencing added yet</Text>
+        </Center>
+      );
 
     }
 
     return list.map((item,i)=>{
-        return  (         
-        <View>
-        
-        <ListItem icon onPress={()=>{
-         this.props.navigation.navigate('ShowGeofenceOnMap',{item:JSON.stringify(item)})
-        }}>
-            <Left>
-              <Icon name='navigate'></Icon>
-            </Left>
-            <Body>
-          <View flexDirection='row'>  
-          <Text style={{color:'#000',fontFamily:'f_regular',fontSize:18}}>Name: </Text>
-          <Text style={{color:'#34495e',fontFamily:'f_light',fontSize:18}}>{item.name}</Text>
-        </View>
-            </Body>
-            <Right>
-              <Button transparent onPress={()=>{
-                
-                // this.deleteGeofence(this,item.id)
-                // alert(JSON.stringify(item)) 
-
-
-                // this.checkGeofence(this,user_id,item.id)
-
-              }}>
-                <Icon active name="close-circle" style={{color:'#333',fontSize:20}} />
+      return (
+        <Box key={i} borderBottomWidth={1} borderColor="gray.200">
+          <Pressable
+            onPress={() => {
+              this.props.navigation.navigate('ShowGeofenceOnMap', { item: JSON.stringify(item) })
+            }}
+          >
+            <HStack alignItems="center" p={4} space={3}>
+              <Icon as={Icon} name='navigate' size="sm" color="gray.500" />
+              <VStack flex={1}>
+                <HStack space={1}>
+                  <Text style={{ color: '#000', fontFamily: 'f_regular', fontSize: 18 }}>Name: </Text>
+                  <Text style={{ color: '#34495e', fontFamily: 'f_light', fontSize: 18 }}>{item.name}</Text>
+                </HStack>
+              </VStack>
+              <Button
+                variant="unstyled"
+                onPress={() => {
+                  // this.deleteGeofence(this,item.id)
+                }}
+              >
+                <Icon as={Icon} name="close-circle" size="sm" color="gray.500" />
               </Button>
-              
-            </Right>
-          </ListItem>
-        
-      
-        
-          <Item style={{flex:1,height:1,}}></Item>
-     
-    </View>)
+            </HStack>
+          </Pressable>
+        </Box>
+      );
 
         
     })

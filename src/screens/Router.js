@@ -1,10 +1,11 @@
 import React from 'react';
-import {AsyncStorage, StyleSheet, Text, View ,Image,Dimensions,TextInput,NetInfo,I18nManager} from 'react-native';
+import { StyleSheet, Text, View ,Image,Dimensions,TextInput,I18nManager} from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
 import AutoHeightImage from 'react-native-auto-height-image';
-import { Item, Input, Content,Container, Form, Button, Icon } from 'native-base';
+import { Box } from 'native-base';
 const width = Dimensions.get('window').width
-
-export default class Login extends React.Component {
+import AsyncStorage from '@react-native-async-storage/async-storage';
+export default class Router extends React.Component {
   constructor(){
     super()
     this.state={
@@ -20,7 +21,7 @@ export default class Login extends React.Component {
     then((value)=>{
       // alert(value)
       if(value=="1"){
-        NetInfo.getConnectionInfo().then((connectionInfo) => {
+        NetInfo.fetch().then((connectionInfo) => {
           if (connectionInfo.type == 'none') {
             // this.openSmsUrl(this.state.device.sim_no, action == "0" ? '222#' : '333#')
             this.props.navigation.replace('Safemode')

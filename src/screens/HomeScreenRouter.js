@@ -1,24 +1,32 @@
-import React, { Component } from "react";
-import {Dimensions} from 'react-native';
-import Home from './Home'
-import SideBar from './Sidebar'
+import React from "react";
+import { Dimensions } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import Home from './Home';
+import SideBar from './Sidebar';
 
+const Drawer = createDrawerNavigator();
 const width = Dimensions.get("screen").width;
-import { createDrawerNavigator } from "react-navigation";
-const HomeScreenRouter = createDrawerNavigator(
 
-  {
-    Home: {
-      screen: Home,
-      navigationOptions: {
-        title: "Home",
-      }, 
-    }, 
-  },     
-  {
-    drawerWidth:(width * 0.83),
-    contentComponent: ({navigation}) => <SideBar navigation={navigation}  />
-  },
+export default function HomeScreenRouter() {
+  return (
+    <Drawer.Navigator
+      drawerStyle={{ width: width * 0.83 }}
+      drawerContent={(props) => <SideBar {...props} />}
+    >
+      <Drawer.Screen 
+        name="Home" 
+        component={Home} 
+        options={{ title: "Home" }} 
+      />
+    </Drawer.Navigator>
+  );
+}
 
- );
-export default HomeScreenRouter;
+// export default function App() {
+//   return (
+//     <NavigationContainer>
+//       <HomeScreenRouter />
+//     </NavigationContainer>
+//   );
+// }

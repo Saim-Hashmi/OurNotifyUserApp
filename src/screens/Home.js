@@ -19,9 +19,9 @@ import GestureRecognizer, { swipeDirections } from 'react-native-swipe-gestures'
 import moment from 'moment'
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
+import Constants from 'expo-constants';
 import { Dialog, ProgressDialog } from 'react-native-simple-dialogs';
 import * as Font from 'expo-font';
-import * as Permissions from 'expo-permissions';
 const width = Dimensions.get('window').width
 
 import {
@@ -448,6 +448,8 @@ export default class HomeScreen extends Component {
 
 
 
+      }else{
+        console.log('http.readyState'+http.readyState);
       }
 
 
@@ -1238,7 +1240,9 @@ export default class HomeScreen extends Component {
       if (finalStatus !== 'granted') {
         return;
       }
-      token = (await Notifications.getExpoPushTokenAsync()).data;
+      token = (await Notifications.getExpoPushTokenAsync({
+        projectId: Constants.expoConfig?.extra?.eas?.projectId,
+      })).data;
       console.log('Newtoken : ' + token);
       AsyncStorage.setItem("usrToken", token)
     }

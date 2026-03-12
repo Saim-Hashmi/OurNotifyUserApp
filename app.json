@@ -40,6 +40,11 @@
           "apiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
         }
       }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_PROJECT_ID_HERE"
+      }
     }
   }
 }

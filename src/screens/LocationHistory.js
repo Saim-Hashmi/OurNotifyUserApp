@@ -311,8 +311,8 @@ export default class ShowAllDevices extends Component {
     // this.refs.map.animateToRegion(region, 500)
 
 
-    // if (this.refs.map != null) {
-    //   this.refs.map.fitToElements(true);      
+    // if (this.map != null) {
+    //   this.map.fitToElements(true);      
     // }
 
   }
@@ -587,7 +587,7 @@ export default class ShowAllDevices extends Component {
 
 
           <MapView
-            ref='map'
+            ref={map => {this.map = map}}
             style={{ flex: 1 }}
             provider={PROVIDER_GOOGLE}
             // customMapStyle={mapStyle}
@@ -1276,8 +1276,8 @@ export default class ShowAllDevices extends Component {
   fit(ref) {
     setTimeout(function () {
       //Put All Your Code Here, Which You Want To Execute After Some Delay Time.
-      if (ref.refs.map != null) {
-        ref.refs.map.fitToElements(true);
+      if (ref.map != null) {
+        ref.map.fitToElements(true);
       }
     }, 500);
 

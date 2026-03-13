@@ -1,0 +1,62 @@
+diff --git a/node_modules/react-native-auto-height-image/AnimatableImage.js b/node_modules/react-native-auto-height-image/AnimatableImage.js
+index d38d539..ec02067 100644
+--- a/node_modules/react-native-auto-height-image/AnimatableImage.js
++++ b/node_modules/react-native-auto-height-image/AnimatableImage.js
+@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
+ import { Animated, Image, ImageBackground } from 'react-native';
+ 
+ function AnimatableImage(props) {
+-  const { animated, children, ...rest } = props;
++  const { animated = false, children, ...rest } = props;
+ 
+   const ImageComponent = children
+     ? ImageBackground
+@@ -16,8 +16,8 @@ function AnimatableImage(props) {
+ 
+ AnimatableImage.propTypes = Image.propTypes | Animated.Image.propTypes;
+ 
+-AnimatableImage.defaultProps = {
+-  animated: false
+-};
++// AnimatableImage.defaultProps = {
++//   animated: false
++// };
+ 
+ export default AnimatableImage;
+diff --git a/node_modules/react-native-auto-height-image/AutoHeightImage.js b/node_modules/react-native-auto-height-image/AutoHeightImage.js
+index 9a0e45a..39d8967 100644
+--- a/node_modules/react-native-auto-height-image/AutoHeightImage.js
++++ b/node_modules/react-native-auto-height-image/AutoHeightImage.js
+@@ -15,12 +15,13 @@ const { resizeMode, ...ImagePropTypes } = AnimatableImage.propTypes;
+ 
+ function AutoHeightImage(props) {
+   const {
+-    onHeightChange,
++    onHeightChange = NOOP,
+     source,
+     width,
+     style,
+-    maxHeight,
+-    onError,
++    maxHeight = Infinity,
++    onError = NOOP,
++    animated = false,
+     ...rest
+   } = props;
+   const [height, setHeight] = useState(
+@@ -82,10 +83,10 @@ AutoHeightImage.propTypes = {
+   animated: PropTypes.bool
+ };
+ 
+-AutoHeightImage.defaultProps = {
+-  maxHeight: Infinity,
+-  onHeightChange: NOOP,
+-  animated: false
+-};
++// AutoHeightImage.defaultProps = {
++//   maxHeight: Infinity,
++//   onHeightChange: NOOP,
++//   animated: false
++// };
+ 
+ export default AutoHeightImage;

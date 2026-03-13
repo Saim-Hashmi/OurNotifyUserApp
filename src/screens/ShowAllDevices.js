@@ -308,7 +308,7 @@ getStatus(data){
 
      
       <MapView
-         ref='map'
+         ref={map => {this.map = map}}
        style={{flex:1}}
        mapPadding={100}
     //    customMapStyle={mapStyle}
@@ -467,8 +467,8 @@ getStatus(data){
   fit(ref) {
     setTimeout(function () {
       //Put All Your Code Here, Which You Want To Execute After Some Delay Time.
-      if (ref.refs.map != null) {
-           ref.refs.map.fitToElements(true);
+      if (ref.map != null) {
+           ref.map.fitToElements(true);
       }
     }, 200);
 

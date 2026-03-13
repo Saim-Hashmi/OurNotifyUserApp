@@ -1,6 +1,6 @@
 
 import React, { Component } from 'react';
-import {  Keyboard, Text, View, Image, Dimensions, TouchableOpacity } from 'react-native';
+import {  Keyboard, Text, View, Image, Dimensions, TouchableOpacity, Platform } from 'react-native';
 import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading } from 'native-base';
 import api from '../utils/api'
 import AsyncStorage from '@react-native-async-storage/async-storage';

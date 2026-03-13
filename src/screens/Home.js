@@ -507,8 +507,8 @@ export default class HomeScreen extends Component {
   fit(ref) {
     setTimeout(function () {
       //Put All Your Code Here, Which You Want To Execute After Some Delay Time.
-      if (ref.refs.map != null) {
-        ref.refs.map.fitToElements(true);
+      if (ref.map != null) {
+        ref.map.fitToElements(true);
       }
     }, 200);
 
@@ -931,7 +931,7 @@ export default class HomeScreen extends Component {
 
           <View style={{ flex: 1 }}>
             <MapView
-              ref='map'
+              ref={map => {this.map = map}}
               scrollEnabled={true}
               // customMapStyle={mapStyle}
               style={{ flex: 1 }}
@@ -1076,7 +1076,6 @@ export default class HomeScreen extends Component {
           <TouchableOpacity onPress={() => {
 
             this.props.navigation.openDrawer();
-            this.props.navigation.navigate("DrawerOpen")
           }}>
 
 

@@ -64,7 +64,7 @@ export default class ShowGeofenceOnMap extends Component {
 
         <View style={{ flex: 1 }}>
           <MapView
-           ref='map'
+           ref={map => {this.map = map}}
             style={{ flex: 1 }}
             region={{
               latitude: 25.375172,
@@ -114,8 +114,8 @@ export default class ShowGeofenceOnMap extends Component {
   fit(ref) {
     setTimeout(function () {
       //Put All Your Code Here, Which You Want To Execute After Some Delay Time.
-      if (ref.refs.map != null) {
-        ref.refs.map.fitToElements(true);
+      if (ref.map != null) {
+        ref.map.fitToElements(true);
       }
     }, 200);
 

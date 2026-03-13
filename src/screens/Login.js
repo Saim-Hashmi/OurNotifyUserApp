@@ -5,6 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Font from 'expo-font';
 import { Icon, Input, Button, Box, VStack, HStack, Pressable } from 'native-base';
+import api from '../utils/api';
+import {BarIndicator} from 'react-native-indicators';
 
 const width = Dimensions.get('window').width
 

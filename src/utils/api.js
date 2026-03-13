@@ -2,7 +2,7 @@ const BASE_URL="http://ournotify.com/administration/service.php"
 import React, { Component } from "react";
 import {View} from 'react-native'
 import {  Button ,Spinner,Text,} from "native-base";
-// import {BarIndicator} from 'react-native-indicators';
+import {BarIndicator} from 'react-native-indicators';
 
 class Api {
     

@@ -66,7 +66,7 @@ export default class VehicleSelect extends Component {
             if (http.readyState == 4 && http.status == 200) {
 
                 // alert(http.response)
-                ojson = JSON.parse(http.response)
+                let ojson = JSON.parse(http.response)
 
                 if (ojson.status == 0) {
 

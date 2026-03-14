@@ -257,7 +257,7 @@ export default class EngineOnOff extends Component {
           if (http.readyState == 4 && http.status == 200) {
 
 
-            ojson = JSON.parse(http.response)
+            let ojson = JSON.parse(http.response)
             ref.setState({ progressVisible: false })
 
             //  alert(http.response+"action:"+action)

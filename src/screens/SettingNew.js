@@ -742,7 +742,7 @@ export default class SettingNew extends Component {
 
         console.log(http.response);
         // alert(http.response)
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         // ref.setState({ progressVisible: false })
         // ref.setState({})
         speedLimit = 0
@@ -863,7 +863,7 @@ export default class SettingNew extends Component {
         console.log(http.response);
 
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         // ref.setState({progressVisible:false})
         ref.setState({ isLoading: false })
         // alert('Maintenance Alert Set Successfully!')

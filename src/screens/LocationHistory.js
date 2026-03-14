@@ -1020,7 +1020,7 @@ export default class ShowAllDevices extends Component {
 
 
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         list = ojson.result;
 
@@ -1075,7 +1075,7 @@ export default class ShowAllDevices extends Component {
 
         ref.setState({ progressVisible: false })
         if (http.response.length != null) {
-          ojson = JSON.parse(http.response)
+          let ojson = JSON.parse(http.response)
 
           temp = [{ "deviceId": -1 }]
           ojson.map((d) => {
@@ -1119,7 +1119,7 @@ export default class ShowAllDevices extends Component {
 
         console.log('---------' + http.response);
         ref.setState({ progressVisible: false })
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         ref.setState({ historylist: ojson })
         ref.convertResultsToMarker(ref, ojson)
         ref.convertResultsToRequestv2(ojson)

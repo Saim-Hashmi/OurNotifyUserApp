@@ -225,7 +225,7 @@ componentDidMount(){
             console.log(http.response);
             
              ref.setState({progressVisible:true})
-             ojson=JSON.parse(http.response)
+             let ojson=JSON.parse(http.response)
   
      
      

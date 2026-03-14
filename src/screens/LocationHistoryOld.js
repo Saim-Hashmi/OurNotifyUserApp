@@ -457,7 +457,7 @@ export default class LocationHistoryOld extends Component {
 
 
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         list = ojson.result;
 
@@ -491,7 +491,7 @@ export default class LocationHistoryOld extends Component {
 
         //   console.log(http.response);
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         list = ojson.result;
         if (index == 0) {

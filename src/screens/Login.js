@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, Image, Dimensions, Keyboard, Alert } from 'react-native';
+import { StyleSheet, Text, View, Image, Dimensions, Keyboard, Alert,Platform } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -45,6 +45,7 @@ export default class Login extends React.Component {
 
 
   }
+
   login(ref, username, password) {
 
 
@@ -68,7 +69,7 @@ export default class Login extends React.Component {
       if (http.readyState == 4 && http.status == 200) {
 
         ref.setState({ progressVisible: false })
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         // alert(http.response)
 
@@ -95,6 +96,7 @@ export default class Login extends React.Component {
     http.send(myParams);
 
   }
+
   render() {
     let Value = this.state.lang
 

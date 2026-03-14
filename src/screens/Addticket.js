@@ -126,7 +126,7 @@ export default class AddTicket extends Component {
       if (http.readyState == 4 && http.status == 200) {
 
         ref.setState({ progressVisible: false })
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         //alert(ojson.msg)
 

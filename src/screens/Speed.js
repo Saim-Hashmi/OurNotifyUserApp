@@ -213,7 +213,7 @@ export default class Speed extends Component {
 
         console.log(http.response);
         // alert(http.response)
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         ref.setState({ progressVisible: false })
 
         speedLimit = 0
@@ -241,7 +241,7 @@ export default class Speed extends Component {
 
       if (http.readyState == 4 && http.status == 200) {
         console.log(http.response);
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         if (ojson.code == 0) {
 
           ref.setState({
@@ -283,7 +283,7 @@ export default class Speed extends Component {
 
         console.log(http.response);
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         ref.setState({ progressVisible: false })
         AsyncStorage.getItem('cp').then((val) => {
           AsyncStorage.setItem('cp',JSON.stringify(speedLimit))

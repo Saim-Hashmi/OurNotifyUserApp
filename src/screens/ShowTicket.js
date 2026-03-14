@@ -169,7 +169,7 @@ Gulshan-e-Iqbal, Karachi.</Text>
 
         // this.setState({refreshing: true});
         // ref.setState({progressVisible:false})
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         if (ojson.status == '0') {
           ref.setState({ progressVisible: false, tickets: ojson.data, refreshing: false })
 

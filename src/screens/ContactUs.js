@@ -212,7 +212,7 @@ A-17, Row-2, Block-B, N.C.E.C.H,Society Block 10-A, Opp Aladin Park,Gulshan-e-Iq
       if (http.readyState == 4 && http.status == 200) {
 
         ref.setState({ progressVisible: false })
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         //alert(ojson.msg)
 

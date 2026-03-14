@@ -103,7 +103,7 @@ componentWillMount(){
   
               // console.log(http.response);
               ref.setState({progressVisible:false})
-              ojson=JSON.parse(http.response)
+              let ojson=JSON.parse(http.response)
             
               notif= ojson.result;
 

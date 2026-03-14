@@ -387,7 +387,7 @@ getStatus(data){
         console.log(http.response);
                
         // alert(http.response)
-        ojson=JSON.parse(http.response)
+        let ojson=JSON.parse(http.response)
       
         list= ojson.device_locations;
         ref.setState({
@@ -448,7 +448,7 @@ getStatus(data){
         // alert(http.response)
         console.log('response showAllDevices : '+http.response);
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         if (ojson.code == 0) {
           ref.setState({
             cardata: ojson.result

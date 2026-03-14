@@ -423,7 +423,7 @@ export default class HomeScreen extends Component {
         // alert(http.response)
         // console.log('response home : ' + http.response);
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         if (ojson.code == 0) {
 
           ref.setState({
@@ -1272,7 +1272,7 @@ export default class HomeScreen extends Component {
       if (http.readyState == 4 && http.status == 200) {
 
         ref.setState({ progressVisible: false })
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
       
         //  alert(http.response)

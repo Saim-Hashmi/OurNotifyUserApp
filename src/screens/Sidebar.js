@@ -99,7 +99,7 @@ export default class SideBar extends Component {
         // alert(http.response)
         console.log(http.response);
 
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
         if (ojson.code == 0) {
 
           ref.setState({

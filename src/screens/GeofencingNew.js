@@ -713,7 +713,7 @@ export default class GeofencingNew extends Component {
 
         console.log(http.response);
         // alert(http.response)
-        ojson = JSON.parse(http.response)
+        let ojson = JSON.parse(http.response)
 
         geofenceArray = [{ id: "-1", name: 'Add New' }]
         ojson.result.map((data) => {

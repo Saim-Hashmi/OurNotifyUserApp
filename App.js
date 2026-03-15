@@ -1,8 +1,19 @@
 import React from 'react';
 import { LogBox } from 'react-native';
 
+const originalConsoleError = console.error;
+console.error = (...args) => {
+  if (typeof args[0] === 'string' && args[0].includes('A props object containing a "key" prop is being spread into JSX')) {
+    return;
+  }
+  originalConsoleError(...args);
+};
+
 LogBox.ignoreLogs([
-  'In React 18, SSRProvider is not necessary and is a noop. You can remove it from your app.',
+  'In React 18, SSRProvider is not necessary',
+  'componentWillReceiveProps has been renamed',
+  'componentWillMount has been renamed',
+  'Support for defaultProps will be removed from memo components',
 ]);
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';

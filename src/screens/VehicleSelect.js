@@ -66,7 +66,21 @@ export default class VehicleSelect extends Component {
             if (http.readyState == 4 && http.status == 200) {
 
                 // alert(http.response)
-                let ojson = JSON.parse(http.response)
+                let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in VehicleSelect.js", e, http.response);
+            return;
+        }
 
                 if (ojson.status == 0) {
 
@@ -165,7 +179,7 @@ export default class VehicleSelect extends Component {
 
             return <TouchableHighlight key={'vehicle' + i} onPress={() => {
                 var dt_str = moment(item.sub_ends).format('YYYY/MM/DD HH:mm:ss');
-                milisec = moment(dt_str, "YYYY-MM-DD HH:mm:ss");
+                let milisec = moment(dt_str, "YYYY-MM-DD HH:mm:ss");
                 // if (milisec > Date.now()) {
                     AsyncStorage.setItem('selected_device', JSON.stringify(item))
                     this.props.navigation.replace('HomeScreenRouter')

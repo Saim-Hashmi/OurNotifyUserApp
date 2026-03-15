@@ -219,7 +219,7 @@ export default class GeofencingNew extends Component {
     var name = ""
     var geofencename = this.state.geofencename
     for (let i = 0; i < arr.length; i++) {
-      gf = arr[i];
+      let gf = arr[i];
       name = gf['name']
       if (name.trim().toLowerCase() == geofencename.trim().toLowerCase()) {
         // alert('Name Already Exist')
@@ -235,8 +235,8 @@ export default class GeofencingNew extends Component {
     var t = moment()
     var oneday = 1000 * 60 * 60 * 24;
 
-    second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
-    third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
+    let second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
+    let third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
 
     this.state = {
       newArr: [],
@@ -264,13 +264,11 @@ export default class GeofencingNew extends Component {
     }
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
 
 
     AsyncStorage.getItem("selected_device").then((val) => {
-
-      json = JSON.parse(val)
-
+      let json = JSON.parse(val)
       this.setState({ deviceId: json.device_id })
 
 
@@ -279,7 +277,7 @@ export default class GeofencingNew extends Component {
       then((val) => {
         console.log('====>>> ' + val);
 
-        json = JSON.parse(val)
+        let json = JSON.parse(val)
         this.setState({ userId: json.tid })
         this.getGeofencing(this, json.tid);
 
@@ -357,12 +355,12 @@ export default class GeofencingNew extends Component {
                     if (this.isExist()) {
                       alert('Name already taken')
                     } else {
-                      json = this.latlngToParams(this.state.pointOfInt)
+                      let json = this.latlngToParams(this.state.pointOfInt)
                       this.setState({ dialogVisible: false })
                       this.addGeofence(this, json, this.state.userId)
                     }
                   } else {
-                    json = this.latlngToParams(this.state.pointOfInt)
+                    let json = this.latlngToParams(this.state.pointOfInt)
                     this.setState({ dialogVisible: false })
                     this.addGeofence(this, json, this.state.userId)
                   }
@@ -384,8 +382,8 @@ export default class GeofencingNew extends Component {
               renderDescription={row => row.description} // custom description render
               onPress={(data, details = null) => { // 'details' is provided when fetchDetails = true
 
-                latitude = details.geometry.location.lat
-                longitude = details.geometry.location.lng
+                let latitude = details.geometry.location.lat
+                let longitude = details.geometry.location.lng
 
                 this.setState({
                   searchcords: { cords: { latitude: latitude, longitude: longitude } },
@@ -486,8 +484,8 @@ export default class GeofencingNew extends Component {
 
               if (this.state.addEnable) {
                 if(this.state.geofenceArray.length <= 10){
-                coords = event.nativeEvent.coordinate;
-                pointOfInt = this.state.pointOfInt
+                let coords = event.nativeEvent.coordinate;
+                let pointOfInt = this.state.pointOfInt
                 pointOfInt.push(coords)
                 this.setState({ pointOfInt: pointOfInt, })
                 }else {
@@ -675,11 +673,11 @@ export default class GeofencingNew extends Component {
 
 
   convertResultsToMarker(ref, results) {
-    latlngs = []
+    let latlngs = []
 
     results.map((result) => {
       // latlngs.push(result.geometry.location);
-      oth = { latitude: parseFloat(result.lat), longitude: parseFloat(result.lng) }
+      let oth = { latitude: parseFloat(result.lat), longitude: parseFloat(result.lng) }
       latlngs.push({
         title: '',
         cords: oth
@@ -713,9 +711,23 @@ export default class GeofencingNew extends Component {
 
         console.log(http.response);
         // alert(http.response)
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in GeofencingNew.js", e, http.response);
+            return;
+        }
 
-        geofenceArray = [{ id: "-1", name: 'Add New' }]
+        let geofenceArray = [{ id: "-1", name: 'Add New' }]
         ojson.result.map((data) => {
           geofenceArray.push(data)
         })
@@ -817,7 +829,7 @@ export default class GeofencingNew extends Component {
     return list.map((m, i) => {
 
 
-      return <MapView.Marker
+      return <Marker
         coordinate={m}
 
         key={`marker-${i}`}
@@ -831,13 +843,13 @@ export default class GeofencingNew extends Component {
 
       >
 
-      </MapView.Marker>
+      </Marker>
     })
   }
   print_markers(ref, list) {
 
     return list.map((m, i) => {
-      return <MapView.Marker
+      return <Marker
         coordinate={m.cords}
         title={m.title}
         key={`marker-${i}`}
@@ -845,7 +857,7 @@ export default class GeofencingNew extends Component {
          
 
       >
-      </MapView.Marker>
+      </Marker>
     })
   }
 

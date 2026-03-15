@@ -31,7 +31,7 @@ export default class ContactUs extends Component {
       lang: null
     }
   }
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     AsyncStorage.getItem("language").then((val) => {
       if (val != null) {
         var parse = JSON.parse(val)
@@ -212,7 +212,21 @@ A-17, Row-2, Block-B, N.C.E.C.H,Society Block 10-A, Opp Aladin Park,Gulshan-e-Iq
       if (http.readyState == 4 && http.status == 200) {
 
         ref.setState({ progressVisible: false })
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in ContactUs.js", e, http.response);
+            return;
+        }
 
         //alert(ojson.msg)
 

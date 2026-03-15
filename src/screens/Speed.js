@@ -44,7 +44,7 @@ export default class Speed extends Component {
     })
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     this.setPastSpeed()
 
     AsyncStorage.getItem("language").then((val) => {
@@ -213,7 +213,21 @@ export default class Speed extends Component {
 
         console.log(http.response);
         // alert(http.response)
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in Speed.js", e, http.response);
+            return;
+        }
         ref.setState({ progressVisible: false })
 
         speedLimit = 0
@@ -241,7 +255,21 @@ export default class Speed extends Component {
 
       if (http.readyState == 4 && http.status == 200) {
         console.log(http.response);
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in Speed.js", e, http.response);
+            return;
+        }
         if (ojson.code == 0) {
 
           ref.setState({
@@ -283,7 +311,21 @@ export default class Speed extends Component {
 
         console.log(http.response);
 
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in Speed.js", e, http.response);
+            return;
+        }
         ref.setState({ progressVisible: false })
         AsyncStorage.getItem('cp').then((val) => {
           AsyncStorage.setItem('cp',JSON.stringify(speedLimit))

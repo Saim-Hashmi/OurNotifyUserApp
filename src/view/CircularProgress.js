@@ -42,8 +42,19 @@ renderThirdLayer = (percent, commonStyles, ringColorStyle, ringBgColorStyle, clo
   }
 }
 
-const CircularProgress = ({percent, radius, bgRingWidth, progressRingWidth, ringColor, ringBgColor,
-  textFontSize, textFontWeight, clockwise, bgColor, startDegrees}) => {
+const CircularProgress = ({
+  percent = 0,
+  radius = 100,
+  bgRingWidth = 10,
+  progressRingWidth = 20,
+  ringColor = '#3498db',
+  ringBgColor = 'grey',
+  textFontSize = 40,
+  textFontWeight = 'bold',
+  clockwise = true,
+  bgColor = 'white',
+  startDegrees = 0
+}) => {
   const commonStyles = {
     width: radius * 2,
     height: radius * 2,
@@ -125,20 +136,7 @@ const CircularProgress = ({percent, radius, bgRingWidth, progressRingWidth, ring
   );
 }
 
-// default values for props
-CircularProgress.defaultProps = {
-  percent: 0,
-  radius: 100,
-  bgRingWidth: 10,
-  progressRingWidth: 20,
-  ringColor: '#3498db',
-  ringBgColor: 'grey',
-  textFontSize: 40,
-  textFontWeight: 'bold',
-  clockwise: true,
-  bgColor: 'white',
-  startDegrees: 0
-}
+// default values for props removed and moved to default parameters
 
 /**
 * offsetLayer has transform:[{rotateZ: '-135deg'}] since

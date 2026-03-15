@@ -6,7 +6,7 @@ import * as Font from 'expo-font';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../utils/api'
 const width = Dimensions.get('window').width
-import MapView from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 import moment from 'moment'
 const { height, } = Dimensions.get('screen');
 mapStyle = [
@@ -230,7 +230,7 @@ _moveAnimation = () => {
       easing:Easing.linear,
   }).start();
 }
-componentWillMount(){
+UNSAFE_componentWillMount(){
 
   AsyncStorage.getItem("language").then((val) => {
     if (val != null) {
@@ -310,7 +310,7 @@ getStatus(data){
       <MapView
          ref={map => {this.map = map}}
        style={{flex:1}}
-       mapPadding={100}
+       mapPadding={{ top: 100, right: 100, bottom: 100, left: 100 }}
     //    customMapStyle={mapStyle}
     maxZoomLevel={this.state.isNormal?16:20}
        mapType={this.state.isNormal ? 'standard' : 'hybrid'}
@@ -387,7 +387,21 @@ getStatus(data){
         console.log(http.response);
                
         // alert(http.response)
-        let ojson=JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in ShowAllDevices.js", e, http.response);
+            return;
+        }
       
         list= ojson.device_locations;
         ref.setState({
@@ -409,7 +423,7 @@ getStatus(data){
   console.log('print_markers'+JSON.stringify(list));
   
     return list.map((m, i) => {
-      return <MapView.Marker key={i}
+      return <Marker key={i}
         coordinate={{latitude:parseFloat(m.latitude),longitude:parseFloat(m.longitude)}}
         title={m.name}
         // key={i}
@@ -428,7 +442,7 @@ getStatus(data){
         }}
       >
   
-      </MapView.Marker>
+      </Marker>
 
     })
   }
@@ -448,7 +462,21 @@ getStatus(data){
         // alert(http.response)
         console.log('response showAllDevices : '+http.response);
 
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in ShowAllDevices.js", e, http.response);
+            return;
+        }
         if (ojson.code == 0) {
           ref.setState({
             cardata: ojson.result

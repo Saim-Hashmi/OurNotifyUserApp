@@ -5,7 +5,7 @@ import { Icon, Button, Box, HStack } from 'native-base';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
-import MapView, { Polyline } from 'react-native-maps';
+import MapView, { Marker, Polyline } from 'react-native-maps';
 import DateTimePicker from "react-native-modal-datetime-picker";
 import moment from 'moment'
 import { Dialog } from 'react-native-simple-dialogs';
@@ -212,8 +212,8 @@ export default class LocationHistoryOld extends Component {
     var t = moment()
     var oneday = 1000 * 60 * 60 * 24;
 
-    second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
-    third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
+    let second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
+    let third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
 
     this.state = {
       isNormal: true,
@@ -245,12 +245,12 @@ export default class LocationHistoryOld extends Component {
     }
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
 
 
     AsyncStorage.getItem("selected_device").then((val) => {
 
-      json = JSON.parse(val)
+      let json = JSON.parse(val)
 
       this.setState({ deviceId: json.device_id })
 
@@ -260,26 +260,26 @@ export default class LocationHistoryOld extends Component {
     var t = moment()
     var oneday = 1000 * 60 * 60 * 24;
     // yyyy-MM-dd'T'HH:mm:ss
-    ds1 = moment(t).format('YYYY-MM-DD 00:00:00');
-    de1 = moment(t).format('YYYY-MM-DD hh:mm:ss');
-    alert(ds1 + ' - ' + de1)
-    ds2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 00:00:00');
-    de2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 23:59:00');
+    let ds1 = moment(t).format('YYYY-MM-DD 00:00:00');
+    let de1 = moment(t).format('YYYY-MM-DD hh:mm:ss');
+    // alert(ds1 + ' - ' + de1)
+    let ds2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 00:00:00');
+    let de2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 23:59:00');
 
-    ds3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 00:00:00');
-    de3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 23:59:00');
+    let ds3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 00:00:00');
+    let de3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 23:59:00');
 
 
 
-    this.getTodayaData(this, 0, ds1, de1, json.device_id)
-    this.getTodayaData(this, 1, ds2, de2, json.device_id)
-    this.getTodayaData(this, 2, ds3, de3, json.device_id)
+    this.getTodayaData(this, 0, ds1, de1, this.state.deviceId)
+    this.getTodayaData(this, 1, ds2, de2, this.state.deviceId)
+    this.getTodayaData(this, 2, ds3, de3, this.state.deviceId)
 
 
   }
   render() {
     var t = moment()
-    ds1 = moment(t).format("YYYY-MM-DD'T'HH:mm:ss");
+    let ds1 = moment(t).format("YYYY-MM-DD'T'HH:mm:ss");
     console.log(ds1);
 
 
@@ -457,9 +457,23 @@ export default class LocationHistoryOld extends Component {
 
 
 
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in LocationHistoryOld.js", e, http.response);
+            return;
+        }
 
-        list = ojson.result;
+        let list = ojson.result;
 
         //  ref.setState({list})
         ref.convertResultsToRequestv2(list)
@@ -491,12 +505,26 @@ export default class LocationHistoryOld extends Component {
 
         //   console.log(http.response);
 
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in LocationHistoryOld.js", e, http.response);
+            return;
+        }
 
-        list = ojson.result;
+        let list = ojson.result;
         if (index == 0) {
-          speed = ref.getAvSpeed(list)
-          hisArray = ref.state.historyArray;
+          let speed = ref.getAvSpeed(list)
+          let hisArray = ref.state.historyArray;
           hisArray[0].avspeed = speed != 'NaN' ? speed : "0"
           hisArray[0].milage = ref.getTotalMilage(list)
           ref.setState({ firstHistory: list, historyArray: hisArray,isFirstLoaded:true })
@@ -506,16 +534,16 @@ export default class LocationHistoryOld extends Component {
 
         }
         if (index == 1) {
-          speed = ref.getAvSpeed(list)
-          hisArray = ref.state.historyArray;
+          let speed = ref.getAvSpeed(list)
+          let hisArray = ref.state.historyArray;
           hisArray[1].avspeed = speed != 'NaN' ? speed : "0"
           hisArray[1].milage = ref.getTotalMilage(list)
           ref.setState({ secondHistory: list, historyArray: hisArray,isSecondLoaded:true })
 
         }
         if (index == 2) {
-          speed = ref.getAvSpeed(list)
-          hisArray = ref.state.historyArray;
+          let speed = ref.getAvSpeed(list)
+          let hisArray = ref.state.historyArray;
           hisArray[2].avspeed = speed != 'NaN' ? speed : "0"
           hisArray[2].milage = ref.getTotalMilage(list)
 
@@ -523,11 +551,11 @@ export default class LocationHistoryOld extends Component {
 
         }
         if (index == 3) {
-          speed = ref.getAvSpeed(list)
-          hisArray = ref.state.historyArray;
+          let speed = ref.getAvSpeed(list)
+          let hisArray = ref.state.historyArray;
           hisArray[3].avspeed = speed != 'NaN' ? speed : "0"
           hisArray[3].milage = ref.getTotalMilage(list)
-          customDataLoaded = true
+          let customDataLoaded = true
           ref.setState({ customHistoryHistory: list, historyArray: hisArray,isCustomLoaded: true })
           ref.convertResultsToRequestv2(list)
           // this.setState({  })
@@ -549,8 +577,8 @@ export default class LocationHistoryOld extends Component {
 
 
   getAvSpeed(list) {
-    count = 0;
-    speedTotal = 0
+    let count = 0;
+    let speedTotal = 0
     list.map(function (item) {
       count++;
       speedTotal += parseFloat(item.speed == '' ? 0 : item.speed)
@@ -560,8 +588,8 @@ export default class LocationHistoryOld extends Component {
     return parseFloat(speedTotal / count).toFixed(2)
   }
   getTotalMilage(list) {
-    count = 0;
-    total = 0
+    let count = 0;
+    let total = 0
     list.map(function (item) {
       count++;
       total += parseFloat(item.attributes.distance)
@@ -572,10 +600,10 @@ export default class LocationHistoryOld extends Component {
   }
 
   convertResultsToMarker(ref, results) {
-    latlngs = []
+    let latlngs = []
     if (results.length > 0) {
-      first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
-      last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
+      let first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
+      let last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
       latlngs.push({
         title: 'Fisrt',
         cords: first
@@ -587,7 +615,7 @@ export default class LocationHistoryOld extends Component {
     }
     results.map((result) => {
       // latlngs.push(result.geometry.location);
-      oth = { latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
+      let oth = { latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
       latlngs.push({
         title: '',
         cords: oth
@@ -608,7 +636,7 @@ export default class LocationHistoryOld extends Component {
     return list.map((m, i) => {
       if (i == 0) {
 
-        return <MapView.Marker
+        return <Marker
           coordinate={m.cords}
           title={m.title}
           key={`marker-${i}`}
@@ -624,9 +652,9 @@ export default class LocationHistoryOld extends Component {
           {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
           {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
 
-        </MapView.Marker>
+        </Marker>
       } else if (i == (list.length - 1)) {
-        return <MapView.Marker
+        return <Marker
           coordinate={m.cords}
           title={m.title}
           key={`marker-${i}`}
@@ -640,7 +668,7 @@ export default class LocationHistoryOld extends Component {
           {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
           {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
 
-        </MapView.Marker>
+        </Marker>
       }
       // else{
       //   return <MapView.Marker
@@ -664,7 +692,7 @@ export default class LocationHistoryOld extends Component {
     })
   }
   convertResultsToRequestv2(results) {
-    latlngs = []
+    let latlngs = []
     results.map((result) => {
       // latlngs.push(result.geometry.location);
       latlngs.push({ latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
@@ -760,10 +788,10 @@ export default class LocationHistoryOld extends Component {
               <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Milage: {item.milage} KM </Text>
             <Text style={{ color: '#fff', fontSize: 13, fontFamily: 'f_light', marginTop: -3 }}>Speed: {item.avspeed} KM/H</Text>
             </View>}
-              {(index == 3 && this.state.customHistoryHistory != null) && 
+              {(index == 3 && ref.state.customHistoryHistory != null) && 
               <TouchableOpacity
                 onPress={() => {
-                  hisArray = ref.state.historyArray;
+                  let hisArray = ref.state.historyArray;
                   hisArray[3].avspeed = "0"
                   hisArray[3].milage = "0"
 

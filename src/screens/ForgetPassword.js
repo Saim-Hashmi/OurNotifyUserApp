@@ -21,7 +21,7 @@ export default class ForgetPassword extends React.Component {
       progressVisible: false
     }
   }
-  componentWillMount(){
+  UNSAFE_componentWillMount(){
     AsyncStorage.getItem("language").then((val) => {
       if(val != null){
         var parse = JSON.parse(val)

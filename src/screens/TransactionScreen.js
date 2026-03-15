@@ -23,7 +23,7 @@ export default class TransactionScreen extends React.Component {
         }
     }
 
-    componentWillMount() {
+    UNSAFE_componentWillMount() {
         let item = this.props.navigation.getParam('item', "")
         this.setState({ item: item })
 

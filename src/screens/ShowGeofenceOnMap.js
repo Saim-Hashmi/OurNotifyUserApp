@@ -41,7 +41,7 @@ export default class ShowGeofenceOnMap extends Component {
 
       })
   }
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     const { navigation } = this.props;
     const json = navigation.getParam('item', '{}');
     geofence = JSON.parse(json)

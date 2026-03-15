@@ -35,7 +35,7 @@ export default class Movementalert extends Component {
     }
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
 
     Font.loadAsync({
       "f_bold": require('../../assets/fonts/Cairo-Bold.ttf'),

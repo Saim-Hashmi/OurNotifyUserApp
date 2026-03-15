@@ -224,8 +224,8 @@ export default class ShowAllDevices extends Component {
     var t = moment()
     var oneday = 1000 * 60 * 60 * 24;
 
-    second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
-    third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
+    let second = moment(t - (oneday * 1)).format('DD,MMM YYYY');
+    let third = moment(t - (oneday * 2)).format('DD,MMM YYYY');
 
     this.state = {
       playSpeed: 0,
@@ -325,12 +325,12 @@ export default class ShowAllDevices extends Component {
     }
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
 
 
     AsyncStorage.getItem("selected_device").then((val) => {
 
-      json = JSON.parse(val)
+      let json = JSON.parse(val)
 
       this.setState({ deviceId: json.device_id })
       var t = moment()
@@ -339,10 +339,10 @@ export default class ShowAllDevices extends Component {
       // ds1 = moment(t).format('YYYY-MM-DDT00:00:00');
       // de1 = moment(t).format('YYYY-MM-DDTHH:mm:ss');
       // today = moment(d).toISOString()
-      var d = new Date();
+      let d = new Date();
 
-      today = moment(d).toISOString()
-      ds1 = moment(d).format('YYYY-MM-DDT00:00:00');
+      let today = moment(d).toISOString()
+      let ds1 = moment(d).format('YYYY-MM-DDT00:00:00');
       this.getTrips(this, ds1, moment().toISOString(), json.device_id)
       // ds1 = moment(d).format('YYYY-MM-DDT00:00:00');
       // this.getTrips(this, ds1 + ".000Z", de1 + ".000Z", json.device_id)
@@ -368,7 +368,7 @@ export default class ShowAllDevices extends Component {
 
   render() {
     var t = moment()
-    ds1 = moment(t).format("YYYY-MM-DD'T'HH:mm:ss");
+    let ds1 = moment(t).format("YYYY-MM-DD'T'HH:mm:ss");
 
 
     return (
@@ -483,16 +483,16 @@ export default class ShowAllDevices extends Component {
                       if (!this.state.isCustomSelect) {
                         if (this.state.selectDays != '') {
                           if (this.state.pickerValue == '1') {
-                            var d = new Date();
+                            let d = new Date();
 
-                            today = moment(d).toISOString()
-                            ds1 = moment(d).format('YYYY-MM-DDT00:00:00');
+                            let today = moment(d).toISOString()
+                            let ds1 = moment(d).format('YYYY-MM-DDT00:00:00');
                             this.getTrips(this, ds1, moment().toISOString(), this.state.deviceId)
                           } else if (this.state.pickerValue == '2') {
                             alert("Dddd")
-                            var d = new Date();
+                            let d = new Date();
                             d.setDate(d.getDate() - 1000 * 60 * 60 * 24)
-                            yesterday = moment(d).toISOString()
+                            let yesterday = moment(d).toISOString()
                             this.getTrips(this, yesterday, moment().toISOString(), this.state.deviceId)
 
 
@@ -626,7 +626,7 @@ export default class ShowAllDevices extends Component {
 
             {/* {this.print_markers(this, this.state.marker_arr2)} */}
             {(this.state.list_current_loc != null && this.state.enable_list) &&
-              <MapView.Marker
+            <Marker
                 coordinate={{
                   latitude: parseFloat(this.state.list_current_loc.latitude)
                   , longitude: parseFloat(this.state.list_current_loc.longitude)
@@ -635,7 +635,7 @@ export default class ShowAllDevices extends Component {
 
 
               >
-              </MapView.Marker>
+              </Marker>
             }
 
           </MapView>
@@ -1020,9 +1020,23 @@ export default class ShowAllDevices extends Component {
 
 
 
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in LocationHistory.js", e, http.response);
+            return;
+        }
 
-        list = ojson.result;
+        let list = ojson.result;
 
 
         ref.convertResultsToRequestv2(list)
@@ -1037,12 +1051,12 @@ export default class ShowAllDevices extends Component {
 
 
   getStatus(data) {
-    val = 'unknown'
+    let val = 'unknown'
 
-    isMoving = data.ignition && data.motion
+    let isMoving = data.ignition && data.motion
 
-    isIdle = data.ignition && !data.motion
-    isParked = !data.ignition && !data.motion
+    let isIdle = data.ignition && !data.motion
+    let isParked = !data.ignition && !data.motion
 
     if (isMoving) {
       val = "Moving"
@@ -1075,9 +1089,23 @@ export default class ShowAllDevices extends Component {
 
         ref.setState({ progressVisible: false })
         if (http.response.length != null) {
-          let ojson = JSON.parse(http.response)
+          let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in LocationHistory.js", e, http.response);
+            return;
+        }
 
-          temp = [{ "deviceId": -1 }]
+          let temp = [{ "deviceId": -1 }]
           ojson.map((d) => {
             temp.push(d)
           })
@@ -1119,7 +1147,21 @@ export default class ShowAllDevices extends Component {
 
         console.log('---------' + http.response);
         ref.setState({ progressVisible: false })
-        let ojson = JSON.parse(http.response)
+        let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in LocationHistory.js", e, http.response);
+            return;
+        }
         ref.setState({ historylist: ojson })
         ref.convertResultsToMarker(ref, ojson)
         ref.convertResultsToRequestv2(ojson)
@@ -1133,8 +1175,8 @@ export default class ShowAllDevices extends Component {
   }
 
   getAvSpeed(list) {
-    count = 0;
-    speedTotal = 0
+    let count = 0;
+    let speedTotal = 0
     list.map(function (item) {
       count++;
       speedTotal += parseFloat(item.speed == '' ? 0 : item.speed)
@@ -1143,8 +1185,8 @@ export default class ShowAllDevices extends Component {
     return parseFloat(speedTotal / count).toFixed(2)
   }
   getTotalMilage(list) {
-    count = 0;
-    total = 0
+    let count = 0;
+    let total = 0
     list.map(function (item) {
       count++;
       total += parseFloat(item.attributes.distance)
@@ -1155,10 +1197,10 @@ export default class ShowAllDevices extends Component {
   }
 
   convertResultsToMarker(ref, results) {
-    latlngs = []
+    let latlngs = []
     if (results.length > 0) {
-      first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
-      last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
+      let first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
+      let last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
       latlngs.push({
         title: 'Fisrt',
         cords: first
@@ -1170,7 +1212,7 @@ export default class ShowAllDevices extends Component {
     }
     results.map((result) => {
       // latlngs.push(result.geometry.location);
-      oth = { latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
+      let oth = { latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
       latlngs.push({
         title: '',
         cords: oth
@@ -1202,20 +1244,16 @@ export default class ShowAllDevices extends Component {
       //   </MapView.Marker>
       // } else 
       if (i == (list.length - 1)) {
-        return <MapView.Marker
-          coordinate={m.cords}
-          title={'End Location'}
-          key={`marker-${i}`}
-          image={Platform.OS == 'android' ? require('../imgs/marker_end.png') : undefined}
+        return <Marker
+        coordinate={{latitude:parseFloat(m.cords.latitude),longitude:parseFloat(m.cords.longitude)}}
+        title={'End Location'}
+        key={`marker-${i}`}
+        image={Platform.OS == 'android'?require('../imgs/marker_end.png'):undefined} 
+         
 
-
-
-        >
-
-          {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
-          {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
-
-        </MapView.Marker>
+       
+      >
+      </Marker>
       }
       // else{
       //   return <MapView.Marker
@@ -1240,7 +1278,7 @@ export default class ShowAllDevices extends Component {
 
   }
   convertResultsToRequestv2(results) {
-    latlngs = []
+    let latlngs = []
 
     results.map((result) => {
       // latlngs.push(result.geometry.location);

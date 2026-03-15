@@ -15,7 +15,7 @@ export default class Safemode extends Component {
     header: null,
 
   };
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     AsyncStorage.getItem("language").then((val) => {
       if (val != null) {
         var parse = JSON.parse(val)
@@ -111,7 +111,7 @@ export default class Safemode extends Component {
     }
   }
 
-  // // componentWillMount(){
+  // // UNSAFE_componentWillMount(){
   // //   AsyncStorage.getItem("isstarted").
   // //   then((value)=>{
   // //   if(value=='1'){

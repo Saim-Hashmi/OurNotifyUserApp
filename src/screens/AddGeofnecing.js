@@ -9,7 +9,7 @@
 import {Component} from 'react';
 import {View,Image,Dimensions} from 'react-native';
 import { Input, Button, Box, Text } from 'native-base';
-import MapView, {   } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 import { Dialog } from 'react-native-simple-dialogs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../utils/api'
@@ -140,7 +140,7 @@ componentDidMount(){
     return list.map((m, i) => {
      
 
-        return <MapView.Marker
+        return <Marker
         coordinate={m}
         // title={m.title}
         key={`marker-${i}`}
@@ -154,7 +154,7 @@ componentDidMount(){
         {/* {check ? <View ><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'center', height: 30, width: 30 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
         {/* {check ? <View ><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_cheked.png')} /></View> : <View><Image style={{ resizeMode: 'contain', height: 40, width: 40 }} source={require('../imgs/marker_un_cheked.png')} /></View>} */}
 
-      </MapView.Marker>
+      </Marker>
     })
   }
 
@@ -225,7 +225,21 @@ componentDidMount(){
             console.log(http.response);
             
              ref.setState({progressVisible:true})
-             let ojson=JSON.parse(http.response)
+             let __res = http.response;
+        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+            let __start = __res.indexOf('{');
+            let __end = __res.lastIndexOf('}');
+            if (__start > -1 && __end > -1) {
+                __res = __res.substring(__start, __end + 1);
+            }
+        }
+        let ojson;
+        try {
+            ojson = JSON.parse(__res);
+        } catch (e) {
+            console.warn("JSON Parse Error in AddGeofnecing.js", e, http.response);
+            return;
+        }
   
      
      

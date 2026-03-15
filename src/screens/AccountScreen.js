@@ -31,7 +31,7 @@ export default class AccountScreen extends React.Component {
     }
   }
 
-  componentWillMount() {
+  UNSAFE_componentWillMount() {
     this.getAccountDetails(this);
   }
 

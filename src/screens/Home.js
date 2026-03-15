@@ -262,7 +262,7 @@ export default class HomeScreen extends Component {
         }
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("isDeviceExpired Error: ", error);
       });
   }
 
@@ -279,7 +279,7 @@ export default class HomeScreen extends Component {
         }
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("AutoLogoutUser Error: ", error);
       });
   }
 
@@ -293,7 +293,7 @@ export default class HomeScreen extends Component {
         }
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("forceAppUpdate Error: ", error);
       });
   }
 
@@ -417,7 +417,7 @@ export default class HomeScreen extends Component {
     http.open('POST', url, true);
     http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
     http.onreadystatechange = function () {//Call a function when the state changes.
-
+      
       if (http.readyState == 4 && http.status == 200) {
 
         // alert(http.response)
@@ -590,7 +590,7 @@ export default class HomeScreen extends Component {
         // console.log('====== res Date: ' + JSON.stringify(response.data));
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("UpdateDeviceId Error: ", error);
       });
   }
 
@@ -1177,7 +1177,12 @@ export default class HomeScreen extends Component {
     url = "http://185.247.117.68/nominatim/reverse.php?lat=" + lat + "&lon=" + lng + "&zoom=18&format=json"
     console.log(url);
 
-    Axios.get(url)
+    Axios.get(url, {
+      headers: {
+        'User-Agent': 'Ournotify-App'
+      },
+      timeout: 10000
+    })
       .then(function (response) {
         // console.log('geocode: ====' + JSON.stringify(response.data));
 
@@ -1201,7 +1206,7 @@ export default class HomeScreen extends Component {
         ref.fit(ref)
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("getAddress Error: ", error);
       });
   }
 
@@ -1236,7 +1241,7 @@ export default class HomeScreen extends Component {
 
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("getShareLink Error: ", error);
       });
   }
 
@@ -1335,7 +1340,7 @@ export default class HomeScreen extends Component {
         // console.log('====== res Date1: ' + JSON.stringify(response.data));
       })
       .catch(function (error) {
-        console.log(error);
+        console.log("LogoutOutUser Error: ", error);
       });
   }
 

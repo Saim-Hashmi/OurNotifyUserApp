@@ -9,6 +9,7 @@
 import React, { Component } from 'react';
 import {  Text, View, Image, Dimensions } from 'react-native';
 import { Icon, ScrollView, Button, Box, Fab, Spinner, VStack, HStack, Center } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import DateTimePicker from "react-native-modal-datetime-picker";
 const width = Dimensions.get('window').width
 import moment from 'moment'
@@ -49,10 +50,10 @@ export default class Notifications extends Component {
 
     AsyncStorage.getItem("userdata").
       then((val) => {
-        json = JSON.parse(val)
+        let json = JSON.parse(val)
         this.setState({ userId: json.id })
         // this.getTickets(this, json.id)
-        date = moment().format('YYYY-MM-DD')
+        let date = moment().format('YYYY-MM-DD')
         this.getNotifictions(this, json.id, date)
       })
 
@@ -95,7 +96,7 @@ export default class Notifications extends Component {
           renderInPortal={false}
           shadow={2}
           size="sm"
-          icon={<Icon as={Icon} name="calendar" color="white" />}
+          icon={<Icon as={Ionicons} name="calendar" color="white" />}
           onPress={() => { this.setState({ date_dial: true }) }}
         />
         <Button variant="unstyled" onPress={() => {
@@ -103,7 +104,7 @@ export default class Notifications extends Component {
           this.props.navigation.goBack();
 
         }} style={{ position: 'absolute', top: 35 }}>
-          <Icon as={Icon} name='arrow-back' color="white" />
+          <Icon as={Ionicons} name='arrow-back' color="white" />
 
         </Button>
       </Box>
@@ -144,7 +145,7 @@ export default class Notifications extends Component {
 
 
         if (ojson.status == 0) {
-          notif = ojson.data;
+          let notif = ojson.data;
           ref.setState({ notif: notif, progressVisible: false, no_data: false })
         } else {
           ref.setState({ no_data: true, progressVisible: false })

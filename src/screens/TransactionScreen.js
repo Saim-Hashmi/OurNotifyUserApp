@@ -1,11 +1,12 @@
 import React from 'react';
-import {  StyleSheet, Text, View, Image, Dimensions, StatusBar, KeyboardAvoidingView, Keyboard } from 'react-native';
+import {  StyleSheet, Text, View, Image, Dimensions, StatusBar, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
 import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Select, TextArea, Spacer } from 'native-base';
 import * as Font from 'expo-font';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import api from '../utils/api'
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 
 import Axios from 'axios';
@@ -24,7 +25,7 @@ export default class TransactionScreen extends React.Component {
     }
 
     UNSAFE_componentWillMount() {
-        let item = this.props.navigation.getParam('item', "")
+        let item = this.props.route.params?.item || ""
         this.setState({ item: item })
 
 
@@ -53,7 +54,7 @@ export default class TransactionScreen extends React.Component {
 
         AsyncStorage.getItem("userdata").then((val) => {
 
-            json = JSON.parse(val)
+            const json = JSON.parse(val)
             console.log('Device:==>> ' + val);
             this.setState({ userId: json.id })
 
@@ -129,7 +130,7 @@ export default class TransactionScreen extends React.Component {
 
                         <ScrollView showsVerticalScrollIndicator={false} flex={1}>
 
-                            <Image source={{ uri: 'http://ournotify.com/' + this.state.item.image }}
+                            <Image source={{ uri: 'http://ournotify.com/' + (this.state.item.image?.startsWith('/') ? this.state.item.image.substring(1) : this.state.item.image) }}
                                 style={{ resizeMode: 'contain', width: '100%', height: 120, alignSelf: 'center', marginTop: 20, marginBottom: 3 }}
                             />
 
@@ -147,7 +148,7 @@ export default class TransactionScreen extends React.Component {
                                         placeholder="Select Package"
                                         _selectedItem={{
                                             bg: "teal.600",
-                                            endIcon: <Icon as={Icon} name="ios-arrow-down-outline" size="5" />
+                                            endIcon: <Icon as={Ionicons} name="chevron-down" size="5" />
                                         }}
                                         onValueChange={value => this.setState({ account_id: value })}
                                     >
@@ -194,7 +195,7 @@ export default class TransactionScreen extends React.Component {
                             this.props.navigation.goBack()
 
                         }} style={{ position: 'absolute', top: 35, left: 0 }}>
-                            <Icon as={Icon} name='arrow-back' color="white" />
+                            <Icon as={Ionicons} name='arrow-back' color="white" />
                         </Button>
                     </Box>
                 </KeyboardAvoidingView>

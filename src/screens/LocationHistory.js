@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import {  Platform, StyleSheet, Text, View, Image, ActivityIndicator, Dimensions, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { Icon, Input, ScrollView as NBScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, Select, TextArea, Spacer, Container } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import Placeholder, { Line, Media } from "rn-placeholder";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
@@ -23,7 +25,7 @@ const ASPECT_RATIO = screen.width / screen.height;
 const LATITUDE_DELTA = 0.0500;
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 const one_day = 1000 * 60 * 60 * 24 // one day mills
-mapStyle = [
+const mapStyle = [
   {
     "featureType": "all",
     "elementType": "labels.text.fill",
@@ -191,7 +193,7 @@ mapStyle = [
   }
 ]
 
-trip_data = [{ "deviceId": 93 }, { "deviceId": 93, "deviceName": "ET900", "distance": 258.68999999947846, "averageSpeed": 5.1050463636363625, "maxSpeed": 8.09935, "spentFuel": 0, "startPositionId": 15715225, "endPositionId": 15715287, "startLat": 25.349876666666667, "startLon": 68.38174944444445, "endLat": 25.350325, "endLon": 68.38376, "startTime": "2019-05-23T20:59:41.000+0000", "startAddress": null, "endTime": "2019-05-23T21:01:08.000+0000", "endAddress": null, "duration": 87000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 283.410000000149, "averageSpeed": 4.22437, "maxSpeed": 7.5594, "spentFuel": 0, "startPositionId": 15718110, "endPositionId": 15718176, "startLat": 25.350263333333334, "startLon": 68.38385444444444, "endLat": 25.349796666666666, "endLon": 68.38186333333333, "startTime": "2019-05-23T22:33:46.000+0000", "startAddress": null, "endTime": "2019-05-23T22:35:45.000+0000", "endAddress": null, "duration": 119000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 15514.700000000186, "averageSpeed": 9.722431632047483, "maxSpeed": 31.3175, "spentFuel": 0, "startPositionId": 15720668, "endPositionId": 15723088, "startLat": 25.349915, "startLon": 68.38178333333333, "endLat": 25.349806666666666, "endLon": 68.381835, "startTime": "2019-05-23T23:47:30.000+0000", "startAddress": null, "endTime": "2019-05-24T00:46:23.000+0000", "endAddress": null, "duration": 3533000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 952.8199999993667, "averageSpeed": 5.10504931818182, "maxSpeed": 14.5788, "spentFuel": 0, "startPositionId": 15723858, "endPositionId": 15724082, "startLat": 25.349838333333334, "startLon": 68.38160611111111, "endLat": 25.349864999999998, "endLon": 68.38179166666667, "startTime": "2019-05-24T01:07:58.000+0000", "startAddress": null, "endTime": "2019-05-24T01:13:35.000+0000", "endAddress": null, "duration": 337000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 516.6800000006333, "averageSpeed": 3.3379166666666675, "maxSpeed": 10.2592, "spentFuel": 0, "startPositionId": 15728935, "endPositionId": 15729318, "startLat": 25.349796666666666, "startLon": 68.38170833333334, "endLat": 25.349883333333334, "endLon": 68.38184833333334, "startTime": "2019-05-24T04:31:51.000+0000", "startAddress": null, "endTime": "2019-05-24T04:47:35.000+0000", "endAddress": null, "duration": 944000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 88.02000000048429, "averageSpeed": 4.049675, "maxSpeed": 6.47948, "spentFuel": 0, "startPositionId": 15730597, "endPositionId": 15730611, "startLat": 25.34982666666667, "startLon": 68.381805, "endLat": 25.349996666666666, "endLon": 68.38155166666667, "startTime": "2019-05-24T05:47:40.000+0000", "startAddress": null, "endTime": "2019-05-24T05:48:18.000+0000", "endAddress": null, "duration": 38000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 7622.089999999851, "averageSpeed": 13.048179826086962, "maxSpeed": 34.5572, "spentFuel": 0, "startPositionId": 15738101, "endPositionId": 15738764, "startLat": 25.350018333333335, "startLon": 68.38156666666667, "endLat": 25.389861666666665, "endLon": 68.367065, "startTime": "2019-05-24T10:11:04.000+0000", "startAddress": null, "endTime": "2019-05-24T10:27:43.000+0000", "endAddress": null, "duration": 999000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 4492.3300000000745, "averageSpeed": 10.131452548387104, "maxSpeed": 35.0972, "spentFuel": 0, "startPositionId": 15739090, "endPositionId": 15739519, "startLat": 25.389943333333335, "startLon": 68.36704611111111, "endLat": 25.36661, "endLon": 68.36614833333333, "startTime": "2019-05-24T10:38:01.000+0000", "startAddress": null, "endTime": "2019-05-24T10:51:29.000+0000", "endAddress": null, "duration": 808000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 4148.0099999997765, "averageSpeed": 7.619396203703705, "maxSpeed": 36.1771, "spentFuel": 0, "startPositionId": 15740235, "endPositionId": 15741087, "startLat": 25.36657333333333, "startLon": 68.36626833333334, "endLat": 25.350068333333336, "endLon": 68.38156833333333, "startTime": "2019-05-24T11:14:05.000+0000", "startAddress": null, "endTime": "2019-05-24T11:36:55.000+0000", "endAddress": null, "duration": 1370000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 2017.0099999997765, "averageSpeed": 8.670464038461535, "maxSpeed": 19.4385, "spentFuel": 0, "startPositionId": 15743498, "endPositionId": 15743763, "startLat": 25.350016666666665, "startLon": 68.38156833333333, "endLat": 25.363356111111113, "endLon": 68.37996166666667, "startTime": "2019-05-24T12:42:19.000+0000", "startAddress": null, "endTime": "2019-05-24T12:49:38.000+0000", "endAddress": null, "duration": 439000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 1838.2200000006706, "averageSpeed": 10.142438378378369, "maxSpeed": 25.9179, "spentFuel": 0, "startPositionId": 15745455, "endPositionId": 15745644, "startLat": 25.363214999999997, "startLon": 68.38015833333333, "endLat": 25.349906666666666, "endLon": 68.38173666666667, "startTime": "2019-05-24T13:42:48.000+0000", "startAddress": null, "endTime": "2019-05-24T13:48:06.000+0000", "endAddress": null, "duration": 318000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 528.9500000001863, "averageSpeed": 3.8741916749999996, "maxSpeed": 12.419, "spentFuel": 0, "startPositionId": 15746082, "endPositionId": 15746788, "startLat": 25.34989277777778, "startLon": 68.38176833333334, "endLat": 25.350036666666664, "endLon": 68.38165666666667, "startTime": "2019-05-24T14:02:30.000+0000", "startAddress": null, "endTime": "2019-05-24T14:25:05.000+0000", "endAddress": null, "duration": 1355000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 5488.5800000000745, "averageSpeed": 14.05863743902439, "maxSpeed": 31.3175, "spentFuel": 0, "startPositionId": 15752192, "endPositionId": 15752787, "startLat": 25.35002777777778, "startLon": 68.38170444444444, "endLat": 25.374985000000002, "endLon": 68.34834777777778, "startTime": "2019-05-24T17:13:01.000+0000", "startAddress": null, "endTime": "2019-05-24T17:25:00.000+0000", "endAddress": null, "duration": 719000, "driverUniqueId": null, "driverName": null }]
+const trip_data = [{ "deviceId": 93 }, { "deviceId": 93, "deviceName": "ET900", "distance": 258.68999999947846, "averageSpeed": 5.1050463636363625, "maxSpeed": 8.09935, "spentFuel": 0, "startPositionId": 15715225, "endPositionId": 15715287, "startLat": 25.349876666666667, "startLon": 68.38174944444445, "endLat": 25.350325, "endLon": 68.38376, "startTime": "2019-05-23T20:59:41.000+0000", "startAddress": null, "endTime": "2019-05-23T21:01:08.000+0000", "endAddress": null, "duration": 87000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 283.410000000149, "averageSpeed": 4.22437, "maxSpeed": 7.5594, "spentFuel": 0, "startPositionId": 15718110, "endPositionId": 15718176, "startLat": 25.350263333333334, "startLon": 68.38385444444444, "endLat": 25.349796666666666, "endLon": 68.38186333333333, "startTime": "2019-05-23T22:33:46.000+0000", "startAddress": null, "endTime": "2019-05-23T22:35:45.000+0000", "endAddress": null, "duration": 119000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 15514.700000000186, "averageSpeed": 9.722431632047483, "maxSpeed": 31.3175, "spentFuel": 0, "startPositionId": 15720668, "endPositionId": 15723088, "startLat": 25.349915, "startLon": 68.38178333333333, "endLat": 25.349806666666666, "endLon": 68.381835, "startTime": "2019-05-23T23:47:30.000+0000", "startAddress": null, "endTime": "2019-05-24T00:46:23.000+0000", "endAddress": null, "duration": 3533000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 952.8199999993667, "averageSpeed": 5.10504931818182, "maxSpeed": 14.5788, "spentFuel": 0, "startPositionId": 15723858, "endPositionId": 15724082, "startLat": 25.349838333333334, "startLon": 68.38160611111111, "endLat": 25.349864999999998, "endLon": 68.38179166666667, "startTime": "2019-05-24T01:07:58.000+0000", "startAddress": null, "endTime": "2019-05-24T01:13:35.000+0000", "endAddress": null, "duration": 337000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 516.6800000006333, "averageSpeed": 3.3379166666666675, "maxSpeed": 10.2592, "spentFuel": 0, "startPositionId": 15728935, "endPositionId": 15729318, "startLat": 25.349796666666666, "startLon": 68.38170833333334, "endLat": 25.349883333333334, "endLon": 68.38184833333334, "startTime": "2019-05-24T04:31:51.000+0000", "startAddress": null, "endTime": "2019-05-24T04:47:35.000+0000", "endAddress": null, "duration": 944000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 88.02000000048429, "averageSpeed": 4.049675, "maxSpeed": 6.47948, "spentFuel": 0, "startPositionId": 15730597, "endPositionId": 15730611, "startLat": 25.34982666666667, "startLon": 68.381805, "endLat": 25.349996666666666, "endLon": 68.38155166666667, "startTime": "2019-05-24T05:47:40.000+0000", "startAddress": null, "endTime": "2019-05-24T05:48:18.000+0000", "endAddress": null, "duration": 38000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 7622.089999999851, "averageSpeed": 13.048179826086962, "maxSpeed": 34.5572, "spentFuel": 0, "startPositionId": 15738101, "endPositionId": 15738764, "startLat": 25.350018333333335, "startLon": 68.38156666666667, "endLat": 25.389861666666665, "endLon": 68.367065, "startTime": "2019-05-24T10:11:04.000+0000", "startAddress": null, "endTime": "2019-05-24T10:27:43.000+0000", "endAddress": null, "duration": 999000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 4492.3300000000745, "averageSpeed": 10.131452548387104, "maxSpeed": 35.0972, "spentFuel": 0, "startPositionId": 15739090, "endPositionId": 15739519, "startLat": 25.389943333333335, "startLon": 68.36704611111111, "endLat": 25.36661, "endLon": 68.36614833333333, "startTime": "2019-05-24T10:38:01.000+0000", "startAddress": null, "endTime": "2019-05-24T10:51:29.000+0000", "endAddress": null, "duration": 808000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 4148.0099999997765, "averageSpeed": 7.619396203703705, "maxSpeed": 36.1771, "spentFuel": 0, "startPositionId": 15740235, "endPositionId": 15741087, "startLat": 25.36657333333333, "startLon": 68.36626833333334, "endLat": 25.350068333333336, "endLon": 68.38156833333333, "startTime": "2019-05-24T11:14:05.000+0000", "startAddress": null, "endTime": "2019-05-24T11:36:55.000+0000", "endAddress": null, "duration": 1370000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 2017.0099999997765, "averageSpeed": 8.670464038461535, "maxSpeed": 19.4385, "spentFuel": 0, "startPositionId": 15743498, "endPositionId": 15743763, "startLat": 25.350016666666665, "startLon": 68.38156833333333, "endLat": 25.363356111111113, "endLon": 68.37996166666667, "startTime": "2019-05-24T12:42:19.000+0000", "startAddress": null, "endTime": "2019-05-24T12:49:38.000+0000", "endAddress": null, "duration": 439000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 1838.2200000006706, "averageSpeed": 10.142438378378369, "maxSpeed": 25.9179, "spentFuel": 0, "startPositionId": 15745455, "endPositionId": 15745644, "startLat": 25.363214999999997, "startLon": 68.38015833333333, "endLat": 25.349906666666666, "endLon": 68.38173666666667, "startTime": "2019-05-24T13:42:48.000+0000", "startAddress": null, "endTime": "2019-05-24T13:48:06.000+0000", "endAddress": null, "duration": 318000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 528.9500000001863, "averageSpeed": 3.8741916749999996, "maxSpeed": 12.419, "spentFuel": 0, "startPositionId": 15746082, "endPositionId": 15746788, "startLat": 25.34989277777778, "startLon": 68.38176833333334, "endLat": 25.350036666666664, "endLon": 68.38165666666667, "startTime": "2019-05-24T14:02:30.000+0000", "startAddress": null, "endTime": "2019-05-24T14:25:05.000+0000", "endAddress": null, "duration": 1355000, "driverUniqueId": null, "driverName": null }, { "deviceId": 93, "deviceName": "ET900", "distance": 5488.5800000000745, "averageSpeed": 14.05863743902439, "maxSpeed": 31.3175, "spentFuel": 0, "startPositionId": 15752192, "endPositionId": 15752787, "startLat": 25.35002777777778, "startLon": 68.38170444444444, "endLat": 25.374985000000002, "endLon": 68.34834777777778, "startTime": "2019-05-24T17:13:01.000+0000", "startAddress": null, "endTime": "2019-05-24T17:25:00.000+0000", "endAddress": null, "duration": 719000, "driverUniqueId": null, "driverName": null }]
 export default class ShowAllDevices extends Component {
   // #1055A9
   static navigationOptions = {
@@ -281,10 +283,10 @@ export default class ShowAllDevices extends Component {
   }
 
   moveMarker = () => {
-    arr = this.state.marker_arr
-    index = this.state.index
+    const arr = this.state.marker_arr
+    const index = this.state.index
     if (index < arr.length) {
-      loc = arr[index]
+      const loc = arr[index]
       this.animate(loc)
       this.setState({ index: index + 1, latitude: loc.latitude, longitude: loc.longitude, playSpeed: this.state.historylist[index].speed, playTime: this.state.historylist[index].serverTime })
     } else {
@@ -559,6 +561,7 @@ export default class ShowAllDevices extends Component {
           </Dialog>
 
           <DateTimePicker
+            date={this.state.startDate == '' ? new Date() : moment(this.state.startDate, 'YYYY-MM-DDTHH:mm:ss').toDate()}
             isVisible={this.state.start_date_dial}
             onConfirm={(date) => {
 
@@ -573,6 +576,7 @@ export default class ShowAllDevices extends Component {
           />
 
           <DateTimePicker
+            date={this.state.endDate == '' ? new Date() : moment(this.state.endDate, 'YYYY-MM-DDTHH:mm:ss').toDate()}
             isVisible={this.state.end_date_dial}
             mode='datetime'
             onConfirm={(date) => {
@@ -703,7 +707,7 @@ export default class ShowAllDevices extends Component {
 
             }}
           >
-            <Icon type={'FontAwesome'} name='list-ul' style={{ color: '#000' }} />
+            <Icon as={FontAwesome} name='list-ul' style={{ color: '#000' }} />
 
           </Button>
 
@@ -732,7 +736,7 @@ export default class ShowAllDevices extends Component {
               this.props.navigation.goBack()
             }}
           >
-            <Icon as={Icon} name='arrow-back' color="white" />
+            <Icon as={Ionicons} name='arrow-back' color="white" />
 
           </Button>
 
@@ -761,7 +765,7 @@ export default class ShowAllDevices extends Component {
             }}
           >
 
-            <Icon type={'FontAwesome'} style={{ color: 'blue', fontSize: 20, }} name={this.state.isplay ? 'pause' : 'play'}></Icon>
+            <Icon as={FontAwesome} style={{ color: 'blue', fontSize: 20, }} name={this.state.isplay ? 'pause' : 'play'}></Icon>
 
           </Button>
 

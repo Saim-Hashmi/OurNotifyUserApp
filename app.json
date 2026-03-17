@@ -2,7 +2,6 @@
   "expo": {
     "name": "Ournotify",
     "slug": "ournotify-exp",
-    "privacy": "public",
     "notification": {
       "icon": "./assets/bell.png"
     },

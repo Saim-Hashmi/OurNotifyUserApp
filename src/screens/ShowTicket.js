@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import {  Text, View, Dimensions, ScrollView, RefreshControl } from 'react-native';
 import { Icon, ScrollView as NBScrollView, Button, Box, Fab, Spinner, VStack, HStack, Center, Divider } from 'native-base';
 import api from '../utils/api';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
@@ -33,7 +34,7 @@ export default class ShowTicket extends Component {
     this.setState({ refreshing: true });
     AsyncStorage.getItem("userdata").
       then((val) => {
-        json = JSON.parse(val)
+        const json = JSON.parse(val)
         this.setState({ userId: json.id })
         this.getTickets(this, json.id)
 
@@ -52,7 +53,7 @@ export default class ShowTicket extends Component {
     })
     AsyncStorage.getItem("userdata").
       then((val) => {
-        json = JSON.parse(val)
+        const json = JSON.parse(val)
         this.setState({ userId: json.id })
         this.getTickets(this, json.id)
 
@@ -135,7 +136,7 @@ Gulshan-e-Iqbal, Karachi.</Text>
           icon={this.state.index == 0 ?
             <Text style={{ fontSize: 10, color: 'white' }}>{api.print('ViewTicket', Value)}</Text>
             :
-            <Icon as={Icon} name="add" color="white" />
+            <Icon as={Ionicons} name="add" color="white" />
           }
         />
         <Button
@@ -145,7 +146,7 @@ Gulshan-e-Iqbal, Karachi.</Text>
           }}
           style={{ position: 'absolute', top: 35, left: 5 }}
         >
-          <Icon as={Icon} name='arrow-back' color="white" />
+          <Icon as={Ionicons} name='arrow-back' color="white" />
         </Button>
       </Box>
     );
@@ -199,7 +200,7 @@ Gulshan-e-Iqbal, Karachi.</Text>
 
 
     return list.map((item, index) => {
-      status = null
+      let status = null
       if (item.status == '0') {
         status = <Text style={{ color: '#e67e22', fontFamily: 'f_nxlight', fontSize: 12, }}>{api.print('Pending', Value)}</Text>
       } if (item.status == '1') {

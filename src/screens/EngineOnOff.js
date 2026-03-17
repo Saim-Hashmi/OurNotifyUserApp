@@ -9,6 +9,7 @@ import { ProgressDialog } from 'react-native-simple-dialogs';
 import { Dialog } from 'react-native-simple-dialogs';
 import api from '../utils/api'
 import * as Font from 'expo-font';
+import Ionicons from '@expo/vector-icons/Ionicons';
 export default class EngineOnOff extends Component {
   // #1055A9
   static navigationOptions = {
@@ -31,7 +32,7 @@ export default class EngineOnOff extends Component {
     }
   }
 
-  UNSAFE_componentWillMountllMountllMountllMount() {
+  UNSAFE_componentWillMount() {
     AsyncStorage.getItem("language").then((val) => {
       if(val != null){
         var parse = JSON.parse(val)
@@ -60,7 +61,7 @@ export default class EngineOnOff extends Component {
 
     AsyncStorage.getItem("selected_device").then((val) => {
 
-      json = JSON.parse(val)
+      const json = JSON.parse(val)
       // alert(val)
       this.setState({ deviceId: json.device_id, device: json })
 
@@ -70,7 +71,7 @@ export default class EngineOnOff extends Component {
 
     AsyncStorage.getItem("userdata").
       then((val) => {
-        json = JSON.parse(val)
+        const json = JSON.parse(val)
         this.setState({ user_id: json.id })
     
 
@@ -110,7 +111,7 @@ export default class EngineOnOff extends Component {
                 <Text>{api.print('Cancel',Value)}</Text>
               </Button>
               <Button bordered danger style={{ marginLeft: 4 }} onPress={() => {
-                pin = this.state.pin;
+                const pin = this.state.pin;
                 if(pin == ''){
                   Toast.show({text: 'Enter Pin Code', type: 'danger', duration: 3000})
                   this.setState({ engineDialog: false })
@@ -142,7 +143,7 @@ export default class EngineOnOff extends Component {
           this.props.navigation.goBack();
 
         }} style={{ position: 'absolute', marginTop: 35 }}>
-          <Icon as={Icon} name='arrow-back' color="white" />
+          <Icon as={Ionicons} name='arrow-back' color="white" />
 
         </Button>
         {this.state.fontLoaded &&
@@ -230,7 +231,7 @@ export default class EngineOnOff extends Component {
     return Platform.OS === "ios" ? "&" : "?";
   }
   deviceOnOff(ref, deviceId, action,pin) {
-    comand = ""
+    let comand = ""
     if (action == "1") {
       comand = "engineResume"
     } else {

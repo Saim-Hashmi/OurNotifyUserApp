@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import {  Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity } from 'react-native';
 import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading, TextArea } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import api from '../utils/api'
 const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
@@ -34,7 +35,7 @@ export default class AddTicket extends Component {
 
     AsyncStorage.getItem("userdata").
       then((val) => {
-        json = JSON.parse(val)
+        const json = JSON.parse(val)
         this.setState({ userId: json.id })
 
 
@@ -94,7 +95,7 @@ export default class AddTicket extends Component {
             onPress={() => this.props.navigation.goBack()}
             style={{ position: 'absolute', top: 35, left: 10 }}
           >
-            <Icon as={Icon} name='arrow-back' color="white" />
+            <Icon as={Ionicons} name='arrow-back' color="white" />
           </Button>
         </Box>
       </Box>

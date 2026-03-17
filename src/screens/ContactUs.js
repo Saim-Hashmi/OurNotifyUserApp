@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import {  Platform, StyleSheet, Text, View, Image, StatusBar, Dimensions, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView } from 'react-native';
 import { Icon, Input, ScrollView, Button, Box, List, HStack, VStack, Center, Heading, TextArea, Spacer, Toast } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Font from 'expo-font';
 import AutoHeightImage from 'react-native-auto-height-image';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,7 +35,7 @@ export default class ContactUs extends Component {
   UNSAFE_componentWillMount() {
     AsyncStorage.getItem("language").then((val) => {
       if (val != null) {
-        var parse = JSON.parse(val)
+        const parse = JSON.parse(val)
         this.setState({
           lang: parse
         })
@@ -166,7 +167,7 @@ A-17, Row-2, Block-B, N.C.E.C.H,Society Block 10-A, Opp Aladin Park,Gulshan-e-Iq
               this.props.navigation.goBack();
 
             }} style={{ position: 'absolute', top: 35, left: 5 }}>
-              <Icon as={Icon} name='arrow-back' color="white" />
+              <Icon as={Ionicons} name='arrow-back' color="white" />
 
             </Button>
           </Box>
@@ -200,11 +201,11 @@ A-17, Row-2, Block-B, N.C.E.C.H,Society Block 10-A, Opp Aladin Park,Gulshan-e-Iq
       return
     }
     this.setState({ progressVisible: true })
-    var myParams = 'tab=support&subject=' + subject
+    const myParams = 'tab=support&subject=' + subject
       + '&details=' + problem + '&name=' + name + '&phone=' + phone;
     console.log(myParams);
-    var http = new XMLHttpRequest();
-    var url = 'http://ournotify.com/administration/service.php?user_key=ournotify&user_password=umMu6BEAw3Yf';
+    const http = new XMLHttpRequest();
+    const url = 'http://ournotify.com/administration/service.php?user_key=ournotify&user_password=umMu6BEAw3Yf';
     http.open('POST', url, true);
     http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
     http.onreadystatechange = function () {//Call a function when the state changes.

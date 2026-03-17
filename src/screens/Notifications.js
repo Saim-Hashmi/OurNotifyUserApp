@@ -65,6 +65,7 @@ export default class Notifications extends Component {
       <Box safeArea flex={1} bg="#052a7a">
 
         <DateTimePicker
+          date={new Date()}
           isVisible={this.state.date_dial}
           onConfirm={(date) => {
             // this.setState({ startDate: })

@@ -2,6 +2,7 @@
 import React, { Component } from 'react';
 import {  Keyboard, Text, View, Image, Dimensions, TouchableOpacity, Platform } from 'react-native';
 import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import api from '../utils/api'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
@@ -58,7 +59,7 @@ export default class Speed extends Component {
 
     AsyncStorage.getItem("selected_device").then((val) => {
 
-      json = JSON.parse(val)
+      const json = JSON.parse(val)
 
       this.setState({ deviceId: json.device_id })
       this.getDeviceData(this, json.device_id)
@@ -101,7 +102,7 @@ export default class Speed extends Component {
               this.props.navigation.goBack();
 
             }} style={{ position: 'absolute', marginTop: 35 }}>
-              <Icon as={Icon} name='arrow-back' color="white" />
+              <Icon as={Ionicons} name='arrow-back' color="white" />
 
             </Button>
 
@@ -174,7 +175,7 @@ export default class Speed extends Component {
                       Keyboard.dismiss()
                       this.updateDeviceData(this, this.state.deviceId, speedLimit)
                     }}>
-                      <Icon as={Icon} name='checkmark' size={10} color="#333" />
+                      <Icon as={Ionicons} name='checkmark' size={10} color="#333" />
                     </TouchableOpacity>
                   </Box>
                 </HStack>
@@ -230,7 +231,7 @@ export default class Speed extends Component {
         }
         ref.setState({ progressVisible: false })
 
-        speedLimit = 0
+        let speedLimit = 0
         if (ojson.result.attributes.speedLimit != null) {
           speedLimit = ojson.result.attributes.speedLimit
         }
@@ -295,8 +296,8 @@ export default class Speed extends Component {
   updateDeviceData(ref, deviceId, speedLimit) {
 
     // this.setState({progressVisible:true})
-    fields = this.state.fields;
-    var f = { id: deviceId, attributes: fields.attributes, name: fields.name, uniqueId: fields.uniqueid, category: fields.category }
+    const fields = this.state.fields;
+    const f = { id: deviceId, attributes: fields.attributes, name: fields.name, uniqueId: fields.uniqueid, category: fields.category }
 
     var myParams = 'tab=traccar&url=ournotify.com:8082/api/devices/' + deviceId + "&fields=" + JSON.stringify(f);
     console.log(myParams);
@@ -332,7 +333,7 @@ export default class Speed extends Component {
 
           if(val != null){
             AsyncStorage.setItem('ps',val)
-            parseValue = JSON.parse(val)
+            const parseValue = JSON.parse(val)
             ref.setState({pastSpeed: parseValue})
           }
         })

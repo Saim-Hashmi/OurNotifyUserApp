@@ -2,6 +2,7 @@ import React from 'react';
 import {  StyleSheet, Text, View, Image, Dimensions, StatusBar, TouchableOpacity } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
 import { Icon, Input, ScrollView, Button, Box, List, Spinner, Toast, HStack, VStack, Center, Heading } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { ProgressDialog } from 'react-native-simple-dialogs';
 import Constants from 'expo-constants';
 import * as Font from 'expo-font';
@@ -32,20 +33,34 @@ export default class AccountScreen extends React.Component {
   }
 
   UNSAFE_componentWillMount() {
-    this.getAccountDetails(this);
+    this.getAccountDetails();
   }
 
-  getAccountDetails(ref) {
+  getAccountDetails() {
     Axios.get('http://ournotify.com/administration/service.php?tab=get_accounts')
-      .then(function (response) {
-        console.log(JSON.stringify(response.data));
+      .then((response) => {
+        let res = response.data;
+        if (typeof res === 'string' && !res.trim().startsWith('{') && !res.trim().startsWith('[')) {
+          let start = res.indexOf('{');
+          let end = res.lastIndexOf('}');
+          if (start > -1 && end > -1) {
+            res = res.substring(start, end + 1);
+          }
+          try {
+            res = JSON.parse(res);
+          } catch (e) {
+            console.warn("JSON Parse Error in AccountScreen.js", e, response.data);
+          }
+        }
 
-        if (response.data.code == 0) {
-          ref.setState({ accList: response.data.result })
+        console.log(JSON.stringify(res));
+
+        if (res.code == 0) {
+          this.setState({ accList: res.result })
         }
 
       })
-      .catch(function (error) {
+      .catch((error) => {
         console.log(error);
       });
 
@@ -96,7 +111,7 @@ export default class AccountScreen extends React.Component {
             this.props.navigation.goBack()
 
           }} style={{ position: 'absolute', top: 35,left:0 }}>
-            <Icon as={Icon} name='arrow-back' color="white" />
+            <Icon as={Ionicons} name='arrow-back' color="white" />
           </Button>
         </Box>
 
@@ -113,15 +128,15 @@ export default class AccountScreen extends React.Component {
       }} key={i} style={{ width: '100%', flexDirection: 'row', }}>
         <HStack space={3} px={3} alignItems="center" w="100%">
           <Box w="30%" mt={1}>
-            <Image source={{ uri: 'http://ournotify.com/' + item.image }}
-              style={{ resizeMode: 'stretch', height: 100, width: 100 }}
+            <Image source={{ uri: 'http://ournotify.com/' + (item.image.startsWith('/') ? item.image.substring(1) : item.image) }}
+              style={{ resizeMode: 'contain', height: 100, width: 100 }}
             />
           </Box>
           <Box w="60%" justifyContent="center">
             <Text style={{ fontFamily: 'f_bold', color: '#fff', fontSize: 18 }}>{item.name}</Text>
             <Text style={{ fontFamily: 'f_light', color: '#fff', fontSize: 15 }}>{item.details.replace("<br/>", " ")}</Text>
           </Box>
-          <Icon as={Icon} name='arrow-dropright' color="white" size={5} />
+          <Icon as={Ionicons} name='chevron-forward' color="white" size={5} />
         </HStack>
 
       </TouchableOpacity>

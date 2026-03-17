@@ -7,6 +7,8 @@ const width = Dimensions.get('window').width
 import AutoHeightImage from 'react-native-auto-height-image';
 import Axios from 'axios'
 import { Dialog, } from 'react-native-simple-dialogs';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import api from '../utils/api'
 
 const array_notification1 = [
@@ -140,7 +142,7 @@ export default class SettingNew extends Component {
                     this.updateFlags(this, "ignition_alert", wasEnabled ? '0' : '1')
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.ignition_alert ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.ignition_alert ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>App Notification</Text>
                 </TouchableOpacity>
                 {this.state.ignition_purchased && <TouchableOpacity style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}
@@ -149,7 +151,7 @@ export default class SettingNew extends Component {
                     this.setState({ ignition_alert_sms: !wasEnabled })
                     this.updateFlags(this, "ignition_alert_sms", wasEnabled ? '0' : '1')
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.ignition_alert_sms ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.ignition_alert_sms ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>Sms Notification</Text>
                 </TouchableOpacity>}
 
@@ -169,7 +171,7 @@ export default class SettingNew extends Component {
 
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.geofence_alert ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.geofence_alert ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>App Notification</Text>
                 </TouchableOpacity>
 
@@ -180,7 +182,7 @@ export default class SettingNew extends Component {
                     this.updateFlags(this, "geofence_alert_sms", wasEnabled ? '0' : '1')
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.geofence_alert_sms ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.geofence_alert_sms ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>Sms Notification</Text>
                 </TouchableOpacity>}
               </View>
@@ -199,7 +201,7 @@ export default class SettingNew extends Component {
 
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.speed_alert ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.speed_alert ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>App Notification</Text>
                 </TouchableOpacity>
                 {this.state.speed_purchased &&
@@ -211,7 +213,7 @@ export default class SettingNew extends Component {
                       this.updateFlags(this, "speed_alert_sms", wasEnabled ? '0' : '1')
 
                     }}>
-                    <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.speed_alert_sms ? 'green' : 'gray' }}></Icon>
+                    <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.speed_alert_sms ? 'green' : 'gray' }}></Icon>
                     <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>Sms Notification</Text>
                   </TouchableOpacity>}
               </View>
@@ -229,7 +231,7 @@ export default class SettingNew extends Component {
                     this.updateFlags(this, "maintenance_alert", wasEnabled ? '0' : '1')
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.maintenance_alert ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.maintenance_alert ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>App Notification</Text>
                 </TouchableOpacity>
 
@@ -241,7 +243,7 @@ export default class SettingNew extends Component {
                     this.updateFlags(this, "maintenance_alert_sms", wasEnabled ? '0' : '1')
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.maintenance_alert_sms ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.maintenance_alert_sms ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>Sms Notification</Text>
                 </TouchableOpacity>}
               </View>
@@ -260,7 +262,7 @@ export default class SettingNew extends Component {
 
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.movement_alert ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.movement_alert ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>App Notification</Text>
                 </TouchableOpacity>
 
@@ -271,7 +273,7 @@ export default class SettingNew extends Component {
                       this.setState({ movement_alert_sms: !wasEnabled })
                       this.updateFlags(this, "movement_alert_sms", wasEnabled ? '0' : '1')
                     }}>
-                    <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.movement_alert_sms ? 'green' : 'gray' }}></Icon>
+                    <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.movement_alert_sms ? 'green' : 'gray' }}></Icon>
                     <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>Sms Notification</Text>
                   </TouchableOpacity>
                 }
@@ -292,7 +294,7 @@ export default class SettingNew extends Component {
 
 
                   }}>
-                  <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.door_alert ? 'green' : 'gray' }}></Icon>
+                  <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.door_alert ? 'green' : 'gray' }}></Icon>
                   <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>App Notification</Text>
                 </TouchableOpacity>
                 {this.state.door_purchased &&
@@ -304,7 +306,7 @@ export default class SettingNew extends Component {
                       this.updateFlags(this, "door_alert_sms", wasEnabled ? '0' : '1')
 
                     }}>
-                    <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: this.state.door_alert_sms ? 'green' : 'gray' }}></Icon>
+                    <Icon as={FontAwesome} name={'check-circle'} style={{ color: this.state.door_alert_sms ? 'green' : 'gray' }}></Icon>
                     <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>Sms Notification</Text>
                   </TouchableOpacity>}
               </View>
@@ -329,7 +331,7 @@ export default class SettingNew extends Component {
               this.props.navigation.goBack();
 
             }} style={{ position: 'absolute', marginTop: 35 }}>
-              <Icon as={Icon} name='arrow-back' color="white" />
+              <Icon as={Ionicons} name='arrow-back' color="white" />
 
             </Button>
             {this.state.isLoading && <Box position="absolute" right={10} top={20}>
@@ -506,7 +508,7 @@ export default class SettingNew extends Component {
                 }}
 
                 style={{ paddingRight: 20, paddingBottom: 20, marginLeft: 15, borderRadius: 8, width: '33%', justifyContent: 'center', alignItems: 'center' }}>
-                <Icon type={'Ionicons'} name={'call'} style={{ color: this.state.call_notification_alert ? '#fff' : 'gray', fontSize: 50 }}></Icon>
+                <Icon as={Ionicons} name={'call'} style={{ color: this.state.call_notification_alert ? '#fff' : 'gray', fontSize: 50 }}></Icon>
 
                 <View style={{ backgroundColor: '#fff', width: '100%', height: 1, marginTop: 10 }}>
                   <View />
@@ -597,7 +599,7 @@ export default class SettingNew extends Component {
               <VStack space={4} mt={3} width="95%" alignSelf="center">
                 <Box bg="white" rounded="md" px={3}>
                   <HStack alignItems="center">
-                    <Icon as={Icon} name='key' size={5} />
+                    <Icon as={Ionicons} name='key' size={5} />
                     <Input
                       value={this.state.oldpass}
                       variant="unstyled"
@@ -612,7 +614,7 @@ export default class SettingNew extends Component {
 
                 <Box bg="white" rounded="md" px={3}>
                   <HStack alignItems="center">
-                    <Icon as={Icon} name='key' size={5} />
+                    <Icon as={Ionicons} name='key' size={5} />
                     <Input
                       value={this.state.password}
                       variant="unstyled"
@@ -627,7 +629,7 @@ export default class SettingNew extends Component {
 
                 <Box bg="white" rounded="md" px={3}>
                   <HStack alignItems="center">
-                    <Icon as={Icon} name='key' size={5} />
+                    <Icon as={Ionicons} name='key' size={5} />
                     <Input
                       value={this.state.confirmpass}
                       variant="unstyled"
@@ -676,7 +678,7 @@ export default class SettingNew extends Component {
       var clrname = item.status ? 'gray' : 'green';
       return <View>
         <View style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}>
-          <Icon type={'FontAwesome'} name={'check-circle'} style={{ color: clrname }}></Icon>
+          <Icon as={FontAwesome} name={'check-circle'} style={{ color: clrname }}></Icon>
           <Text style={{ marginLeft: 20, fontSize: 18, fontFamily: 'f_nxlight', color: '#333' }}>{item.title}</Text>
         </View>
       </View>

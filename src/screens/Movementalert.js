@@ -9,6 +9,7 @@
 import React, { Component } from 'react';
 import {  Text, View, Image, Dimensions, TouchableOpacity } from 'react-native';
 import { Icon, ScrollView, Button, Box, Spinner, Center, VStack, HStack } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Font from 'expo-font';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const width = Dimensions.get('window').width
@@ -67,7 +68,7 @@ export default class Movementalert extends Component {
 
     AsyncStorage.getItem("selected_device").then((val) => {
 
-      json = JSON.parse(val)
+      const json = JSON.parse(val)
 
       this.setState({ deviceId: json.id, device: json })
       this.getFlags(this, json.id)
@@ -93,7 +94,7 @@ export default class Movementalert extends Component {
           this.props.navigation.goBack();
 
         }} style={{ position: 'absolute', top: 35, left: 10 }}>
-          <Icon as={Icon} name='arrow-back' color="white" />
+          <Icon as={Ionicons} name='arrow-back' color="white" />
 
         </Button>
         {this.state.fontLoaded &&
@@ -142,7 +143,7 @@ export default class Movementalert extends Component {
 
   updateMoveFlag = (ref, flag)=> {
     this.setState({ isLoading: true })
-    url = ''
+    let url = ''
     let {device} = this.state;
     let deviceId = device.device_id
     // url = 'http://ournotify.com/administration/service.php?tab=update_vehicle&vehicle_id='+ref.state.deviceId+'&movement_alert=0'+(ref.state.movement_alert == true?'0':'1')
@@ -166,12 +167,12 @@ export default class Movementalert extends Component {
   }
   getFlags(ref, id) {
     this.setState({ isLoading: true })
-    url = 'http://ournotify.com/administration/service.php?tab=alert_settings&vehicle_id=' + id
+    const url = 'http://ournotify.com/administration/service.php?tab=alert_settings&vehicle_id=' + id
     Axios.get(url).then((response) => {
       // alert(JSON.stringify(response.data))
 
       if (response.data.status == '0') {
-        data = response.data.data
+        let data = response.data.data
         data = data.length > 0 ? data[0] : null;
         // alert()
         console.log('alert +' + JSON.stringify(data))
@@ -184,8 +185,8 @@ export default class Movementalert extends Component {
 
 
     // this.setState({ progressVisible: true })
-    fields = { deviceId: traccarDeviceId, attributeId: 6 }
-    json = JSON.stringify(fields)
+    const fields = { deviceId: traccarDeviceId, attributeId: 6 }
+    const json = JSON.stringify(fields)
     var myParams = 'tab=traccar_custom&url=http://ournotify.com:8082/api/permissions&fields=' + json;
     console.log(myParams);
     var http = new XMLHttpRequest();

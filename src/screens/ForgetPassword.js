@@ -2,6 +2,7 @@ import React from 'react';
 import {  StyleSheet, Text, View, Image, Dimensions, TextInput } from 'react-native';
 import AutoHeightImage from 'react-native-auto-height-image';
 import { Icon, Input, ScrollView, Button, Box, Center, VStack, HStack, Container, Progress } from 'native-base';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { ProgressDialog } from 'react-native-simple-dialogs';
 import * as Font from 'expo-font';
 import Axios from 'axios';
@@ -58,7 +59,7 @@ export default class ForgetPassword extends React.Component {
     Axios.get('http://ournotify.com/administration/service.php?tab=forget_password&phone='+username)
     .then((res)=>{
       // alert(JSON.stringify(res))
-      json = res.data;
+      const json = res.data;
       ref.setState({ progressVisible: false })
       if(json.status==0){
         alert(json.msg)
@@ -122,7 +123,7 @@ export default class ForgetPassword extends React.Component {
 </Text>
             <Box mt={5} p={3} bg="#ffeecc" rounded="md" borderTopWidth={2} borderColor="black">
               <HStack space={2} alignItems="center">
-                <Icon as={Icon} name='person' color="black" />
+                <Icon as={Ionicons} name='person' color="black" />
                 <Input
                   onChangeText={username => this.setState({ username })}
                   style={{ fontFamily: 'f_nxlight' }}
@@ -155,7 +156,7 @@ export default class ForgetPassword extends React.Component {
           style={{ position: 'absolute', top: 20, left: 10 }}
           onPress={() => this.props.navigation.goBack()}
         >
-          <Icon as={Icon} name='arrow-back' color="white" />
+          <Icon as={Ionicons} name='arrow-back' color="white" />
         </Button>
       </Box>
     );

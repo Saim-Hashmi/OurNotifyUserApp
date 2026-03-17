@@ -12,7 +12,7 @@ import { Dialog } from 'react-native-simple-dialogs';
 
 
 
-mapStyle = [
+const mapStyle = [
   {
     "featureType": "all",
     "elementType": "labels.text.fill",
@@ -260,14 +260,14 @@ export default class LocationHistoryOld extends Component {
     var t = moment()
     var oneday = 1000 * 60 * 60 * 24;
     // yyyy-MM-dd'T'HH:mm:ss
-    let ds1 = moment(t).format('YYYY-MM-DD 00:00:00');
-    let de1 = moment(t).format('YYYY-MM-DD hh:mm:ss');
+    const ds1 = moment(t).format('YYYY-MM-DD 00:00:00');
+    const de1 = moment(t).format('YYYY-MM-DD hh:mm:ss');
     // alert(ds1 + ' - ' + de1)
-    let ds2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 00:00:00');
-    let de2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 23:59:00');
+    const ds2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 00:00:00');
+    const de2 = moment(t - (oneday * 1)).format('YYYY-MM-DD 23:59:00');
 
-    let ds3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 00:00:00');
-    let de3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 23:59:00');
+    const ds3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 00:00:00');
+    const de3 = moment(t - (oneday * 2)).format('YYYY-MM-DD 23:59:00');
 
 
 
@@ -328,6 +328,7 @@ export default class LocationHistoryOld extends Component {
           </View>
         </Dialog>
         <DateTimePicker
+          date={this.state.startDate == '' ? new Date() : moment(this.state.startDate, 'YYYY-MM-DD hh:mm:ss').toDate()}
           isVisible={this.state.start_date_dial}
           onConfirm={(date) => {
             this.setState({ startDate: moment(date).format('YYYY-MM-DD hh:mm:ss') })
@@ -340,6 +341,7 @@ export default class LocationHistoryOld extends Component {
         />
 
         <DateTimePicker
+          date={this.state.endDate == '' ? new Date() : moment(this.state.endDate, 'YYYY-MM-DD hh:mm:ss').toDate()}
           isVisible={this.state.end_date_dial}
           mode='datetime'
           onConfirm={(date) => {
@@ -521,7 +523,7 @@ export default class LocationHistoryOld extends Component {
             return;
         }
 
-        let list = ojson.result;
+        const list = ojson.result;
         if (index == 0) {
           let speed = ref.getAvSpeed(list)
           let hisArray = ref.state.historyArray;
@@ -555,7 +557,7 @@ export default class LocationHistoryOld extends Component {
           let hisArray = ref.state.historyArray;
           hisArray[3].avspeed = speed != 'NaN' ? speed : "0"
           hisArray[3].milage = ref.getTotalMilage(list)
-          let customDataLoaded = true
+          const customDataLoaded = true
           ref.setState({ customHistoryHistory: list, historyArray: hisArray,isCustomLoaded: true })
           ref.convertResultsToRequestv2(list)
           // this.setState({  })
@@ -600,10 +602,10 @@ export default class LocationHistoryOld extends Component {
   }
 
   convertResultsToMarker(ref, results) {
-    let latlngs = []
+    const latlngs = []
     if (results.length > 0) {
-      let first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
-      let last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
+      const first = { latitude: parseFloat(results[0].latitude), longitude: parseFloat(results[0].longitude) }
+      const last = { latitude: parseFloat(results[results.length - 1].latitude), longitude: parseFloat(results[results.length - 1].longitude) }
       latlngs.push({
         title: 'Fisrt',
         cords: first
@@ -692,7 +694,7 @@ export default class LocationHistoryOld extends Component {
     })
   }
   convertResultsToRequestv2(results) {
-    let latlngs = []
+    const latlngs = []
     results.map((result) => {
       // latlngs.push(result.geometry.location);
       latlngs.push({ latitude: parseFloat(result.latitude), longitude: parseFloat(result.longitude) }
@@ -791,7 +793,7 @@ export default class LocationHistoryOld extends Component {
               {(index == 3 && ref.state.customHistoryHistory != null) && 
               <TouchableOpacity
                 onPress={() => {
-                  let hisArray = ref.state.historyArray;
+                  const hisArray = ref.state.historyArray;
                   hisArray[3].avspeed = "0"
                   hisArray[3].milage = "0"
 

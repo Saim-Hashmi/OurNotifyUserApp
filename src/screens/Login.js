@@ -64,48 +64,45 @@ export default class Login extends React.Component {
     var url = 'http://ournotify.com/administration/service.php?user_key=ournotify&user_password=umMu6BEAw3Yf';
     http.open('POST', url, true);
     http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
-    http.onreadystatechange = function () {//Call a function when the state changes.
-
-      if (http.readyState == 4 && http.status == 200) {
-
+    http.onreadystatechange = function () {
+      if (http.readyState == 4) {
         ref.setState({ progressVisible: false })
-        let __res = http.response;
-        if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
+        if (http.status == 200) {
+          let __res = http.response;
+          if (typeof __res === 'string' && !__res.trim().startsWith('{') && !__res.trim().startsWith('[')) {
             let __start = __res.indexOf('{');
             let __end = __res.lastIndexOf('}');
             if (__start > -1 && __end > -1) {
-                __res = __res.substring(__start, __end + 1);
+              __res = __res.substring(__start, __end + 1);
             }
-        }
-        let ojson;
-        try {
+          }
+          let ojson;
+          try {
             ojson = JSON.parse(__res);
-        } catch (e) {
+          } catch (e) {
             console.warn("JSON Parse Error in Login.js", e, http.response);
             return;
-        }
+          }
 
-        // alert(http.response)
-
-        if (ojson.status == 0) {
-          AsyncStorage.setItem("userdata", JSON.stringify(ojson.details))
-          if (ojson.details.status == 1) {
-            //alert(ojson.status)
-            AsyncStorage.setItem("islogin", "1")
-            ref.props.navigation.replace('VehicleSelect')
-          } else if (ojson.details.status == 2) {
-            alert("account is disable")
-          } else if (ojson.details.status == 3) {
-            alert("your account is suspended due to none payment")
-          } else if (ojson.details.status == 0) {
-            alert("your account is  banned")
+          if (ojson.status == 0) {
+            AsyncStorage.setItem("userdata", JSON.stringify(ojson.details))
+            if (ojson.details.status == 1) {
+              AsyncStorage.setItem("islogin", "1")
+              ref.props.navigation.replace('VehicleSelect')
+            } else if (ojson.details.status == 2) {
+              alert("account is disable")
+            } else if (ojson.details.status == 3) {
+              alert("your account is suspended due to none payment")
+            } else if (ojson.details.status == 0) {
+              alert("your account is banned")
+            }
+          } else {
+            Alert.alert('Error', 'Username or password is invalid');
           }
         } else {
-          // alert("")
-          Alert.alert('Error', 'Username or password is invalid');
+          Alert.alert('Error', 'Network Error: ' + http.status);
         }
       }
-
     }
     http.send(myParams);
 

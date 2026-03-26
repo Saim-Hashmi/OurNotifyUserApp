@@ -1,11 +1,14 @@
 {
-    "build": {
-        "preview": {
-            "android": {
-                "buildType": "apk"
-            },
-            "distribution": "internal"
-        },
-        "production": {}
-    }
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal"
+    },
+    "production": {}
+  }
 }

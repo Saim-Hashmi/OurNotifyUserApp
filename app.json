@@ -38,16 +38,26 @@
         "googleMaps": {
           "apiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
         }
-      }
+      },
+      "usesCleartextTraffic": true
     },
     "extra": {
       "eas": {
-        "projectId": "YOUR_PROJECT_ID_HERE"
+        "projectId": "87e4b2b0-75c5-11e9-8428-1d892dc5463e"
       }
     },
     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
       "@react-native-community/datetimepicker"
     ],
-    "newArchEnabled": true
+    "newArchEnabled": true,
+    "owner": "shariq93"
   }
 }

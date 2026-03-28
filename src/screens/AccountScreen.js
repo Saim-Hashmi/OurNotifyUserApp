@@ -82,13 +82,7 @@ export default class AccountScreen extends React.Component {
 
     if (!this.state.fontLoaded) return <View />
     return (
-      <Box flex={1} pt={5}>
         <Box flex={1} bg="#052a7a">
-          <StatusBar
-            backgroundColor="#F27368"
-            barStyle="light-content"
-          />
-
 
           <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>
 
@@ -114,8 +108,6 @@ export default class AccountScreen extends React.Component {
             <Icon as={Ionicons} name='arrow-back' color="white" />
           </Button>
         </Box>
-
-      </Box>
     );
   }
 

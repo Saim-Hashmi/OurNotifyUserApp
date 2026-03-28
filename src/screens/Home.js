@@ -7,7 +7,7 @@
  */
 
 import { Component } from 'react';
-import {  TouchableOpacity, Dimensions, View, Image, StatusBar, Share, Animated, Easing, Linking, Platform, BackHandler } from 'react-native';
+import {  TouchableOpacity, Dimensions, View, Image, StatusBar, Share, Animated, Easing, Linking, Platform, BackHandler, Alert } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { Icon, Button, Box, Text,Center, HStack } from 'native-base';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -18,6 +18,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import GestureRecognizer, { swipeDirections } from 'react-native-swipe-gestures';
 import moment from 'moment'
 import * as Notifications from 'expo-notifications';
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { Dialog, ProgressDialog } from 'react-native-simple-dialogs';
@@ -585,7 +593,12 @@ export default class HomeScreen extends Component {
   UpdateDeviceId(userId, fcmToken) {
     url = 'http://ournotify.com/administration/service.php?tab=update_device_id&user_id=' + userId + '&user_mode=0&device_id=' + fcmToken
     // console.log('update : ' + url)
-    Axios.get(url)
+    Axios.get(url, {
+      headers: {
+        'User-Agent': 'Ournotify-App'
+      },
+      timeout: 10000
+    })
       .then(function (response) {
         // console.log('====== res Date: ' + JSON.stringify(response.data));
       })
@@ -967,13 +980,18 @@ export default class HomeScreen extends Component {
 
                 strokeWidth={6}
               />
-              <Marker coordinate={{
-                latitude: parseFloat(this.state.cardata.latitude),
-                longitude: parseFloat(this.state.cardata.longitude)
-              }} >
-                <View>
-                  <Image style={{ width: 50, height: 50, resizeMode: 'contain' }} source={require('../imgs/marker_icon.png')}></Image>
-                </View>
+            <Marker
+                coordinate={{
+                  latitude: parseFloat(this.state.cardata.latitude),
+                  longitude: parseFloat(this.state.cardata.longitude)
+                }}
+                image={Platform.OS == 'android' ? require('../imgs/marker_icon.png') : undefined}
+              >
+                {Platform.OS == 'ios' && (
+                  <View>
+                    <Image style={{ width: 50, height: 50, resizeMode: 'contain' }} source={require('../imgs/marker_icon.png')}></Image>
+                  </View>
+                )}
               </Marker>
 
             </MapView>
@@ -1039,7 +1057,7 @@ export default class HomeScreen extends Component {
           {/* // botom View */}
           {!this.state.hidePanel &&
             <Animated.View style={[{ position: 'absolute', bottom: 15, left: 0, right: 0 }, {}]}>
-              <Button style={{ alignSelf: 'flex-end', width: 60, height: 60, borderRadius: 50, marginBottom: 10, marginRight: 10 }} transparent
+              <Button p={0} variant="unstyled" style={{ alignSelf: 'flex-end', width: 60, height: 60, marginBottom: 10, marginRight: 10 }}
                 onPress={() => {
                   Linking.openURL("http://maps.google.com/maps?daddr=" + this.state.cardata.latitude + "," + this.state.cardata.longitude + " (" + this.state.cardata.name + " Location)")
                 }}
@@ -1050,6 +1068,8 @@ export default class HomeScreen extends Component {
               </Button>
               <Button
                 variant="unstyled"
+                p={0}
+                style={{ alignSelf: 'flex-end', width: 60, height: 60, marginRight: 10, marginBottom: 10 }}
                 onPress={() => {
                   this.setState({
                     isNormal: !this.state.isNormal
@@ -1174,20 +1194,15 @@ export default class HomeScreen extends Component {
   }
   getAddress(ref, lat, lng) {
     // url = "https://api.opencagedata.com/geocode/v1/json?q=" + latlng + "&key=d17716d451e74082944c571c276a5804"
-    url = "http://185.247.117.68/nominatim/reverse.php?lat=" + lat + "&lon=" + lng + "&zoom=18&format=json"
+    const url = "https://maps.googleapis.com/maps/api/geocode/json?latlng=" + lat + "," + lng + "&key=AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
     console.log(url);
 
     Axios.get(url, {
-      headers: {
-        'User-Agent': 'Ournotify-App'
-      },
       timeout: 10000
     })
-      .then(function (response) {
-        // console.log('geocode: ====' + JSON.stringify(response.data));
-
-        if (response.data.display_name != null) {
-          address = response.data.display_name
+      .then((response) => {
+        if (response.data.results && response.data.results.length > 0) {
+          const address = response.data.results[0].formatted_address
           ref.setState({ address })
         } else {
           ref.setState({ address: 'No Address Found' })
@@ -1248,6 +1263,15 @@ export default class HomeScreen extends Component {
 
   async registerForPushNotificationsAsync() {
     let token;
+
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('general_noti', {
+        name: 'notice',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+      });
+    }
     if (Device.isDevice) {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
@@ -1256,22 +1280,26 @@ export default class HomeScreen extends Component {
         finalStatus = status;
       }
       if (finalStatus !== 'granted') {
+        console.log('Failed to get push token for push notification!');
         return;
       }
-      token = (await Notifications.getExpoPushTokenAsync({
-        projectId: Constants.expoConfig?.extra?.eas?.projectId,
-      })).data;
-      console.log('Newtoken : ' + token);
-      AsyncStorage.setItem("usrToken", token)
-    }
 
-    if (Platform.OS === 'android') {
-      Notifications.setNotificationChannelAsync('general_noti', {
-        name: 'notice',
-        importance: Notifications.AndroidImportance.MAX,
-        vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#FF231F7C',
-      });
+      try {
+        const projectId = Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
+        if (!projectId) {
+            console.warn("EAS Project ID not found in Constants");
+        }
+        token = (await Notifications.getExpoPushTokenAsync({
+          projectId: projectId,
+        })).data;
+        console.log('Newtoken : ' + token);
+        Alert.alert('Newtoken : ' + token);
+        AsyncStorage.setItem("usrToken", token);
+      } catch (e) {
+        console.warn("Error getting push token:", e);
+      }
+    } else {
+      console.log('Must use physical device for Push Notifications');
     }
   }
 
@@ -1330,7 +1358,12 @@ export default class HomeScreen extends Component {
   LogoutOutUser = (ref,userId, fcmToken) => {
     url = 'http://ournotify.com/administration/service.php?tab=logout_user&user_id=' + userId + '&device_id=' + fcmToken
     // console.log('update : ' + url)
-    Axios.get(url)
+    Axios.get(url, {
+      headers: {
+        'User-Agent': 'Ournotify-App'
+      },
+      timeout: 10000
+    })
       .then(function (response) {
 
         AsyncStorage.setItem('islogin', "0")

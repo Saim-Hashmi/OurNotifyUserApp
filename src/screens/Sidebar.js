@@ -184,16 +184,16 @@ export default class SideBar extends Component {
   }
   getAddress(ref, lat, lng) {
     // url = "https://api.opencagedata.com/geocode/v1/json?q=" + latlng + "&key=d17716d451e74082944c571c276a5804"
-    url = "http://185.247.117.68/nominatim/reverse.php?lat=" + lat + "&lon=" + lng + "&zoom=18&format=json"
+    const url = "https://maps.googleapis.com/maps/api/geocode/json?latlng=" + lat + "," + lng + "&key=AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
 
     console.log(url);
 
-    Axios.get(url)
+    Axios.get(url, {
+      timeout: 10000
+    })
       .then((response) => {
-        console.log(response);
-
-        if (response.data.display_name != null) {
-          address = response.data.display_name
+        if (response.data.results && response.data.results.length > 0) {
+          const address = response.data.results[0].formatted_address
           ref.setState({ address })
         } else {
           ref.setState({ address: 'No Address Found' })
@@ -224,7 +224,7 @@ export default class SideBar extends Component {
             <Box bg="#ffbe2f" flex={1}>
               {this.state.cardata &&
                 <VStack>
-                  <Box width="100%" position="relative" height={200}>
+                  <Box width="100%" position="relative" height={20}>
                     <AutoHeightImage
                       width={(width * 0.83)}
                       style={{ resizeMode: 'contain', position: 'absolute', top: -10 }} source={require('../imgs/19.png')} />
@@ -234,8 +234,8 @@ export default class SideBar extends Component {
                       style={{ resizeMode: 'contain', position: 'absolute', top: -10 }} source={require('../imgs/20.png')} />
                   </Box>
 
-                  <Box mt={10} ml={-15} width={width * 0.5}>
-                    <HStack alignItems="center" bg="#ffeecc" p={2} ml={7} mr={7} rounded="lg" position="relative">
+                  <Box mt={10} ml={-15} width={width * 0.7}>
+                    <HStack alignItems="center" bg="#ffeecc" p={2} ml={7} mr={2} rounded="lg" position="relative">
                       <Image style={{ resizeMode: 'contain', height: 20, width: 20, marginRight: 5 }} source={require('../imgs/ico_wave.png')} />
                       <Text style={{ fontFamily: 'f_nxlight' }} >
                         {this.getStatus(this.state.cardata.attributes)}
@@ -248,12 +248,12 @@ export default class SideBar extends Component {
                     </HStack>
                   </Box>
 
-                  <Box mt={5}>
-                    <Text style={{ fontSize: 37, marginLeft: 15, color: "#eee", fontFamily: 'f_nxbold', color: '#000', position: 'absolute' }}>{this.state.device.name}</Text>
-                    <Text style={{ fontSize: 37, marginLeft: 15, marginTop: -3, color: "#eee", fontFamily: 'f_nxbold' }}>{this.state.device.name}</Text>
+                  <Box mt={8}>
+                    <Text style={{ fontSize: 25, marginLeft: 15, color: "#eee", fontFamily: 'f_nxbold', color: '#000', position: 'absolute' }}>{this.state.device.name}</Text>
+                    <Text style={{ fontSize: 25, marginLeft: 15, marginTop: -2, color: "#eee", fontFamily: 'f_nxbold' }}>{this.state.device.name}</Text>
                   </Box>
 
-                  <Box mt={-1} ml={-15} width={width * 0.65}>
+                  <Box mt={5} ml={-15} width={width * 0.65}>
                     <HStack alignItems="center" bg="#ffeecc" p={2} ml={7} mr={7} rounded="lg" position="relative">
                       <Icon as={MaterialIcons} name="pin-drop" size={5} mr={1} />
                       <Text numberOfLines={1} style={{ fontSize: 13, marginLeft: 5, fontFamily: 'f_nxlight' }}>

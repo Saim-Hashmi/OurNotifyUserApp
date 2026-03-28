@@ -60,7 +60,7 @@ function AppNavigator() {
       <Stack.Screen name="Addticket" component={Addticket} />
       <Stack.Screen name="ShowTicket" component={ShowTicket} />
       <Stack.Screen name="LocationHistory" component={LocationHistoryOld} />
-      <Stack.Screen name="ShowAllDevices" component={ShowAllDevices} options={{ title: "Show All Devices", headerShown: true }} />
+      <Stack.Screen name="ShowAllDevices" component={ShowAllDevices} options={{ title: "Show All Devices", headerShown: false }} />
       <Stack.Screen name="Notifications" component={Notifications} />
       <Stack.Screen name="HomeScreenRouter" component={HomeScreenRouter} />
       <Stack.Screen name="VehicleSelect" component={VehicleSelect} />

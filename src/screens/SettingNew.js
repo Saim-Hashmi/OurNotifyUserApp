@@ -392,8 +392,8 @@ export default class SettingNew extends Component {
 
                   } else {
                     Toast.show({
-                      text: api.print('toosttxt', Value),
-                      duration: 3000, type: 'danger'
+                      title: api.print('toosttxt', Value),
+                      duration: 3000, status: 'error'
                     })
                   }
 
@@ -444,8 +444,8 @@ export default class SettingNew extends Component {
 
                     } else {
                       Toast.show({
-                        text: 'You have to upgrade your package to avail this service',
-                        duration: 3000, type: 'danger'
+                        title: 'You have to upgrade your package to avail this service',
+                        duration: 3000, status: 'error'
                       })
                     }
 
@@ -474,8 +474,8 @@ export default class SettingNew extends Component {
 
                     } else {
                       Toast.show({
-                        text: 'You have to upgrade your package to avail this service',
-                        duration: 3000, type: 'danger'
+                        title: 'You have to upgrade your package to avail this service',
+                        duration: 3000, status: 'error'
                       })
                     }
 
@@ -507,8 +507,8 @@ export default class SettingNew extends Component {
                   }
                 }}
 
-                style={{ paddingRight: 20, paddingBottom: 20, marginLeft: 15, borderRadius: 8, width: '33%', justifyContent: 'center', alignItems: 'center' }}>
-                <Icon as={Ionicons} name={'call'} style={{ color: this.state.call_notification_alert ? '#fff' : 'gray', fontSize: 50 }}></Icon>
+                style={{ paddingBottom: 20, marginLeft: 15, borderRadius: 8, width: '40%', justifyContent: 'center', alignItems: 'center' }}>
+                <Icon as={Ionicons} name={'call'} size={12} style={{ color: this.state.call_notification_alert ? '#fff' : 'gray' }}></Icon>
 
                 <View style={{ backgroundColor: '#fff', width: '100%', height: 1, marginTop: 10 }}>
                   <View />
@@ -691,13 +691,13 @@ export default class SettingNew extends Component {
 
     let { oldpass, password, confirmpass, userId, usrpassword } = ref.state;
     if (oldpass.length == 0) {
-      Toast.show({ text: Value ? 'اپنا پرانا پاس ورڈ درج کریں' : 'Enter Your Old Password', duration: 2000 })
+      Toast.show({ title: Value ? 'اپنا پرانا پاس ورڈ درج کریں' : 'Enter Your Old Password', duration: 2000 })
     } else if (password.length == 0) {
-      Toast.show({ text: api.print('EnterNewPassword', Value), duration: 2000 })
+      Toast.show({ title: api.print('EnterNewPassword', Value), duration: 2000 })
     } else if (confirmpass.length == 0) {
-      Toast.show({ text: api.print('EnterConfirmPassword', Value), duration: 2000 })
+      Toast.show({ title: api.print('EnterConfirmPassword', Value), duration: 2000 })
     } else if (password != confirmpass) {
-      Toast.show({ text: api.print('PasswordNotMatched', Value), duration: 2000 })
+      Toast.show({ title: api.print('PasswordNotMatched', Value), duration: 2000 })
     } else {
       // if(usrpassword != oldpass){
       // Toast.show({ text: 'Old Password Not Matched', duration: 2000 })
@@ -706,17 +706,17 @@ export default class SettingNew extends Component {
         .then(function (response) {
           console.log('Password: ' + JSON.stringify(response.data));
           if (response.data.status == 1) {
-            Toast.show({ text: api.print('PasswordUpdated', Value), duration: 2000 })
+            Toast.show({ title: api.print('PasswordUpdated', Value), duration: 2000 })
 
             ref.setState({
               usrpassword: password, oldpass: '', password: '', confirmpass: ''
             })
 
 
-            Toast.show({ text: 'Password changed successfully!', type: "success", duration: 3000 })
+            Toast.show({ title: 'Password changed successfully!', status: "success", duration: 3000 })
 
           } else {
-            Toast.show({ text: response.data.msg, duration: 2000 })
+            Toast.show({ title: response.data.msg, duration: 2000 })
           }
 
         })
@@ -781,13 +781,18 @@ export default class SettingNew extends Component {
     url = 'http://ournotify.com/administration/service.php?tab=update_call&vehicle_id=' + id + '&status=' + status
     console.log('UpdateCall ==> ' + url);
 
-    Axios.get(url).then((response) => {
+    Axios.get(url, {
+      headers: {
+        'User-Agent': 'Ournotify-App'
+      },
+      timeout: 10000
+    }).then((response) => {
       ref.setState({ isLoading: false })
 
       ref.getFlags(ref, id)
 
 
-      Toast.show({ text: api.print('SettingsUpdated', this.state.lang), duration: 2000, type: 'success' })
+      Toast.show({ title: api.print('SettingsUpdated', this.state.lang), duration: 2000, status: 'success' })
 
     })
 
@@ -801,10 +806,15 @@ export default class SettingNew extends Component {
     url = 'http://ournotify.com/administration/service.php?tab=update_vehicle&vehicle_id=' + id + '&' + key + '=' + value
     console.log(url);
 
-    Axios.get(url).then((response) => {
+    Axios.get(url, {
+      headers: {
+        'User-Agent': 'Ournotify-App'
+      },
+      timeout: 10000
+    }).then((response) => {
       ref.setState({ isLoading: false })
 
-      Toast.show({ text: api.print('SettingsUpdated', this.state.lang), duration: 2000, type: 'success' })
+      Toast.show({ title: api.print('SettingsUpdated', this.state.lang), duration: 2000, status: 'success' })
     })
 
   }
@@ -812,7 +822,12 @@ export default class SettingNew extends Component {
     this.setState({ isLoading: true })
     url = 'http://ournotify.com/administration/service.php?tab=alert_settings&vehicle_id=' + id
     // alert(url)
-    Axios.get(url).then((response) => {
+    Axios.get(url, {
+      headers: {
+        'User-Agent': 'Ournotify-App'
+      },
+      timeout: 10000
+    }).then((response) => {
       if (response.data.status == '0') {
         data = response.data.data
         data = data.length > 0 ? data[0] : null;
@@ -897,7 +912,7 @@ export default class SettingNew extends Component {
         // ref.setState({progressVisible:false})
         ref.setState({ isLoading: false })
         // alert('Maintenance Alert Set Successfully!')
-        Toast.show({ text: 'Maintenance Alert Set Successfully!', type: "success", duration: 3000 })
+        Toast.show({ title: 'Maintenance Alert Set Successfully!', status: "success", duration: 3000 })
 
         //  speedLimit = 0
         //  if(ojson.result.attributes.speedLimit!=null){

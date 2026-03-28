@@ -112,8 +112,8 @@ export default class TransactionScreen extends React.Component {
                 <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
                     <Box flex={1} bg="#052a7a">
                         <StatusBar
-                            backgroundColor="#F27368"
-                            barStyle="light-content"
+                            backgroundColor="#e7eff1"
+                            barStyle="dark-content"
                         />
 
                         <Image style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} source={require('../imgs/blue_grad.png')}></Image>

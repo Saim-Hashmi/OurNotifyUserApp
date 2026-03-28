@@ -2,6 +2,7 @@
   "expo": {
     "name": "Ournotify",
     "slug": "ournotify-exp",
+    "scheme": "ournotify",
     "notification": {
       "icon": "./assets/bell.png"
     },
@@ -9,7 +10,7 @@
       "ios",
       "android"
     ],
-    "version": "1.3.3",
+    "version": "1.3.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
@@ -33,7 +34,8 @@
     },
     "android": {
       "package": "com.ournotify.app",
-      "versionCode": 23,
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 24,
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"

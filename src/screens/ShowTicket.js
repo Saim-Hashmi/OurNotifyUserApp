@@ -86,16 +86,13 @@ export default class ShowTicket extends Component {
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, color: '#f8981d', paddingRight: Value ? 10 : 0 }}>{api.print('ContactUsof', Value)}</Text>
 
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 2, paddingRight: Value ? 10 : 0 }}>
-A-17, Row-2, Block-B, N.C.E.C.H,
-Society Block 10-A, Opp Aladin Park,
-Gulshan-e-Iqbal, Karachi.</Text>
-<Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, paddingRight: Value ? 10 : 0 }}>Phone: 021-34971278
-</Text>
-<Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, paddingRight: Value ? 10 : 0 }}>Cell: 0333-2636936, 0309-3336000
+26C Building, 1st Floor, Zamzama Commercial, DHA Phase 5, Lane 6, Karachi</Text>
+
+<Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, paddingRight: Value ? 10 : 0 }}>Cell: 0333-2636936
 </Text>
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, color: '#f8981d', paddingRight: Value ? 10 : 0 }}>{api.print('HelpLine', Value)}</Text>
 
-            <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 2, paddingRight: Value ? 10 : 0 }}>022-6112359{'\n'}022-3821369{'\n'}0333-2636936</Text>
+            <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 2, paddingRight: Value ? 10 : 0 }}>0344-8333323{'\n'}0333-1877789{'\n'}0333-2636936</Text>
             <Text style={{ color: '#f8981d', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, paddingRight: Value ? 10 : 0 }}>Email</Text>
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 0, paddingRight: Value ? 10 : 0 }}>contact@ournotify.com{'\n'}support@ournotify.com{'\n'}sales@ournotify.com</Text>
 

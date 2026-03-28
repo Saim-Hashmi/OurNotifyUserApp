@@ -63,8 +63,8 @@ export default class ChangePassword extends Component {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Box flex={1} bg="#f6f6f6">
         <StatusBar
-               backgroundColor="#F27368"
-               barStyle="light-content"
+               backgroundColor="#e7eff1"
+               barStyle="dark-content"
             />
 
             <Image style={{position:'absolute',top:0,bottom:0,left:0,right:0}} source={require('../imgs/blue_grad.png')}></Image>

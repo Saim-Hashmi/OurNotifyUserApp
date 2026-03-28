@@ -11,6 +11,7 @@ const width = Dimensions.get("screen").width;
 export default function HomeScreenRouter() {
   return (
     <Drawer.Navigator
+      screenOptions={{ headerShown: false }}
       drawerStyle={{ width: width * 0.83 }}
       drawerContent={(props) => <SideBar {...props} />}
     >

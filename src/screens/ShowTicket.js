@@ -83,6 +83,14 @@ export default class ShowTicket extends Component {
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, paddingRight: Value ? 10 : 0 }}>Office: 022-6112359, 022-3821369{'\n'}Cell: 0333-2636936 - 0336-3885425
 </Text>
 
+
+<Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, color: '#f8981d', paddingRight: Value ? 10 : 0 }}>Regional Office Quetta</Text>
+
+                <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 2, paddingRight: Value ? 10 : 0 }}>
+A 24, Swiss Plaza, Jinnah Road, Quetta
+</Text>
+<Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, paddingRight: Value ? 10 : 0 }}>Office: 081-2865677</Text>
+
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 10, color: '#f8981d', paddingRight: Value ? 10 : 0 }}>{api.print('ContactUsof', Value)}</Text>
 
             <Text style={{ color: '#fff', fontFamily: 'f_nxbold', fontSize: 15, marginLeft: 10, marginTop: 2, paddingRight: Value ? 10 : 0 }}>

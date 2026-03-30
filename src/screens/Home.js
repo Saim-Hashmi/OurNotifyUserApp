@@ -1293,7 +1293,7 @@ export default class HomeScreen extends Component {
           projectId: projectId,
         })).data;
         console.log('Newtoken : ' + token);
-        Alert.alert('Newtoken : ' + token);
+        // Alert.alert('Newtoken : ' + token);
         AsyncStorage.setItem("usrToken", token);
       } catch (e) {
         console.warn("Error getting push token:", e);

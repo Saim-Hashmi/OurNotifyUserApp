@@ -313,14 +313,58 @@ export default class LocationHistoryOld extends Component {
               </HStack>
 
               <View>
-                <View flexDirection='row' style={{ alignSelf: 'flex-end', paddingRight: 20 }}>
-                  <Button transparent onPress={() => this.setState({ customTimeDialog: false })}
-
-                  ><Text style={{ fontSize: 18, color: '#e74c3c', fontFamily: 'f_regular' }} >Cancel</Text></Button>
-                  <Button transparent danger style={{ marginLeft: 10 }} onPress={() => {
-                    this.setState({ customTimeDialog: false })
-                    this.getTodayaData(this, 3, this.state.startDate, this.state.endDate, this.state.deviceId)
-                  }}><Text style={{ fontSize: 18, color: '#2ecc71', fontFamily: 'f_regular' }}>Apply</Text></Button>
+                <View
+                  flexDirection="row"
+                  style={{ alignSelf: "flex-end", paddingRight: 20 }}
+                >
+                  <Button
+                    onPress={() => this.setState({ customTimeDialog: false })}
+                    bg="#052a7a"
+                    borderColor="#7a8eba"
+                    borderWidth={1}
+                    rounded="md"
+                    h={10}
+                    px={6}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 16,
+                        color: "#fff",
+                        fontFamily: "f_nxbold",
+                      }}
+                    >
+                      Cancel
+                    </Text>
+                  </Button>
+                  <Button
+                    style={{ marginLeft: 10 }}
+                    onPress={() => {
+                      this.setState({ customTimeDialog: false });
+                      this.getTodayaData(
+                        this,
+                        3,
+                        this.state.startDate,
+                        this.state.endDate,
+                        this.state.deviceId,
+                      );
+                    }}
+                    bg="#052a7a"
+                    borderColor="#7a8eba"
+                    borderWidth={1}
+                    rounded="md"
+                    h={10}
+                    px={6}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 16,
+                        color: "#fff",
+                        fontFamily: "f_nxbold",
+                      }}
+                    >
+                      Apply
+                    </Text>
+                  </Button>
                 </View>
               </View>
 

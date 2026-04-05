@@ -1113,18 +1113,22 @@ export default class ShowAllDevices extends Component {
             }}
             mapType={this.state.isNormal ? "standard" : "hybrid"}
           >
-            <Marker
-              // ref={marker => {
-              //   this.marker = marker;
-              // }}
-
-              coordinate={this.state.coordinate}
-              image={
-                Platform.OS == "android"
-                  ? require("../imgs/marker_start.png")
-                  : undefined
-              }
-            ></Marker>
+            <Marker coordinate={this.state.coordinate}>
+              <View
+                style={{
+                  width: 40,
+                  height: 60,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Image
+                  source={require("../imgs/marker_start.png")}
+                  style={{ width: 35, height: 55 }}
+                  resizeMode="contain"
+                />
+              </View>
+            </Marker>
 
             {this.print_markers(this, this.state.marker_arr2)}
 
@@ -1141,12 +1145,22 @@ export default class ShowAllDevices extends Component {
                   latitude: parseFloat(this.state.list_current_loc.latitude),
                   longitude: parseFloat(this.state.list_current_loc.longitude),
                 }}
-                image={
-                  Platform.OS == "android"
-                    ? require("../imgs/marker_icon.png")
-                    : undefined
-                }
-              ></Marker>
+              >
+                <View
+                  style={{
+                    width: 40,
+                    height: 60,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Image
+                    source={require("../imgs/marker_icon.png")}
+                    style={{ width: 32, height: 55 }}
+                    resizeMode="contain"
+                  />
+                </View>
+              </Marker>
             )}
           </MapView>
 
@@ -2088,12 +2102,22 @@ export default class ShowAllDevices extends Component {
             }}
             title={"End Location"}
             key={`marker-${i}`}
-            image={
-              Platform.OS == "android"
-                ? require("../imgs/marker_end.png")
-                : undefined
-            }
-          ></Marker>
+          >
+            <View
+              style={{
+                width: 40,
+                height: 60,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Image
+                source={require("../imgs/marker_end.png")}
+                style={{ width: 35, height: 55 }}
+                resizeMode="contain"
+              />
+            </View>
+          </Marker>
         );
       }
       // else{

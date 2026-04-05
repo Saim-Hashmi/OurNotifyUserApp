@@ -737,13 +737,13 @@ export default class GeofencingNew extends Component {
               }}
             >
               <Button
-                success
+                variant="solid"
+                bg="#2ecc71"
                 style={{
-                  paddingLeft: 15,
-                  paddingRight: 15,
-                  height: 30,
+                  paddingLeft: 20,
+                  paddingRight: 20,
+                  height: 40,
                   borderRadius: 10,
-                  backgroundColor: "#2ecc71",
                 }}
                 onPress={() => {
                   if (!this.state.showDevice) {
@@ -758,8 +758,13 @@ export default class GeofencingNew extends Component {
                   }
                 }}
               >
-                <Text style={{ fontFamily: "f_nxbold", color: "#fff" }}>
-                  {" "}
+                <Text
+                  style={{
+                    fontFamily: "f_nxbold",
+                    color: "#fff",
+                    fontSize: 16,
+                  }}
+                >
                   Assign
                 </Text>
               </Button>
@@ -770,14 +775,17 @@ export default class GeofencingNew extends Component {
                   <Icon
                     as={Ionicons}
                     name="caret-down"
-                    style={{ color: "#2ecc71", marginTop: -10 }}
+                    style={{ color: "#2e2b28", marginTop: -10 }}
                   />
                   <View
                     style={{
-                      backgroundColor: "#2ecc71",
-                      width: 120,
+                      backgroundColor: "#2e2b28",
+                      width: 160,
                       borderRadius: 10,
                       marginTop: -10,
+                      paddingVertical: 5,
+                      borderWidth: 1,
+                      borderColor: "#444",
                     }}
                   >
                     {this.print_devices(this, this.state.devices)}
@@ -1037,25 +1045,35 @@ export default class GeofencingNew extends Component {
       return (
         <View>
           <Button
-            transparent
-            block
-            style={{ alignSelf: "flex-start" }}
+            variant="unstyled"
+            style={{
+              paddingVertical: 10,
+              paddingLeft: 10,
+              justifyContent: "flex-start",
+            }}
             onPress={() => {
               let gf = this.state.selectedGeofence;
               this.setState({ devices: [] });
               this.addRemoveDevice(this, m.id, gf.id, m.already);
             }}
           >
-            <Icon
-              as={FontAwesome}
-              style={{ fontSize: 20, color: m.already ? "#ffc239" : "#ccc" }}
-              name="check-circle"
-            />
-            <Text
-              style={{ fontFamily: "f_nxbold", color: "#fff", fontSize: 10 }}
-            >
-              {m.name}
-            </Text>
+            <HStack space={2} alignItems="center">
+              <Icon
+                as={FontAwesome}
+                size="xs"
+                style={{ color: m.already ? "#ffc239" : "#666" }}
+                name={m.already ? "check-circle" : "circle-o"}
+              />
+              <Text
+                style={{
+                  fontFamily: "f_nxbold",
+                  color: "#fff",
+                  fontSize: 12,
+                }}
+              >
+                {m.name}
+              </Text>
+            </HStack>
           </Button>
         </View>
       );

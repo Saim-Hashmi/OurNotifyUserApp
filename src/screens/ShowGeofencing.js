@@ -7,7 +7,7 @@
  */
 
 import React, { Component } from "react";
-import { View, Dimensions } from "react-native";
+import { View, Dimensions, Alert } from "react-native";
 import {
   Icon,
   ScrollView,
@@ -92,8 +92,8 @@ export default class ShowGeofencing extends Component {
         <Fab
           renderInPortal={false}
           shadow={2}
-          size="sm"
-          icon={<Icon as={Ionicons} name="add" color="white" size="sm" />}
+          size="md"
+          icon={<Icon as={Ionicons} name="add" color="white" size="md" />}
           onPress={() => {
             this.props.navigation.navigate("AddGeofnecing");
           }}

@@ -161,15 +161,15 @@ updatePassword(ref) {
 
     let { oldpass, password, confirmpass, userId } = ref.state;
     if (oldpass.length == 0 || password.length == 0 || confirmpass.length == 0) {
-        Toast.show({text: 'Invalid Password', duration: 2000})
+        Toast.show({ title: 'Invalid Password', duration: 2000, status: 'error' })
     } else if (password != confirmpass) {
-        Toast.show({text: 'Password Not Matched', duration: 2000})       
+        Toast.show({ title: 'Password Not Matched', status: 'error', duration: 2000 })
     } else {
         Axios.get('http://ournotify.com/administration/service.php?tab=change_password&cpassword='+oldpass+'&npassword='+password+'&user_id='+userId)
         .then(function (response) {
           console.log('Password: '+JSON.stringify(response.data));
             if(response.data.status == 1){
-                Toast.show({text: 'Password Updated', duration: 2000})
+                Toast.show({ title: 'Password Updated', duration: 2000, status: 'success' })
 
                 ref.setState({
                     oldpass: '', password: '', confirmpass: ''

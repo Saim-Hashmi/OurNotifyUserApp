@@ -104,16 +104,13 @@ export default class AddTicket extends Component {
 
 
   submitTicket(ref, subject, problem) {
-
-    if (subject == '') {
-
-      alert('Subject is empty')
-      return
+    if (!subject || subject.trim() === "") {
+      alert("Subject is empty");
+      return;
     }
-    if (problem == '') {
-
-      alert('Problem is empty')
-      return
+    if (!problem || problem.trim() === "") {
+      alert("Problem is empty");
+      return;
     }
     this.setState({ progressVisible: true })
     var myParams = 'tab=addticket&user_id=' + this.state.userId + '&subject=' + subject + '&details=' + problem;

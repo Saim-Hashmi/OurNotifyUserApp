@@ -329,7 +329,7 @@ export default class SideBar extends Component {
                     </Text>
                   </Box>
 
-                  <Box mt={5} ml={-15} width={width * 0.65}>
+                  {/* <Box mt={5} ml={-15} width={width * 0.65}>
                     <HStack
                       alignItems="center"
                       bg="#ffeecc"
@@ -369,12 +369,12 @@ export default class SideBar extends Component {
                         zIndex={-1}
                       />
                     </HStack>
-                  </Box>
+                  </Box> */}
 
-                  <Box justifyContent="center" alignItems="flex-end" mt={5}>
+                  <Box justifyContent="center" alignItems="center" mt={5}>
                     <AutoHeightImage
-                      width={width - 100}
-                      style={{ resizeMode: "contain", marginRight: 20 }}
+                      width={width / 1.5}
+                      style={{ resizeMode: "contain" }}
                       source={{ uri: this.state.device.model_image + "_1.png" }}
                     />
                   </Box>
@@ -719,9 +719,9 @@ export default class SideBar extends Component {
                 </Pressable>
 
                 <Pressable
-                  onPress={() =>
-                    this.props.navigation.navigate("ShowGeofencing")
-                  }
+                  onPress={() => {
+                    this.props.navigation.navigate("ShowGeofencing");
+                  }}
                 >
                   <VStack alignItems="center">
                     <Image

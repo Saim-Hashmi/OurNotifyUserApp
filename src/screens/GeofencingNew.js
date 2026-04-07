@@ -29,7 +29,12 @@ import {
 import Placeholder, { Line, Media } from "rn-placeholder";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 const width = Dimensions.get("window").width;
-import MapView, { Marker, Polyline, Polygon, PROVIDER_GOOGLE } from "react-native-maps";
+import MapView, {
+  Marker,
+  Polyline,
+  Polygon,
+  PROVIDER_GOOGLE,
+} from "react-native-maps";
 import DateTimePicker from "react-native-modal-datetime-picker";
 import moment from "moment";
 import { Dialog, ProgressDialog } from "react-native-simple-dialogs";
@@ -42,173 +47,7 @@ import AnimatedPolyline from "react-native-maps-animated-polyline";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 
-const mapStyle = [
-  {
-    featureType: "all",
-    elementType: "labels.text.fill",
-    stylers: [
-      {
-        saturation: 36,
-      },
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 40,
-      },
-    ],
-  },
-  {
-    featureType: "all",
-    elementType: "labels.text.stroke",
-    stylers: [
-      {
-        visibility: "on",
-      },
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 16,
-      },
-    ],
-  },
-  {
-    featureType: "all",
-    elementType: "labels.icon",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
-  },
-  {
-    featureType: "administrative",
-    elementType: "geometry.fill",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 20,
-      },
-    ],
-  },
-  {
-    featureType: "administrative",
-    elementType: "geometry.stroke",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 17,
-      },
-      {
-        weight: 1.2,
-      },
-    ],
-  },
-  {
-    featureType: "landscape",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 20,
-      },
-    ],
-  },
-  {
-    featureType: "poi",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 21,
-      },
-    ],
-  },
-  {
-    featureType: "road.highway",
-    elementType: "geometry.fill",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 17,
-      },
-    ],
-  },
-  {
-    featureType: "road.highway",
-    elementType: "geometry.stroke",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 29,
-      },
-      {
-        weight: 0.2,
-      },
-    ],
-  },
-  {
-    featureType: "road.arterial",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 18,
-      },
-    ],
-  },
-  {
-    featureType: "road.local",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 16,
-      },
-    ],
-  },
-  {
-    featureType: "transit",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 19,
-      },
-    ],
-  },
-  {
-    featureType: "water",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 17,
-      },
-    ],
-  },
-];
+
 
 export default class GeofencingNew extends Component {
   // #1055A9
@@ -555,7 +394,7 @@ export default class GeofencingNew extends Component {
             provider={PROVIDER_GOOGLE}
             style={styles.map}
             moveOnMarkerPress={false}
-            customMapStyle={mapStyle}
+
             showsUserLocation={true}
             onRegionChangeComplete={(region) => {
               this.setState({ region: region });
@@ -593,11 +432,7 @@ export default class GeofencingNew extends Component {
                 }}
                 // image={require('../imgs/marker_icon.png')}
               >
-                <Icon
-                  as={Ionicons}
-                  name="flag"
-                  style={{ color: "red" }}
-                ></Icon>
+                <Icon as={Ionicons} name="flag" style={{ color: "red" }}></Icon>
               </Marker>
             ) : null}
 
@@ -815,10 +650,7 @@ export default class GeofencingNew extends Component {
                     dialogVisible: true,
                   });
                 } else {
-                  Alert.alert(
-                    "Warning",
-                    "Please add atleast 3 points on map",
-                  );
+                  Alert.alert("Warning", "Please add atleast 3 points on map");
                 }
               }}
             >
@@ -1136,7 +968,7 @@ export default class GeofencingNew extends Component {
               <View
                 style={{
                   paddingHorizontal: 20,
-                  paddingVertical: 20,
+                  paddingVertical: 15,
                   backgroundColor: "#ffbe2e",
                   margin: 10,
                   borderRadius: 10,
@@ -1158,7 +990,8 @@ export default class GeofencingNew extends Component {
                 <Icon
                   as={FontAwesome}
                   name="plus-circle"
-                  style={{ color: "#2e2b28", fontSize: 32 }}
+                  size="xl"
+                  style={{ color: "#2e2b28" }}
                 ></Icon>
               </View>
             )}
@@ -1202,16 +1035,16 @@ export default class GeofencingNew extends Component {
                   }}
                   style={{
                     position: "absolute",
-                    right: 0,
-                    top: 0,
-                    paddingRight: 10,
-                    paddingTop: 10,
+                    right: 4,
+                    top: 4,
+                    padding: 2,
                   }}
                 >
                   <Icon
                     as={Ionicons}
                     name="close-circle"
-                    style={{ color: "#fff", fontSize: 20 }}
+                    size="sm"
+                    style={{ color: "#fff" }}
                   ></Icon>
                 </TouchableOpacity>
               </View>

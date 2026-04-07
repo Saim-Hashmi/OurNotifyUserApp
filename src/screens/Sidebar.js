@@ -238,7 +238,7 @@ export default class SideBar extends Component {
                       style={{
                         resizeMode: "contain",
                         position: "absolute",
-                        top: -10,
+                        // top: -10,
                       }}
                       source={require("../imgs/19.png")}
                     />
@@ -248,60 +248,68 @@ export default class SideBar extends Component {
                       style={{
                         resizeMode: "contain",
                         position: "absolute",
-                        top: -10,
+                        // top: -10,
                       }}
                       source={require("../imgs/20.png")}
                     />
                   </Box>
-
-                  <Box mt={10} ml={-25} width={width * 0.6}>
-                    <HStack
-                      alignItems="center"
-                      bg="#ffeecc"
-                      p={2}
-                      ml={7}
-                      mr={2}
-                      rounded="lg"
-                      position="relative"
-                    >
-                      <Image
-                        style={{
-                          resizeMode: "contain",
-                          height: 20,
-                          width: 20,
-                          marginRight: 5,
-                        }}
-                        source={require("../imgs/ico_wave.png")}
-                      />
-                      <Text style={{ fontFamily: "f_nxlight" }}>
-                        {this.getStatus(this.state.cardata.attributes)}
-                      </Text>
-                      <Image
-                        style={{
-                          resizeMode: "contain",
-                          height: 20,
-                          width: 20,
-                          marginLeft: 5,
-                          marginRight: 5,
-                        }}
-                        source={require("../imgs/ico_speed.png")}
-                      />
-                      <Text style={{ fontFamily: "f_nxlight" }}>
-                        {this.state.cardata.speed.toFixed(2)} km/h
-                      </Text>
-                      <Box
-                        borderColor="#000"
+                  <View style={{ flex: 1, flexDirection: "row" }}>
+                    <Box mt={10} ml={-25} flex={1} mr={12}>
+                      <HStack
+                        alignItems="center"
+                        bg="#ffeecc"
+                        p={2}
+                        ml={7}
+                        mr={2}
                         rounded="lg"
-                        borderWidth={2}
-                        position="absolute"
-                        top={1}
-                        left={-1}
-                        h="100%"
-                        w="103%"
-                        zIndex={-1}
+                        position="relative"
+                      >
+                        <Image
+                          style={{
+                            resizeMode: "contain",
+                            height: 20,
+                            width: 20,
+                            marginRight: 5,
+                          }}
+                          source={require("../imgs/ico_wave.png")}
+                        />
+                        <Text style={{ fontFamily: "f_nxlight" }}>
+                          {this.getStatus(this.state.cardata.attributes)}
+                        </Text>
+                        <Spacer />
+                        <Image
+                          style={{
+                            resizeMode: "contain",
+                            height: 20,
+                            width: 20,
+                            marginLeft: 5,
+                            marginRight: 5,
+                          }}
+                          source={require("../imgs/ico_speed.png")}
+                        />
+                        <Text style={{ fontFamily: "f_nxlight" }}>
+                          {this.state.cardata.speed.toFixed(2)} km/h
+                        </Text>
+                        <Box
+                          borderColor="#000"
+                          rounded="lg"
+                          borderWidth={2}
+                          position="absolute"
+                          top={1}
+                          left={-1}
+                          h="100%"
+                          w="100%"
+                          zIndex={-1}
+                        />
+                      </HStack>
+                    </Box>
+                    <Box position="absolute" right={5} top={10}>
+                      <Image
+                        style={{ resizeMode: "contain", width: 35, height: 35 }}
+                        source={require("../imgs/1.png")}
                       />
-                    </HStack>
-                  </Box>
+                    </Box>
+                  </View>
 
                   <Box mt={8}>
                     <Text
@@ -386,9 +394,6 @@ export default class SideBar extends Component {
                 mt={10}
                 ml={4}
                 mr={4}
-                borderBottomWidth={1}
-                borderBottomColor="black"
-                pb={10}
               >
                 <Pressable
                   onPress={() => this.props.navigation.replace("VehicleSelect")}
@@ -804,13 +809,6 @@ export default class SideBar extends Component {
               </Center>
             </Box>
           )}
-
-          <Box position="absolute" right={5} top={10}>
-            <Image
-              style={{ resizeMode: "contain", width: 35, height: 35 }}
-              source={require("../imgs/1.png")}
-            />
-          </Box>
         </ScrollView>
       </Box>
     );

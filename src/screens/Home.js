@@ -985,13 +985,8 @@ export default class HomeScreen extends Component {
                   latitude: parseFloat(this.state.cardata.latitude),
                   longitude: parseFloat(this.state.cardata.longitude)
                 }}
-                image={Platform.OS == 'android' ? require('../imgs/marker_icon.png') : undefined}
               >
-                {Platform.OS == 'ios' && (
-                  <View>
-                    <Image style={{ width: 50, height: 50, resizeMode: 'contain' }} source={require('../imgs/marker_icon.png')}></Image>
-                  </View>
-                )}
+                <Image style={{ width: 35, height: 35, resizeMode: 'contain' }} source={require('../imgs/marker_icon.png')}></Image>
               </Marker>
 
             </MapView>

@@ -26,7 +26,7 @@
     ],
     "ios": {
       "supportsTablet": false,
-      "buildNumber": "27",
+      "buildNumber": "29",
       "bundleIdentifier": "com.app.ournotify",
       "config": {
         "googleMapsApiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
@@ -35,7 +35,7 @@
     "android": {
       "package": "com.ournotify.app",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 28,
+      "versionCode": 29,
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"

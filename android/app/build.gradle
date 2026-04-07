@@ -92,7 +92,7 @@ android {
         applicationId 'com.ournotify.app'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 27
+        versionCode 29
         versionName "1.3.9"
     }
     signingConfigs {

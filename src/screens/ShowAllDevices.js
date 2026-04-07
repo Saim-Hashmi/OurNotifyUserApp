@@ -26,173 +26,7 @@ import moment from "moment";
 const { height } = Dimensions.get("screen");
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-mapStyle = [
-  {
-    featureType: "all",
-    elementType: "labels.text.fill",
-    stylers: [
-      {
-        saturation: 36,
-      },
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 40,
-      },
-    ],
-  },
-  {
-    featureType: "all",
-    elementType: "labels.text.stroke",
-    stylers: [
-      {
-        visibility: "on",
-      },
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 16,
-      },
-    ],
-  },
-  {
-    featureType: "all",
-    elementType: "labels.icon",
-    stylers: [
-      {
-        visibility: "off",
-      },
-    ],
-  },
-  {
-    featureType: "administrative",
-    elementType: "geometry.fill",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 20,
-      },
-    ],
-  },
-  {
-    featureType: "administrative",
-    elementType: "geometry.stroke",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 17,
-      },
-      {
-        weight: 1.2,
-      },
-    ],
-  },
-  {
-    featureType: "landscape",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 20,
-      },
-    ],
-  },
-  {
-    featureType: "poi",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 21,
-      },
-    ],
-  },
-  {
-    featureType: "road.highway",
-    elementType: "geometry.fill",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 17,
-      },
-    ],
-  },
-  {
-    featureType: "road.highway",
-    elementType: "geometry.stroke",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 29,
-      },
-      {
-        weight: 0.2,
-      },
-    ],
-  },
-  {
-    featureType: "road.arterial",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 18,
-      },
-    ],
-  },
-  {
-    featureType: "road.local",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 16,
-      },
-    ],
-  },
-  {
-    featureType: "transit",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 19,
-      },
-    ],
-  },
-  {
-    featureType: "water",
-    elementType: "geometry",
-    stylers: [
-      {
-        color: "#000000",
-      },
-      {
-        lightness: 17,
-      },
-    ],
-  },
-];
+
 
 export default class ShowAllDevices extends Component {
   // #1055A9
@@ -307,14 +141,13 @@ export default class ShowAllDevices extends Component {
     data = this.state.selected_data;
     return (
       <Box safeArea flex={1}>
-
         <MapView
           ref={(map) => {
             this.map = map;
           }}
           style={{ flex: 1 }}
           mapPadding={{ top: 100, right: 100, bottom: 100, left: 100 }}
-          //    customMapStyle={mapStyle}
+
           maxZoomLevel={this.state.isNormal ? 16 : 20}
           mapType={this.state.isNormal ? "standard" : "hybrid"}
           initialRegion={{
@@ -433,7 +266,7 @@ export default class ShowAllDevices extends Component {
           }}
           style={{ position: "absolute", top: 35 }}
         >
-          <Icon as={Ionicons} name="arrow-back" color="white" />
+          <Icon as={Ionicons} name="arrow-back" color="#1055A9" />
         </Button>
       </Box>
     );

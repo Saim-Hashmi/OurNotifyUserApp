@@ -389,12 +389,7 @@ export default class SideBar extends Component {
                 </VStack>
               )}
 
-              <VStack
-                space={4}
-                mt={10}
-                ml={4}
-                mr={4}
-              >
+              <VStack space={4} mt={10} ml={4} mr={4}>
                 <Pressable
                   onPress={() => this.props.navigation.replace("VehicleSelect")}
                 >

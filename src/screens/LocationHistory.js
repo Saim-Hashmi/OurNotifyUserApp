@@ -47,7 +47,7 @@ import moment from "moment";
 import Axios from "axios";
 // import {  } from 'react-native-simple-dialogs';
 import { Dialog, ProgressDialog } from "react-native-simple-dialogs";
-import AnimatedPolyline from "react-native-maps-animated-polyline";
+import AnimatedPolyline from "../components/AnimatedPolyline";
 
 import AutoHeightImage from "react-native-auto-height-image";
 const screen = Dimensions.get("window");
@@ -57,7 +57,6 @@ const ASPECT_RATIO = screen.width / screen.height;
 const LATITUDE_DELTA = 0.05;
 const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 const one_day = 1000 * 60 * 60 * 24; // one day mills
-
 
 const trip_data = [
   { deviceId: 93 },
@@ -851,6 +850,14 @@ export default class ShowAllDevices extends Component {
                           }
                         } else {
                           if (Math.abs(strdate.diff(edate, "days")) <= 7) {
+                            console.log(
+                              "custom range selected start date: " +
+                                this.state.startDate +
+                                ".000Z" +
+                                " end date: " +
+                                edate +
+                                ".000Z",
+                            );
                             this.getTrips(
                               this,
                               this.state.startDate + ".000Z",
@@ -937,7 +944,6 @@ export default class ShowAllDevices extends Component {
             }}
             style={{ flex: 1 }}
             provider={this.props.provider}
- 
             // region={this.getMapRegion()}
             mapPadding={{
               top: 70,
@@ -948,20 +954,10 @@ export default class ShowAllDevices extends Component {
             mapType={this.state.isNormal ? "standard" : "hybrid"}
           >
             <Marker coordinate={this.state.coordinate}>
-              <View
-                style={{
-                  width: 40,
-                  height: 60,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Image
-                  source={require("../imgs/marker_start.png")}
-                  style={{ width: 35, height: 55 }}
-                  resizeMode="contain"
-                />
-              </View>
+              <Image
+                source={require("../imgs/marker_icon.png")}
+                style={{ width: 35, height: 35, resizeMode: "contain" }}
+              />
             </Marker>
 
             {this.print_markers(this, this.state.marker_arr2)}
@@ -980,20 +976,10 @@ export default class ShowAllDevices extends Component {
                   longitude: parseFloat(this.state.list_current_loc.longitude),
                 }}
               >
-                <View
-                  style={{
-                    width: 40,
-                    height: 60,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Image
-                    source={require("../imgs/marker_icon.png")}
-                    style={{ width: 32, height: 55 }}
-                    resizeMode="contain"
-                  />
-                </View>
+                <Image
+                  source={require("../imgs/marker_icon.png")}
+                  style={{ width: 35, height: 35, resizeMode: "contain" }}
+                />
               </Marker>
             )}
           </MapView>
@@ -1153,17 +1139,24 @@ export default class ShowAllDevices extends Component {
 
           {/* ioio */}
           <Button
+            variant="unstyled"
             style={{
               position: "absolute",
-              right: 10,
-              top: 30,
-              alignSelf: "flex-end",
-              borderRadius: 10,
+              right: 20,
+              top: 60,
+              width: 145,
+              height: 145,
+              borderRadius: 25,
+              backgroundColor: "#f2c",
+              zIndex: 9999,
+              elevation: 10,
+              justifyContent: "center",
               alignItems: "center",
-              backgroundColor: "#eee",
+              shadowColor: "#000",
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.25,
+              shadowRadius: 3.84,
             }}
-            transparent
-            // disabled={this.state.isPlayButtonDisable}
             onPress={() => {
               if (this.state.marker_arr2.length > 0) {
                 if (this.state.isplay) {
@@ -1579,6 +1572,14 @@ export default class ShowAllDevices extends Component {
                           }
                         } else {
                           if (Math.abs(strdate.diff(edate, "days")) <= 7) {
+                            console.log(
+                              "custom range selected start date: " +
+                                this.state.startDate +
+                                ".000Z" +
+                                " end date: " +
+                                edate +
+                                ".000Z",
+                            );
                             this.getTrips(
                               this,
                               this.state.startDate + ".000Z",
@@ -1635,7 +1636,7 @@ export default class ShowAllDevices extends Component {
 
     Axios.get(url)
       .then(function (response) {
-        console.log(response);
+        console.log("API Data to play" + response);
 
         if (response.data.display_name != null) {
           address = response.data.display_name;
@@ -1936,21 +1937,12 @@ export default class ShowAllDevices extends Component {
             }}
             title={"End Location"}
             key={`marker-${i}`}
+            anchor={{ x: 0.5, y: 1 }}
           >
-            <View
-              style={{
-                width: 40,
-                height: 60,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Image
-                source={require("../imgs/marker_end.png")}
-                style={{ width: 35, height: 55 }}
-                resizeMode="contain"
-              />
-            </View>
+            <Image
+              source={require("../imgs/marker_end.png")}
+              style={{ width: 40, height: 60, resizeMode: "contain" }}
+            />
           </Marker>
         );
       }

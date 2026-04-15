@@ -49,6 +49,8 @@
       }
     },
     "plugins": [
+      "expo-dev-client",
+      "expo-notifications",
       [
         "expo-build-properties",
         {

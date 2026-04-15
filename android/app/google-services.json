@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "496573314702",
+    "firebase_url": "https://vast-arena-255817.firebaseio.com",
+    "project_id": "vast-arena-255817",
+    "storage_bucket": "vast-arena-255817.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:496573314702:android:cf1011a7a8a02c790f7bdf",
+        "android_client_info": {
+          "package_name": "com.ournotify.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:496573314702:android:a879f1fed8874c1a0f7bdf",
+        "android_client_info": {
+          "package_name": "com.testapp.mediadoctorz_supp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApKsWmzTd9S-oZEhMTQ_k5s7TsUNxCVWo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

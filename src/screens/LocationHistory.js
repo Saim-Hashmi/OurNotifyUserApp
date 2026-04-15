@@ -866,7 +866,7 @@ export default class ShowAllDevices extends Component {
                             );
                           } else {
                             Toast.show({
-                              text: "You can select date with in one week time period",
+                              title: "You can select date with in one week time period",
                               duration: 3000,
                             });
                           }
@@ -1088,7 +1088,7 @@ export default class ShowAllDevices extends Component {
                 }
               } else {
                 // alert('Select trip first')
-                Toast.show({ text: "Select trip first" });
+                Toast.show({ title: "Select trip first" });
               }
             }}
           >
@@ -1171,8 +1171,8 @@ export default class ShowAllDevices extends Component {
               } else {
                 // alert('Nothing to play')
                 Toast.show({
-                  text: "No Trip Selected For Play",
-                  type: "warning",
+                  title: "No Trip Selected For Play",
+                  status: "warning",
                   duration: 3000,
                 });
               }
@@ -1787,8 +1787,8 @@ export default class ShowAllDevices extends Component {
           if (ojson.length < 1) {
             // alert('No Data found')
             Toast.show({
-              text: "No Data found",
-              type: "warning",
+              title: "No Data found",
+              status: "warning",
               duration: 3000,
             });
             ojson.push();

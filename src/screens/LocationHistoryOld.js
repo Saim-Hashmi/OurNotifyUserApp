@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   ScrollView,
   Alert,
+  FlatList,
 } from "react-native";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 
@@ -15,7 +16,8 @@ import { Icon, Button, Box, HStack, Toast } from "native-base";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 const width = Dimensions.get("window").width;
-import MapView, { Marker, Polyline } from "react-native-maps";
+import MapView, { Marker, Polyline, AnimatedRegion } from "react-native-maps";
+import { Animated } from "react-native";
 import DateTimePicker from "react-native-modal-datetime-picker";
 import moment from "moment";
 import { Dialog } from "react-native-simple-dialogs";
@@ -81,39 +83,46 @@ export default class LocationHistoryOld extends Component {
       longitude: 0,
       isplay: false,
       timerId: null,
-      coordinate: {
+      coordinate: new AnimatedRegion({
         latitude: 0,
         longitude: 0,
-        latitudeDelta: undefined,
-        longitudeDelta: undefined,
-      },
+        latitudeDelta: 0.1,
+        longitudeDelta: 0.1,
+      }),
       playSpeed: 0,
       playTime: "",
+      showInfoList: false,
     };
   }
 
   UNSAFE_componentWillMount() {
     AsyncStorage.getItem("selected_device").then((val) => {
-      let json = JSON.parse(val);
+      if (val) {
+        let json = JSON.parse(val);
+        const deviceId = json.device_id || json.id; // Corrected to handle fallbacks
+        this.setState({ deviceId: deviceId });
 
-      this.setState({ deviceId: json.device_id });
+        var t = moment();
+        var oneday = 1000 * 60 * 60 * 24;
+        // yyyy-MM-dd'T'HH:mm:ss
+        const ds1 = moment(t).format("YYYY-MM-DD 00:00:00");
+        const de1 = moment(t).format("YYYY-MM-DD 23:59:59"); // Changed to end of day for consistency
+
+        const ds2 = moment(t - oneday * 1).format("YYYY-MM-DD 00:00:00");
+        const de2 = moment(t - oneday * 1).format("YYYY-MM-DD 23:59:59");
+
+        const ds3 = moment(t - oneday * 2).format("YYYY-MM-DD 00:00:00");
+        const de3 = moment(t - oneday * 2).format("YYYY-MM-DD 23:59:59");
+
+        console.log("Device ID used for history:", deviceId);
+        console.log("Today Range:", ds1, "to", de1);
+        console.log("Yesterday Range:", ds2, "to", de2);
+
+        this.getTodayaData(this, 0, ds1, de1, deviceId);
+        this.getTodayaData(this, 1, ds2, de2, deviceId);
+        this.getTodayaData(this, 2, ds3, de3, deviceId);
+      }
     });
-    //  this. getDevices(this)
-    var t = moment();
-    var oneday = 1000 * 60 * 60 * 24;
-    // yyyy-MM-dd'T'HH:mm:ss
-    const ds1 = moment(t).format("YYYY-MM-DD 00:00:00");
-    const de1 = moment(t).format("YYYY-MM-DD hh:mm:ss");
-    // alert(ds1 + ' - ' + de1)
-    const ds2 = moment(t - oneday * 1).format("YYYY-MM-DD 00:00:00");
-    const de2 = moment(t - oneday * 1).format("YYYY-MM-DD 23:59:00");
-
-    const ds3 = moment(t - oneday * 2).format("YYYY-MM-DD 00:00:00");
-    const de3 = moment(t - oneday * 2).format("YYYY-MM-DD 23:59:00");
-
-    this.getTodayaData(this, 0, ds1, de1, this.state.deviceId);
-    this.getTodayaData(this, 1, ds2, de2, this.state.deviceId);
-    this.getTodayaData(this, 2, ds3, de3, this.state.deviceId);
   }
 
   moveMarker = () => {
@@ -121,20 +130,49 @@ export default class LocationHistoryOld extends Component {
     const index = this.state.index;
     if (index < arr.length) {
       const loc = arr[index].cords;
+
       this.animate(loc);
+
       this.setState({
         index: index + 1,
         latitude: loc.latitude,
         longitude: loc.longitude,
+        playSpeed: arr[index].speed !== undefined ? arr[index].speed : 0,
+        playTime: arr[index].fullTime || "",
       });
     } else {
       clearInterval(this.state.timerId);
-      this.setState({ isplay: false, index: 0 });
+      this.setState({ isplay: false, index: 0, playSpeed: 0, playTime: "" });
     }
   };
 
   animate(latlng) {
-    this.setState({ coordinate: latlng });
+    const { coordinate } = this.state;
+    const newCoordinate = {
+      latitude: latlng.latitude,
+      longitude: latlng.longitude,
+    };
+
+    if (coordinate && coordinate.timing) {
+      coordinate
+        .timing({
+          ...newCoordinate,
+          duration: 300,
+          useNativeDriver: false,
+        })
+        .start();
+    }
+
+    if (this.map) {
+      this.map.animateToRegion(
+        {
+          ...newCoordinate,
+          latitudeDelta: 0.005,
+          longitudeDelta: 0.005,
+        },
+        300,
+      );
+    }
   }
 
   render() {
@@ -181,12 +219,9 @@ export default class LocationHistoryOld extends Component {
                       textAlign: "center",
                     }}
                   >
-                    {this.state.startDate == ""
-                      ? "Start Date"
-                      : moment(
-                          this.state.startDate,
-                          "YYYY-MM-DD hh:mm:ss",
-                        ).format("DD-MMM hh:mma")}
+                    {moment(this.state.startDate, "YYYY-MM-DD HH:mm:ss").format(
+                      "DD-MMM hh:mma",
+                    )}
                   </Text>
                 </Button>
                 <Text style={{ fontFamily: "f_light" }}>To</Text>
@@ -203,12 +238,9 @@ export default class LocationHistoryOld extends Component {
                       textAlign: "center",
                     }}
                   >
-                    {this.state.endDate == ""
-                      ? "End Data"
-                      : moment(
-                          this.state.endDate,
-                          "YYYY-MM-DD hh:mm:ss",
-                        ).format("DD-MMM hh:mma")}
+                    {moment(this.state.endDate, "YYYY-MM-DD HH:mm:ss").format(
+                      "DD-MMM hh:mma",
+                    )}
                   </Text>
                 </Button>
               </HStack>
@@ -275,12 +307,12 @@ export default class LocationHistoryOld extends Component {
           date={
             this.state.startDate == ""
               ? new Date()
-              : moment(this.state.startDate, "YYYY-MM-DD hh:mm:ss").toDate()
+              : moment(this.state.startDate, "YYYY-MM-DD HH:mm:ss").toDate()
           }
           isVisible={this.state.start_date_dial}
           onConfirm={(date) => {
             this.setState({
-              startDate: moment(date).format("YYYY-MM-DD hh:mm:ss"),
+              startDate: moment(date).format("YYYY-MM-DD HH:mm:ss"),
             });
             this.setState({ start_date_dial: false });
           }}
@@ -294,13 +326,13 @@ export default class LocationHistoryOld extends Component {
           date={
             this.state.endDate == ""
               ? new Date()
-              : moment(this.state.endDate, "YYYY-MM-DD hh:mm:ss").toDate()
+              : moment(this.state.endDate, "YYYY-MM-DD HH:mm:ss").toDate()
           }
           isVisible={this.state.end_date_dial}
           mode="datetime"
           onConfirm={(date) => {
             this.setState({
-              endDate: moment(date).format("YYYY-MM-DD hh:mm:ss"),
+              endDate: moment(date).format("YYYY-MM-DD HH:mm:ss"),
             });
             this.setState({ end_date_dial: false });
           }}
@@ -342,16 +374,56 @@ export default class LocationHistoryOld extends Component {
             strokeWidth={2}
           />
           {this.state.marker_arr.length > 0 && (
-            <Marker coordinate={this.state.coordinate}>
+            <Marker.Animated coordinate={this.state.coordinate}>
               <Image
                 source={require("../imgs/marker_icon.png")}
                 style={{ width: 35, height: 35, resizeMode: "contain" }}
               />
-            </Marker>
+            </Marker.Animated>
           )}
 
           {this.print_markers(this, this.state.marker_arr2)}
         </MapView>
+        {this.state.isplay && (
+          <View
+            style={{
+              position: "absolute",
+              top: 40,
+              width: "100%",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <View
+              style={{
+                backgroundColor: "transparent",
+                borderRadius: 10,
+                padding: 5,
+              }}
+            >
+              <Text
+                style={{
+                  color: "blue",
+                  fontSize: 22,
+                  fontFamily: "f_nxbold",
+                  textAlign: "center",
+                }}
+              >
+                Speed: {this.state.playSpeed} KM/h
+              </Text>
+              <Text
+                style={{
+                  color: "blue",
+                  fontSize: 22,
+                  fontFamily: "f_nxbold",
+                  textAlign: "center",
+                }}
+              >
+                Time: {this.state.playTime}
+              </Text>
+            </View>
+          </View>
+        )}
 
         <View style={{ position: "absolute", bottom: 0, width: "100%" }}>
           <Image
@@ -372,7 +444,7 @@ export default class LocationHistoryOld extends Component {
           variant="unstyled"
           position="absolute"
           right={2}
-          bottom={160}
+          bottom={240}
           onPress={() => {
             this.setState({
               isNormal: !this.state.isNormal,
@@ -387,6 +459,31 @@ export default class LocationHistoryOld extends Component {
             }}
             source={require("../../src/imgs/ico_satliteView.png")}
           />
+        </Button>
+
+        <Button
+          variant="unstyled"
+          position="absolute"
+          right={28}
+          bottom={200}
+          style={{
+            backgroundColor: "white",
+            borderRadius: 25,
+            width: 45,
+            height: 45,
+            justifyContent: "center",
+            alignItems: "center",
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.25,
+            shadowRadius: 3.84,
+            elevation: 5,
+          }}
+          onPress={() => {
+            this.setState({ showInfoList: !this.state.showInfoList });
+          }}
+        >
+          <Icon as={Ionicons} name="menu" color="black" size="md" />
         </Button>
 
         <Button
@@ -409,9 +506,9 @@ export default class LocationHistoryOld extends Component {
             top: 60,
             width: 45,
             height: 45,
-            borderRadius: 25,
+            // borderRadius: 25,
             zIndex: 9999,
-            elevation: 10,
+            // elevation: 1,
             justifyContent: "center",
             alignItems: "center",
             shadowColor: "#000",
@@ -426,15 +523,15 @@ export default class LocationHistoryOld extends Component {
                 this.setState({ isplay: false });
               } else {
                 // this.setState({ index: 0 })
-                id = setInterval(this.moveMarker, 1000);
+                const id = setInterval(this.moveMarker, 300);
                 this.setState({ timerId: id, isplay: true });
                 // this.fit(this)
               }
             } else {
               // alert('Nothing to play')
               Toast.show({
-                text: "No Trip Selected For Play",
-                type: "warning",
+                title: "No Trip Selected For Play",
+                status: "warning",
                 duration: 3000,
               });
             }
@@ -446,6 +543,7 @@ export default class LocationHistoryOld extends Component {
             name={this.state.isplay ? "pause" : "play"}
           ></Icon>
         </Button>
+        {this.renderInfoCards(this, this.state.marker_arr2)}
       </Box>
     );
   }
@@ -512,7 +610,7 @@ export default class LocationHistoryOld extends Component {
       enddate +
       "&deviceid=" +
       deviceId;
-    console.log(myParams);
+    console.log("myParams for cards\n", myParams);
     var http = new XMLHttpRequest();
     var url = "http://ournotify.com/administration/service.php";
     http.open("POST", url, true);
@@ -548,15 +646,21 @@ export default class LocationHistoryOld extends Component {
         }
 
         const list = ojson.result;
+
         if (index == 0) {
           let speed = ref.getAvSpeed(list);
-          let hisArray = ref.state.historyArray;
-          hisArray[0].avspeed = speed != "NaN" ? speed : "0";
-          hisArray[0].milage = ref.getTotalMilage(list);
-          ref.setState({
-            firstHistory: list,
-            historyArray: hisArray,
-            isFirstLoaded: true,
+          ref.setState((prevState) => {
+            const newHisArray = [...prevState.historyArray];
+            newHisArray[0] = {
+              ...newHisArray[0],
+              avspeed: speed != "NaN" ? speed : "0",
+              milage: ref.getTotalMilage(list),
+            };
+            return {
+              firstHistory: list,
+              historyArray: newHisArray,
+              isFirstLoaded: true,
+            };
           });
           ref.convertResultsToRequestv2(list);
           ref.convertResultsToMarker(ref, list);
@@ -564,40 +668,52 @@ export default class LocationHistoryOld extends Component {
         }
         if (index == 1) {
           let speed = ref.getAvSpeed(list);
-          let hisArray = ref.state.historyArray;
-          hisArray[1].avspeed = speed != "NaN" ? speed : "0";
-          hisArray[1].milage = ref.getTotalMilage(list);
-          ref.setState({
-            secondHistory: list,
-            historyArray: hisArray,
-            isSecondLoaded: true,
+          ref.setState((prevState) => {
+            const newHisArray = [...prevState.historyArray];
+            newHisArray[1] = {
+              ...newHisArray[1],
+              avspeed: speed != "NaN" ? speed : "0",
+              milage: ref.getTotalMilage(list),
+            };
+            return {
+              secondHistory: list,
+              historyArray: newHisArray,
+              isSecondLoaded: true,
+            };
           });
         }
         if (index == 2) {
           let speed = ref.getAvSpeed(list);
-          let hisArray = ref.state.historyArray;
-          hisArray[2].avspeed = speed != "NaN" ? speed : "0";
-          hisArray[2].milage = ref.getTotalMilage(list);
-
-          ref.setState({
-            thirdHistory: list,
-            historyArray: hisArray,
-            isThirdLoaded: true,
+          ref.setState((prevState) => {
+            const newHisArray = [...prevState.historyArray];
+            newHisArray[2] = {
+              ...newHisArray[2],
+              avspeed: speed != "NaN" ? speed : "0",
+              milage: ref.getTotalMilage(list),
+            };
+            return {
+              thirdHistory: list,
+              historyArray: newHisArray,
+              isThirdLoaded: true,
+            };
           });
         }
         if (index == 3) {
           let speed = ref.getAvSpeed(list);
-          let hisArray = ref.state.historyArray;
-          hisArray[3].avspeed = speed != "NaN" ? speed : "0";
-          hisArray[3].milage = ref.getTotalMilage(list);
-          const customDataLoaded = true;
-          ref.setState({
-            customHistoryHistory: list,
-            historyArray: hisArray,
-            isCustomLoaded: true,
+          ref.setState((prevState) => {
+            const newHisArray = [...prevState.historyArray];
+            newHisArray[3] = {
+              ...newHisArray[3],
+              avspeed: speed != "NaN" ? speed : "0",
+              milage: ref.getTotalMilage(list),
+            };
+            return {
+              customHistoryHistory: list,
+              historyArray: newHisArray,
+              isCustomLoaded: true,
+            };
           });
           ref.convertResultsToRequestv2(list);
-          // this.setState({  })
           ref.convertResultsToMarker(ref, list);
           ref.fit(ref);
         }
@@ -632,40 +748,32 @@ export default class LocationHistoryOld extends Component {
   convertResultsToMarker(ref, results) {
     const latlngs = [];
     if (results.length > 0) {
-      const first = {
-        latitude: parseFloat(results[0].latitude),
-        longitude: parseFloat(results[0].longitude),
-      };
-      const last = {
-        latitude: parseFloat(results[results.length - 1].latitude),
-        longitude: parseFloat(results[results.length - 1].longitude),
-      };
-      latlngs.push({
-        title: "Fisrt",
-        cords: first,
-      });
-      latlngs.push({
-        title: "Last",
-        cords: last,
+      results.map((result, index) => {
+        let oth = {
+          latitude: parseFloat(result.latitude),
+          longitude: parseFloat(result.longitude),
+        };
+        latlngs.push({
+          title:
+            index === 0 ? "Fisrt" : index === results.length - 1 ? "Last" : "",
+          cords: oth,
+          speed: Math.round(parseFloat(result.speed || 0)),
+          shortTime: moment(result.serverTime || result.deviceTime).format(
+            "hh:mm a",
+          ),
+          fullTime: moment(result.serverTime || result.deviceTime).format(
+            "DD-MMM-YYYY hh:mm a",
+          ),
+          attributes: result.attributes,
+        });
       });
     }
-    results.map((result) => {
-      // latlngs.push(result.geometry.location);
-      let oth = {
-        latitude: parseFloat(result.latitude),
-        longitude: parseFloat(result.longitude),
-      };
-      latlngs.push({
-        title: "",
-        cords: oth,
-      });
-    });
     this.setState({
       marker_arr2: latlngs,
+      index: 0,
     });
     ref.fit(ref);
     console.log(JSON.stringify(latlngs));
-    // this.createMarkerArray(latlngs)
   }
   print_markers(ref, list) {
     return list.map((m, i) => {
@@ -728,8 +836,10 @@ export default class LocationHistoryOld extends Component {
       marker_arr: latlngs,
     });
     if (latlngs.length > 0) {
+      if (this.state.coordinate && this.state.coordinate.setValue) {
+        this.state.coordinate.setValue(latlngs[0]);
+      }
       this.setState({
-        coordinate: latlngs[0],
         latitude: latlngs[0].latitude,
         longitude: latlngs[0].longitude,
       });
@@ -967,5 +1077,176 @@ export default class LocationHistoryOld extends Component {
         </View>
       );
     });
+  }
+
+  getStatus(item) {
+    let val = "unknown";
+    const data = item.attributes || {};
+    let isMoving = data.ignition && data.motion;
+    let isIdle = data.ignition && !data.motion;
+    let isParked = !data.ignition && !data.motion;
+
+    if (isMoving) {
+      val = "Moving";
+    } else if (isIdle) {
+      val = "Idle";
+    } else if (isParked) {
+      val = "Parked";
+    } else if (parseFloat(item.speed) > 0) {
+      val = "Moving";
+    }
+
+    return val;
+  }
+
+  jumpToPoint(item, index) {
+    if (this.state.isplay) {
+      clearInterval(this.state.timerId);
+    }
+
+    const newCoord = {
+      latitude: item.cords.latitude,
+      longitude: item.cords.longitude,
+    };
+
+    // Instant update of marker
+    this.state.coordinate.setValue(newCoord);
+
+    // Instant update of map camera
+    if (this.map) {
+      this.map.animateToRegion(
+        {
+          ...newCoord,
+          latitudeDelta: 0.005,
+          longitudeDelta: 0.005,
+        },
+        0,
+      );
+    }
+
+    // Update state to match selected point
+    this.setState({
+      isplay: false,
+      index: index + 1,
+      latitude: newCoord.latitude,
+      longitude: newCoord.longitude,
+      playSpeed: item.speed,
+      playTime: item.fullTime,
+    });
+  }
+
+  renderInfoCards(ref, list) {
+    if (!this.state.showInfoList) return null;
+
+    return (
+      <View
+        style={{
+          position: "absolute",
+          bottom: 0,
+          width: "100%",
+          height: 380,
+          backgroundColor: "#201f1d",
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
+          paddingTop: 10,
+          zIndex: 1000,
+        }}
+      >
+        <View
+          style={{
+            alignSelf: "center",
+            width: 40,
+            height: 5,
+            backgroundColor: "#555",
+            borderRadius: 3,
+            marginBottom: 10,
+          }}
+        />
+        <FlatList
+          data={list}
+          keyExtractor={(item, index) => index.toString()}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={5}
+          contentContainerStyle={{ paddingHorizontal: 15, paddingBottom: 20 }}
+          renderItem={({ item, index }) => {
+            const status = this.getStatus(item);
+            return (
+              <TouchableOpacity
+                onPress={() => this.jumpToPoint(item, index)}
+                style={{
+                  backgroundColor: "#2e2b28",
+                  borderRadius: 10,
+                  padding: 15,
+                  marginVertical: 6,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  borderWidth: 1,
+                  borderColor: "#333",
+                }}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text
+                    style={{
+                      color: "white",
+                      fontSize: 16,
+                      fontFamily: "f_nxbold",
+                      marginBottom: 4,
+                    }}
+                  >
+                    Click to see address
+                  </Text>
+                  <Text
+                    style={{ color: "#aaa", fontSize: 13, marginBottom: 2 }}
+                  >
+                    Status: {status}
+                  </Text>
+                  <Text
+                    style={{ color: "#aaa", fontSize: 13, marginBottom: 2 }}
+                  >
+                    Speed: {item.speed} KM/H
+                  </Text>
+                  <Text style={{ color: "#aaa", fontSize: 13 }}>
+                    Time: {item.fullTime}
+                  </Text>
+                </View>
+                <View
+                  style={{
+                    backgroundColor: "#f1c40f",
+                    borderRadius: 25,
+                    width: 45,
+                    height: 45,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Icon
+                    as={Ionicons}
+                    name={index == 0 ? "navigate" : "list"}
+                    color="black"
+                    size="sm"
+                  />
+                </View>
+              </TouchableOpacity>
+            );
+          }}
+        />
+        <TouchableOpacity
+          onPress={() => this.setState({ showInfoList: false })}
+          style={{
+            position: "absolute",
+            top: 10,
+            right: 15,
+          }}
+        >
+          <Icon
+            as={Ionicons}
+            name="close-circle"
+            size="md"
+            style={{ color: "white" }}
+          />
+        </TouchableOpacity>
+      </View>
+    );
   }
 }

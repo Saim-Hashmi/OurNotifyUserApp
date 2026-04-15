@@ -1856,9 +1856,9 @@ export default class HomeScreen extends Component {
         console.log("Expo Token : " + token);
 
         // Alert the user so they can see both for verification
-        Alert.alert("Push Registration", `Expo Token: ${token}`, [
-          { text: "OK" },
-        ]);
+        // Alert.alert("Push Registration", `Expo Token: ${token}`, [
+        //   { text: "OK" },
+        // ]);
 
         // Store the Expo Push Token as the primary token for the backend (Option 1)
         AsyncStorage.setItem("usrToken", token);

@@ -604,11 +604,11 @@ export default class LocationHistoryOld extends Component {
     }
 
     var myParams =
-      "tab=get_device_positions&from_date=" +
-      startdate +
-      "&to_date=" +
-      enddate +
-      "&deviceid=" +
+      "tab=get_route&from=" +
+      encodeURIComponent(moment(startdate).toISOString()) +
+      "&to=" +
+      encodeURIComponent(moment(enddate).toISOString()) +
+      "&device_id=" +
       deviceId;
     console.log("myParams for cards\n", myParams);
     var http = new XMLHttpRequest();
@@ -628,7 +628,11 @@ export default class LocationHistoryOld extends Component {
           !__res.trim().startsWith("[")
         ) {
           let __start = __res.indexOf("{");
+          if (__start === -1) __start = __res.indexOf("["); // Added check for array start
+
           let __end = __res.lastIndexOf("}");
+          if (__end === -1) __end = __res.lastIndexOf("]"); // Added check for array end
+
           if (__start > -1 && __end > -1) {
             __res = __res.substring(__start, __end + 1);
           }
@@ -645,7 +649,7 @@ export default class LocationHistoryOld extends Component {
           return;
         }
 
-        const list = ojson.result;
+        const list = ojson; // get_route returns a raw array
 
         if (index == 0) {
           let speed = ref.getAvSpeed(list);
